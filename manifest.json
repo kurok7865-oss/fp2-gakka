@@ -1,8 +1,8 @@
 {
-  "id": "./",
-  "name": "FP2級 実技演習アプリ（全300問）",
-  "short_name": "FP2実技",
-  "description": "日本FP協会・資産設計提案業務 2026年4月1日基準 全300問演習アプリ",
+  "id": "./index.html",
+  "name": "FP2級 学科演習アプリ",
+  "short_name": "FP2学科",
+  "description": "FP2級 学科試験（全600問・資料画像12問・分析＆Googleドライブ自動保存対応）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
