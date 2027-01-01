@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FP2級 学科演習アプリ（CBT集中・折りたたみ一覧・ダークモード）</title>
   <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="./manifest.json?v=115" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=115" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=115" />
+  <link rel="manifest" href="./manifest.json?v=116" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=116" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=116" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -5685,7 +5685,9 @@
     render();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=115").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=116").then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
   </script>
