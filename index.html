@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FP2級 学科演習アプリ（CBT集中・折りたたみ一覧・ダークモード）</title>
   <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="./manifest.json?v=118" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=118" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=118" />
+  <link rel="manifest" href="./manifest.json?v=132" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=132" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=132" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -272,6 +272,87 @@
     html.light-theme .bt-card,
     html.light-theme header .bg-\[\#181f29\],
     html.light-theme #selectStudyView .bg-\[\#181f29\],
+    .custom-sheet-toggle {
+      width: 46px;
+      min-width: 46px;
+      height: 26px;
+      padding: 0;
+      margin: 0;
+      border-radius: 9999px;
+      box-sizing: border-box;
+      border: 1px solid #475569;
+      background: #334155;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      flex-shrink: 0;
+    }
+    .custom-sheet-toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      transform: translateX(0);
+      transition: transform 0.18s ease, background 0.18s ease;
+      pointer-events: none;
+    }
+    .custom-sheet-toggle[aria-checked="true"] {
+      background: #0bd599;
+      border-color: #0bd599;
+    }
+    .custom-sheet-toggle[aria-checked="true"] .custom-sheet-toggle-knob {
+      transform: translateX(20px);
+      background: #ffffff;
+    }
+    .custom-count-opt {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      background: #182234;
+      color: #f1f5f9;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .custom-count-opt.is-selected {
+      background: rgba(11, 213, 153, 0.14);
+      border-color: #0bd599;
+      color: #0bd599;
+    }
+    html.light-theme #customTagsSheet,
+    html.light-theme #customCatsSheet {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    html.light-theme #customTagsSheet .custom-sheet-card,
+    html.light-theme #customCatsSheet .custom-sheet-card {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html.light-theme #customTagsSheet .custom-sheet-row,
+    html.light-theme #customCatsSheet .custom-sheet-row {
+      border-color: #e2e8f0 !important;
+    }
+    html.light-theme #customTagsSheet .custom-sheet-footer,
+    html.light-theme #customCatsSheet .custom-sheet-footer {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html.light-theme .custom-count-opt {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    html.light-theme .custom-count-opt.is-selected {
+      background: rgba(11, 213, 153, 0.12);
+      border-color: #0bd599;
+      color: #047857;
+    }
     html.light-theme #statsView .bg-\[\#181f29\],
     html.light-theme #statsAccordion,
     html.light-theme #filterPanel,
@@ -327,18 +408,41 @@
       color: #be123c;
     }
 
+    .stats-kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .stats-kpi-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      line-height: 1.25;
+    }
+    html.light-theme .stats-kpi-label {
+      color: #64748b;
+    }
+    .exam-date-icon {
+      color: #fb7185;
+    }
+    html.light-theme .exam-date-icon {
+      color: #e11d48;
+    }
     .analysis-pill-btn {
-      background: linear-gradient(95deg, rgba(220, 38, 38, 0.22) 0%, rgba(225, 29, 72, 0.22) 50%, rgba(244, 63, 94, 0.22) 100%);
-      border: 1px solid rgba(251, 113, 133, 0.46);
-      color: #fecdd3;
+      background: rgba(11, 213, 153, 0.14);
+      border: 1px solid rgba(11, 213, 153, 0.35);
+      color: #34dfb0;
     }
     .analysis-pill-btn:hover {
-      background: linear-gradient(95deg, rgba(220, 38, 38, 0.32) 0%, rgba(225, 29, 72, 0.32) 50%, rgba(244, 63, 94, 0.32) 100%);
+      background: rgba(11, 213, 153, 0.24);
     }
     html.light-theme .analysis-pill-btn {
-      background: linear-gradient(95deg, rgba(220, 38, 38, 0.12) 0%, rgba(225, 29, 72, 0.12) 50%, rgba(244, 63, 94, 0.12) 100%);
-      border: 1px solid rgba(190, 18, 60, 0.38);
-      color: #be123c;
+      background: rgba(11, 213, 153, 0.12);
+      border: 1px solid rgba(11, 213, 153, 0.45);
+      color: #047857;
     }
 
     html.light-theme .bg-\[\#0bd599\],
@@ -393,7 +497,7 @@
           </div>
         </div>
         <button id="examDateBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-[6px] text-[11px] font-bold text-slate-100 bg-[#181f29] hover:bg-[#222c3b] border border-slate-700/80 rounded-full px-[12px] py-[6px] transition shadow-sm">
-          <svg class="w-[14px] h-[14px] text-[#1cc997]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="exam-date-icon w-[14px] h-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="3"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -673,11 +777,11 @@
       </div>
 
       <!-- Mode Switcher Bar (4-way variable-width flex) -->
-      <div id="customModeBar" style="display:flex;gap:4px;padding:4px;border-radius:16px;background:#181f29;border:1px solid rgba(30,41,59,0.9);">
-        <button type="button" data-custom-mode="custom" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">カスタム</button>
-        <button type="button" data-custom-mode="review" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">復習優先</button>
-        <button type="button" data-custom-mode="random" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">ランダム</button>
-        <button type="button" data-custom-mode="bookmark" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">ブックマーク</button>
+      <div id="customModeBar" style="display:flex;gap:3px;padding:4px;border-radius:16px;background:#181f29;border:1px solid rgba(30,41,59,0.9);overflow:hidden;">
+        <button type="button" data-custom-mode="custom" class="custom-mode-btn" style="flex:1 1 auto;min-width:0;font-size:12px;padding:8px 4px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">カスタム</button>
+        <button type="button" data-custom-mode="review" class="custom-mode-btn" style="flex:1 1 auto;min-width:0;font-size:12px;padding:8px 4px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">復習優先</button>
+        <button type="button" data-custom-mode="random" class="custom-mode-btn" style="flex:1 1 auto;min-width:0;font-size:12px;padding:8px 4px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">ランダム</button>
+        <button type="button" data-custom-mode="bookmark" class="custom-mode-btn" style="flex:1.25 1 auto;min-width:0;font-size:12px;padding:8px 4px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">ブックマーク</button>
       </div>
 
       <!-- Mode Description Card -->
@@ -700,34 +804,22 @@
         <div class="text-[11.5px] font-bold text-slate-400 px-1">対象設定</div>
 
         <!-- 学習タグ -->
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl overflow-hidden">
-          <button id="customTagsRowBtn" type="button" class="w-full hover:bg-[#1e2736] px-4 py-3.5 flex items-center justify-between transition">
-            <span class="text-[14px] font-bold text-slate-100">学習タグ</span>
-            <span class="inline-flex items-center gap-1.5">
-              <span id="customTagsSummary" class="text-[13px] font-bold text-[#1cc997] tabular-nums">すべて</span>
-              <span class="text-slate-500 text-[16px] font-bold leading-none">›</span>
-            </span>
-          </button>
-          <div id="customTagsPanel" class="hidden border-t border-slate-800/80 px-3.5 pt-3 pb-2.5 space-y-2.5">
-            <div id="customTagsGrid" class="flex flex-wrap gap-2"></div>
-            <button id="customTagsCloseBtn" type="button" class="w-full py-2 text-center text-[12.5px] font-bold text-slate-300 hover:text-white border-t border-slate-800/80 transition">∨ 戻る</button>
-          </div>
-        </div>
+        <button id="customTagsRowBtn" type="button" class="w-full bg-[#181f29] hover:bg-[#1e2736] border border-slate-800/90 rounded-2xl px-4 py-3.5 flex items-center justify-between transition active:scale-[0.99]">
+          <span class="text-[14px] font-bold text-slate-100">学習タグ</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span id="customTagsSummary" class="text-[13px] font-bold text-[#1cc997] tabular-nums">すべて</span>
+            <span class="text-slate-500 text-[16px] font-bold leading-none">›</span>
+          </span>
+        </button>
 
         <!-- 出題テーマ -->
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl overflow-hidden">
-          <button id="customCatsRowBtn" type="button" class="w-full hover:bg-[#1e2736] px-4 py-3.5 flex items-center justify-between transition">
-            <span class="text-[14px] font-bold text-slate-100">出題テーマ</span>
-            <span class="inline-flex items-center gap-1.5">
-              <span id="customCatsSummary" class="text-[13px] font-bold text-[#1cc997] tabular-nums">全分野</span>
-              <span class="text-slate-500 text-[16px] font-bold leading-none">›</span>
-            </span>
-          </button>
-          <div id="customCatsPanel" class="hidden border-t border-slate-800/80 px-3.5 pt-3 pb-2.5 space-y-2.5">
-            <div id="customCatsGrid" class="grid grid-cols-2 gap-2"></div>
-            <button id="customCatsCloseBtn" type="button" class="w-full py-2 text-center text-[12.5px] font-bold text-slate-300 hover:text-white border-t border-slate-800/80 transition">∨ 戻る</button>
-          </div>
-        </div>
+        <button id="customCatsRowBtn" type="button" class="w-full bg-[#181f29] hover:bg-[#1e2736] border border-slate-800/90 rounded-2xl px-4 py-3.5 flex items-center justify-between transition active:scale-[0.99]">
+          <span class="text-[14px] font-bold text-slate-100">出題テーマ</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span id="customCatsSummary" class="text-[13px] font-bold text-[#1cc997] tabular-nums">全分野</span>
+            <span class="text-slate-500 text-[16px] font-bold leading-none">›</span>
+          </span>
+        </button>
       </div>
 
       <!-- Start Button -->
@@ -783,37 +875,37 @@
 
       <!-- 2x3 KPI Cards (隙間 v74-v79 統一仕様) -->
       <div id="statsKpiGrid" class="grid grid-cols-2 gap-[10px]">
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
-          <div class="text-[11px] font-semibold text-slate-400">解答数</div>
-          <div id="kpiAnswers" class="mt-[4px] text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">問</small></div>
-          <div id="kpiAnswersSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">1日平均 0問</div>
+        <div class="stats-kpi-card bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>解答数</div>
+          <div id="kpiAnswers" class="mt-[8px] h-[26px] flex items-baseline text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">問</small></div>
+          <div id="kpiAnswersSub" class="mt-[6px] text-[10.5px] font-bold leading-[1.3] text-slate-400 tabular-nums">1日平均 0問</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
-          <div class="text-[11px] font-semibold text-slate-400">学習時間</div>
-          <div id="kpiTime" class="mt-[4px] text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">分</small></div>
-          <div id="kpiTimeSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">1日平均 0分</div>
+        <div class="stats-kpi-card bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習時間</div>
+          <div id="kpiTime" class="mt-[8px] h-[26px] flex items-baseline text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">分</small></div>
+          <div id="kpiTimeSub" class="mt-[6px] text-[10.5px] font-bold leading-[1.3] text-slate-400 tabular-nums">1日平均 0分</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
-          <div class="text-[11px] font-semibold text-slate-400">進捗率</div>
-          <div id="kpiProgress" class="mt-[4px] text-[#60a5fa] tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0.0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">%</small></div>
-          <div id="kpiProgressSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">1日平均 0.0%</div>
+        <div class="stats-kpi-card bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>進捗率</div>
+          <div id="kpiProgress" class="mt-[8px] h-[26px] flex items-baseline text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0.0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">%</small></div>
+          <div id="kpiProgressSub" class="mt-[6px] text-[10.5px] font-bold leading-[1.3] text-slate-400 tabular-nums">1日平均 0.0%</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
-          <div class="text-[11px] font-semibold text-slate-400">学習日数</div>
-          <div id="kpiDays" class="mt-[4px] text-[#f5c946] tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">日</small></div>
-          <div id="kpiDaysSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">最大連続 0日</div>
+        <div class="stats-kpi-card bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習日数</div>
+          <div id="kpiDays" class="mt-[8px] h-[26px] flex items-baseline text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">日</small></div>
+          <div id="kpiDaysSub" class="mt-[6px] text-[10.5px] font-bold leading-[1.3] text-slate-400 tabular-nums">最大連続 0日</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
-          <div class="text-[11px] font-semibold text-slate-400">正答率</div>
-          <div id="kpiAccuracy" class="mt-[4px] text-[#0bd599] tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">--<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">%</small></div>
-          <div id="kpiAccuracySub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">前期比 --</div>
+        <div class="stats-kpi-card bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>正答率</div>
+          <div id="kpiAccuracy" class="mt-[8px] h-[26px] flex items-baseline text-[#0bd599] tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">--<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">%</small></div>
+          <div id="kpiAccuracySub" class="mt-[6px] text-[10.5px] font-bold leading-[1.3] text-slate-400 tabular-nums">前期比 --</div>
         </div>
-        <button id="openTrendModalBtn" type="button" class="text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.98] border border-blue-400/35 hover:border-blue-400/60 rounded-[16px] p-[14px] transition flex flex-col justify-between">
-          <div class="text-[11px] font-semibold text-blue-300 flex items-center gap-[4px]">📈 学習推移分析</div>
-          <div class="text-[15px] font-black text-white mt-[4px] leading-tight">推移グラフ</div>
-          <div class="text-[11px] text-slate-400 mt-[4px]">タップして開く ›</div>
+        <button id="openTrendModalBtn" type="button" class="stats-kpi-card text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.98] border border-slate-800/90 hover:border-[#0bd599]/50 rounded-[16px] p-[14px] transition">
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習推移分析</div>
+          <div class="mt-[8px] h-[26px] flex items-center text-[15px] font-black leading-[1.15] text-white">グラフで見る ›</div>
+          <div class="mt-[6px] text-[10.5px] font-bold leading-[1.3] text-slate-400">問題数・正解率・週別表</div>
         </button>
-      </div>
+      </div></div>
 
       <!-- Detailed Analytics Trigger -->
       <button id="statsOpenDetailBtn" type="button" class="w-full px-[16px] py-[12px] rounded-[16px] text-[13.5px] font-bold bg-[#181f29] hover:bg-slate-800 border border-[#1cc997]/35 transition flex items-center justify-center" style="color:#34dfb0;gap:6px;">
@@ -822,7 +914,7 @@
     </section>
 
     <!-- Session Complete Summary View (学習完了サマリー画面) -->
-    <section id="sessionSummaryView" class="hidden space-y-3 pb-36"></section>
+    <section id="sessionSummaryView" class="hidden space-y-3 pb-8"></section>
 
     <!-- Main Content Areas -->
     <main id="questionList" class="hidden space-y-2.5"></main>
@@ -864,7 +956,7 @@
             <button id="gdriveConnectBtn" type="button" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">
               Google ドライブに接続
             </button>
-            <button id="gdriveSyncNowBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+            <button id="gdriveSyncNowBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition">
               今すぐ同期
             </button>
             <button id="gdriveDisconnectBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition">
@@ -896,7 +988,7 @@
           <div class="text-xs font-semibold text-emerald-300">② 別の端末の履歴を読み込む（上書き）</div>
           <textarea id="importSyncInput" rows="3" placeholder="FP2SYNC:... のコードを貼り付けてください" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none rounded-lg p-2 text-[11px] text-slate-100 placeholder-slate-500 break-all"></textarea>
           <div class="flex flex-wrap gap-2">
-            <button id="importSyncCodeBtn" type="button" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+            <button id="importSyncCodeBtn" type="button" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition">
               コードを読み込む
             </button>
             <label class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 cursor-pointer transition">
@@ -1214,13 +1306,44 @@
 
   <!-- 出題数選択ボトムシート -->
   <div id="customCountSheet" class="hidden fixed inset-0 z-[74] bg-black/70 backdrop-blur-sm flex items-end justify-center">
-    <div class="w-full max-w-2xl bg-[#10182b] border-t border-x border-[#25334a] rounded-t-2xl p-4 pb-[max(1.1rem,env(safe-area-inset-bottom))] space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="text-[16px] font-black text-white">出題数を選択</h3>
-        <button id="customCountCloseBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-[18px] leading-none" aria-label="閉じる">×</button>
+    <div class="w-full max-w-2xl bg-[#10182b] border-t border-x border-[#25334a] rounded-t-3xl px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3.5 shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-slate-600/80 mx-auto"></div>
+      <div class="flex items-center gap-2 px-0.5">
+        <svg class="w-[18px] h-[18px] text-slate-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <h3 class="text-[16px] font-black text-white leading-tight">出題数の設定</h3>
       </div>
-      <div id="customCountChips" class="grid grid-cols-3 gap-2"></div>
-      <button id="customCountApplyBtn" type="button" class="w-full py-3 rounded-2xl bg-[#0bd599] hover:bg-[#10e0a3] text-white text-[14.5px] font-extrabold transition">設定する</button>
+      <div id="customCountChips" class="flex flex-col gap-2"></div>
+      <button id="customCountApplyBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#0bd599] hover:bg-[#2dd4a4] text-white text-[15px] font-extrabold transition">設定する</button>
+    </div>
+  </div>
+
+  <!-- 学習タグ設定フルシート -->
+  <div id="customTagsSheet" class="hidden fixed inset-0 z-[75] bg-[#0b1120] flex flex-col">
+    <div class="flex-1 overflow-y-auto px-4 pt-6 pb-24 max-w-2xl w-full mx-auto">
+      <h2 class="text-[18px] font-black text-white text-center mb-5">学習タグの設定</h2>
+      <div id="customTagsGrid" class="custom-sheet-card bg-[#131c2b] border border-slate-700/70 rounded-2xl overflow-hidden"></div>
+    </div>
+    <div class="custom-sheet-footer fixed bottom-0 inset-x-0 bg-[#0d1422] border-t border-slate-800/80 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <button id="customTagsCloseBtn" type="button" class="w-full max-w-2xl mx-auto py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        <span class="text-[12px] font-bold leading-none">戻る</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 出題テーマ設定フルシート -->
+  <div id="customCatsSheet" class="hidden fixed inset-0 z-[75] bg-[#0b1120] flex flex-col">
+    <div class="flex-1 overflow-y-auto px-4 pt-6 pb-24 max-w-2xl w-full mx-auto">
+      <h2 class="text-[18px] font-black text-white text-center mb-5">出題テーマの設定</h2>
+      <div id="customCatsGrid" class="custom-sheet-card bg-[#131c2b] border border-slate-700/70 rounded-2xl overflow-hidden"></div>
+    </div>
+    <div class="custom-sheet-footer fixed bottom-0 inset-x-0 bg-[#0d1422] border-t border-slate-800/80 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <button id="customCatsCloseBtn" type="button" class="w-full max-w-2xl mx-auto py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        <span class="text-[12px] font-bold leading-none">戻る</span>
+      </button>
     </div>
   </div>
 
@@ -2244,7 +2367,7 @@
       if (shuffleQBtn) {
         shuffleQBtn.textContent = isShuffledOrder ? "🔀 再シャッフル（ランダム中）" : "🔀 問題シャッフル";
         shuffleQBtn.className = isShuffledOrder
-          ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/50 transition"
+          ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] text-white border border-[#0bd599]/60 transition"
           : "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-indigo-600/90 hover:bg-indigo-500 text-white border border-indigo-400/40 transition";
       }
       const _statsAccEl = document.getElementById("statsAccordion");
@@ -2253,7 +2376,7 @@
       const analysisBtn = document.getElementById("analysisBtn");
       if (analysisBtn) {
         analysisBtn.className = state.statsOpen
-          ? "px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white border border-emerald-400 shadow-sm transition"
+          ? "px-2.5 py-2 rounded-xl text-xs font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] text-white border border-emerald-400 shadow-sm transition"
           : "px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition";
       }
 
@@ -2693,7 +2816,7 @@
       `;
       return `
         ${bodyTopRowHtml}
-        <p class="text-[15px] sm:text-base font-medium text-slate-100 leading-[1.7] mb-3">${linkifyTerms(q.prompt)}</p>
+        <p class="text-[0.80rem] sm:text-base font-medium text-slate-100 leading-[1.7] mb-3">${linkifyTerms(q.prompt)}</p>
         ${q.image ? `<div class="relative mb-3.5 rounded-xl overflow-hidden border border-slate-700 bg-slate-950/60 cursor-zoom-in" data-action="zoom-img" data-qid="${q.id}"><span class="pointer-events-none absolute top-2 right-2 z-10 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-950/85 border border-[#1cc997]/40 text-[#5eead4]">🔍 タップで拡大</span><img src="${q.image}" alt="${escapeHtml(q.topic)}の資料画像" class="w-full h-auto block" loading="lazy" /></div>` : ""}
         <div class="space-y-2">${optionsHtml}</div>
         ${explanationHtml}
@@ -3697,12 +3820,12 @@
       document.getElementById("sheetPrevBtn").disabled = idx <= 0;
       const nextBtn = document.getElementById("sheetNextBtn");
       const isLast = idx >= total - 1;
-      if (isLast && isAnswered) {
+      if (isLast) {
         nextBtn.disabled = false;
         nextBtn.textContent = "学習終了 →";
       } else {
-        nextBtn.disabled = isLast;
-        nextBtn.textContent = (isLast && state.mockActive) ? "採点済み" : "次の問題 →";
+        nextBtn.disabled = false;
+        nextBtn.textContent = "次の問題 →";
       }
       styleConfidenceButtons(q.id);
     }
@@ -3787,7 +3910,7 @@
       const items = getFilteredQuestions();
       const ansMap = getAnswerMap();
       const curQ = items[state.focusIndex];
-      if (state.focusIndex >= items.length - 1 && curQ && typeof ansMap[curQ.id] === "number") {
+      if (state.focusIndex >= items.length - 1) {
         if (typeof flushStudyTimer === "function") flushStudyTimer();
         if (typeof showSessionSummaryView === "function") showSessionSummaryView();
         return;
@@ -4809,9 +4932,9 @@
         const kStyle = "font-size:9.9px;font-weight:700;margin-top:2px;color:#94a3b8;white-space:nowrap;";
         kpiWrap.innerHTML = `
           <div style="${cellStyle}"><div style="${vStyle}color:#f1f5f9;">${totalAns}${unitSm("問")}</div><div style="${kStyle}">累計解答</div></div>
-          <div style="${cellStyle}"><div style="${vStyle}color:#1cc997;">${totalAns > 0 ? Math.round(overallPct) : 0}${unitSm("%")}</div><div style="${kStyle}">正答率</div></div>
-          <div style="${cellStyle}"><div style="${vStyle}color:#60a5fa;">${todayAns}${unitSm("問")}</div><div style="${kStyle}">今日の解答</div></div>
-          <div style="${cellStyle}"><div style="${vStyle}color:#f7d164;">${streakDays}${unitSm("日")}</div><div style="${kStyle}">連続学習</div></div>
+          <div style="${cellStyle}"><div style="${vStyle}color:#f1f5f9;">${totalAns > 0 ? Math.round(overallPct) : 0}${unitSm("%")}</div><div style="${kStyle}">正答率</div></div>
+          <div style="${cellStyle}"><div style="${vStyle}color:#f1f5f9;">${todayAns}${unitSm("問")}</div><div style="${kStyle}">今日の解答</div></div>
+          <div style="${cellStyle}"><div style="${vStyle}color:#f1f5f9;">${streakDays}${unitSm("日")}</div><div style="${kStyle}">連続学習</div></div>
         `;
       }
 
@@ -4945,9 +5068,26 @@
 
     function showSessionSummaryView() {
       const summaryView = document.getElementById("sessionSummaryView");
-      if (!summaryView || !activeSession) {
+      if (!summaryView) {
         closeSessionToHome();
         return;
+      }
+      if (!activeSession) {
+        const _items = getFilteredQuestions();
+        const _ansMap = getAnswerMap();
+        const _ansList = _items.filter((qq) => typeof _ansMap[qq.id] === "number").map((qq) => ({
+          qid: qq.id,
+          isCorrect: _ansMap[qq.id] === qq.answerIndex
+        }));
+        // Allow displaying 0 / N result screen when finishing without answering all questions
+        const _tKey = dateKeyOf(new Date());
+        activeSession = {
+          label: state.mockActive ? "ミニ模試" : (state.category && state.category !== "all" ? state.category : "問題演習"),
+          startedAt: Date.now() - _ansList.length * 15000,
+          baseConfCounts: getConfBucketCounts(),
+          baseTodayCount: (state.dailyLog && state.dailyLog[_tKey]) ? state.dailyLog[_tKey] : 0,
+          answered: _ansList
+        };
       }
       ["homeHeader", "statsAccordion", "filterPanel", "mockBanner", "questionList", "emptyState", "customStudyView", "selectStudyView", "statsView", "focusView", "focusBottomSheet", "appBottomNav", "settingsPopover", "settingsBackdrop", "studySettingsModal"].forEach((id) => {
         const el = document.getElementById(id);
@@ -4955,7 +5095,8 @@
       });
 
       const sess = activeSession;
-      const totalAns = sess.answered.length;
+      const sessItems = getFilteredQuestions();
+      const totalAns = sessItems.length > 0 ? sessItems.length : sess.answered.length;
       const correctAns = sess.answered.filter((a) => a.isCorrect).length;
       const accPct = totalAns > 0 ? Math.round((correctAns / totalAns) * 100) : 0;
       const elapsedSec = Math.max(1, Math.round((Date.now() - sess.startedAt) / 1000));
@@ -5013,151 +5154,86 @@
         `;
       }).join("");
 
+      const ansByQid = new Map(sess.answered.map((a) => [a.qid, a.isCorrect]));
+      const wrongIds = (sessItems.length > 0 ? sessItems.map((q) => q.id) : sess.answered.map((a) => a.qid))
+        .filter((qid) => ansByQid.get(qid) !== true);
+      const badgeCls = accPct >= 80
+        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/35"
+        : accPct >= 60
+          ? "bg-[#1cc997]/20 text-[#5eead4] border border-[#1cc997]/35"
+          : "bg-amber-900/50 text-amber-300 border border-amber-500/35";
+      const badgeText = accPct >= 80
+        ? "素晴らしい！合格ライン突破"
+        : accPct >= 60
+          ? "合格ライン到達！この調子"
+          : "あと一歩！苦手分野を復習しよう";
+      const catStatsMap = new Map();
+      const catSource = sessItems.length > 0
+        ? sessItems
+        : sess.answered.map((a) => QUESTIONS.find((x) => x.id === a.qid)).filter(Boolean);
+      catSource.forEach((qq) => {
+        const k = qq.category || "その他";
+        if (!catStatsMap.has(k)) catStatsMap.set(k, { total: 0, correct: 0 });
+        const st = catStatsMap.get(k);
+        st.total += 1;
+        if (ansByQid.get(qq.id) === true) st.correct += 1;
+      });
+      const catRowsHtml = Array.from(catStatsMap.entries()).map(([catName, st]) => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const barColor = pct >= 60 ? "#0bd599" : "#f43f5e";
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-[13px] font-bold">
+              <span class="text-slate-100 truncate">${escapeHtml(catName)}</span>
+              <span class="text-slate-200 tabular-nums shrink-0">${st.correct} / ${st.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-[8px] rounded-full bg-slate-800/90 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
       summaryView.innerHTML = `
-        <div class="pt-1 pb-0.5 flex items-center justify-between gap-2">
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-[20px] px-4 py-5 text-center space-y-2.5">
           <div>
-            <h1 class="text-[20px] font-black text-white leading-tight">学習完了</h1>
-            <p class="text-[12.5px] font-semibold text-[#5eead4] mt-0.5">${escapeHtml(sess.label)}・${totalAns}問解答</p>
+            <span class="inline-flex items-center justify-center px-4 py-1.5 rounded-full text-[12.5px] font-extrabold whitespace-nowrap ${badgeCls}">${badgeText}</span>
           </div>
-          <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#1cc997]/15 text-[#1cc997] border border-[#1cc997]/35 whitespace-nowrap">お疲れさま！</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
-            <div class="text-[11px] font-semibold text-slate-400">正答数</div>
-            <div class="text-[22px] font-black text-[#0bd599] mt-1 tabular-nums leading-tight">${correctAns} <span class="text-[13px] text-slate-400 font-bold">/ ${totalAns}問</span></div>
-            <div class="text-[11.5px] font-bold text-slate-300 mt-1 tabular-nums">正答率 ${accPct}%</div>
-          </div>
-          <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
-            <div class="text-[11px] font-semibold text-slate-400">学習時間</div>
-            <div class="text-[22px] font-black text-white mt-1 tabular-nums leading-tight">${formatDurationJP(elapsedSec)}</div>
-            <div class="text-[11.5px] font-bold text-slate-300 mt-1 tabular-nums">1問あたり ${avgSec}秒</div>
+          <div class="text-[32px] font-black text-white tabular-nums leading-tight whitespace-nowrap">${correctAns} / ${totalAns} 問正解</div>
+          <div class="text-[13px] font-semibold text-slate-300 tabular-nums">正答率：<strong class="text-white">${accPct}%</strong>（合格基準：60%以上）</div>
+          <div class="pt-1.5 flex flex-col items-center gap-2">
+            ${wrongIds.length > 0 ? `<button id="summaryRetryWrongBtn" type="button" class="w-full max-w-[260px] bg-[#e11d48] hover:bg-[#f43f5e] text-white text-[13.5px] font-extrabold rounded-full py-2.5 shadow-md transition whitespace-nowrap">間違えた問題を解き直す</button>` : ""}
+            <button id="summaryHomeTopBtn" type="button" class="px-7 py-2 rounded-full border border-slate-700 bg-slate-900/70 hover:bg-slate-800 text-slate-100 text-[13px] font-bold transition whitespace-nowrap">ホームへ戻る</button>
           </div>
         </div>
 
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[14px] font-bold text-slate-100">今日の目標</span>
-            <span class="text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#1cc997]/15 text-[#1cc997] border border-[#1cc997]/30 tabular-nums">+${todayDelta}問</span>
-          </div>
-          <div class="flex items-baseline gap-1 tabular-nums">
-            <span class="text-[22px] font-black text-white leading-none">${curToday}</span>
-            <span class="text-[13px] text-slate-400 font-semibold">/ ${dailyTarget}問</span>
-          </div>
-          <div class="w-full h-[9px] rounded-full bg-slate-800/90 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-[#1cc997] to-[#34d399] rounded-full transition-all duration-300" style="width:${todayPct.toFixed(1)}%"></div>
-          </div>
-        </div>
-
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-4 space-y-2.5">
-          <div class="text-[14px] font-bold text-slate-100">学習状況（開始前からの増減）</div>
-          <div class="space-y-2">${rowsHtml}</div>
-        </div>
-
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-4 space-y-2.5">
-          <div class="text-[14px] font-bold text-slate-100">学習した問題（タップで復習）</div>
-          <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-0.5">${reviewedHtml}</div>
-        </div>
-
-        <div id="summaryActionBar" class="fixed left-0 right-0 bottom-0 z-30 border-t border-[#25334a] bg-[#0e1729]/95 backdrop-blur-md px-4 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))]">
-          <div class="max-w-2xl mx-auto flex flex-col items-center gap-1.5">
-            <button id="summaryContinueBtn" type="button" class="w-full bg-[#0bd599] hover:bg-[#10e0a3] text-white text-[14.5px] font-extrabold rounded-2xl py-3.5 shadow-md transition">
-              このペースで続ける
-            </button>
-            <button id="summaryCloseBtn" type="button" class="px-6 py-1.5 text-[13px] font-bold text-slate-300 hover:text-white transition">
-              閉じる
-            </button>
-          </div>
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-[20px] p-4 space-y-2.5">
+          <div class="text-[14.5px] font-extrabold text-white">分野別 正答率</div>
+          <div class="space-y-2.5">${catRowsHtml}</div>
         </div>
       `;
 
       summaryView.classList.remove("hidden");
-
-      summaryView.querySelectorAll(".summary-q-row").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const targetId = Number(btn.dataset.summaryQid);
-          const items = getFilteredQuestions();
-          const idx = items.findIndex((qq) => qq.id === targetId);
-          summaryView.classList.add("hidden");
-          if (idx >= 0) {
-            state.focusIndex = idx;
-          } else {
-            state.activeBucketIds = [targetId];
-            state.focusIndex = 0;
-          }
-          state.mode = "focus";
-          render();
-          requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
-        });
-      });
-
-      document.getElementById("summaryContinueBtn")?.addEventListener("click", () => {
+      document.getElementById("summaryHomeTopBtn")?.addEventListener("click", closeSessionToHome);
+      document.getElementById("summaryRetryWrongBtn")?.addEventListener("click", () => {
+        if (!wrongIds.length) return;
         summaryView.classList.add("hidden");
-        const items = getFilteredQuestions();
-        const ansMap = getAnswerMap();
-        const nextUnansweredIdx = items.findIndex((qq) => typeof ansMap[qq.id] !== "number");
-        if (nextUnansweredIdx >= 0) {
-          state.focusIndex = nextUnansweredIdx;
-          const nq = items[nextUnansweredIdx];
-          if (nq) {
-            delete state.shuffleOrders[nq.id];
-            delete state.optionMemos[nq.id];
-          }
-          state.mode = "focus";
-          saveState();
-          render();
-        } else {
-          const curLabel = activeSession && activeSession.label;
-          if (curLabel === "バランス") {
-            document.getElementById("quickOmakaseBtn")?.click();
-            return;
-          }
-          if (curLabel === "復習優先") {
-            document.getElementById("quickReviewBtn")?.click();
-            return;
-          }
-          if (curLabel === "ランダム") {
-            document.getElementById("quickRandomBtn")?.click();
-            return;
-          }
-          if (curLabel === "ブックマーク問題") {
-            document.getElementById("quickBookmarkBtn")?.click();
-            return;
-          }
-          state.freshSession = true;
-          state.sessionAnswers = {};
-          state.mockAnswers = {};
-          state.shuffleOrders = {};
-          if (items.length > 0) {
-            const newIds = roundRobinCategoryShuffle(items);
-            if (state.mockActive) {
-              state.mockIds = newIds;
-            } else if (Array.isArray(state.activeBucketIds)) {
-              state.activeBucketIds = newIds;
-            } else {
-              state.questionOrder = newIds;
-            }
-            newIds.forEach((id) => {
-              delete state.optionMemos[id];
-              delete state.shuffleOrders[id];
-            });
-          }
-          state.focusIndex = 0;
-          if (typeof beginStudySession === "function") beginStudySession(curLabel || "問題演習");
-          state.mode = "focus";
-          saveState();
-          render();
-        }
-        requestAnimationFrame(() => {
-          const fv = document.getElementById("focusView");
-          if (fv && !fv.classList.contains("hidden")) {
-            const y = fv.getBoundingClientRect().top + window.scrollY - 8;
-            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-          }
+        state.mockActive = false;
+        state.activeBucketIds = wrongIds.slice();
+        state.freshSession = true;
+        state.sessionAnswers = {};
+        state.shuffleOrders = {};
+        wrongIds.forEach((id) => {
+          delete state.optionMemos[id];
+          delete state.shuffleOrders[id];
         });
+        state.focusIndex = 0;
+        if (typeof beginStudySession === "function") beginStudySession("間違えた問題の復習");
+        state.mode = "focus";
+        saveState();
+        render();
+        requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
       });
-
-      document.getElementById("summaryCloseBtn")?.addEventListener("click", closeSessionToHome);
 
       requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
     }
@@ -5451,10 +5527,10 @@
       { key: "perfect", label: "完璧", color: "#60a5fa" }
     ];
     const CUSTOM_MODE_DESCS = {
-      custom: "選択した出題数・学習タグ・出題テーマの条件を組み合わせて、優先度順にバランスよく出題します。",
-      review: "要復習・まだまだ・過去に間違えた問題を優先して出題します（選択したテーマ・タグ範囲内）。",
-      random: "学習状況に関係なく、選択したテーマ・タグ範囲から分野均等にランダム出題します。",
-      bookmark: "ブックマーク（★）に登録した問題から、選択したテーマ・タグ条件に合う問題を分野均等に出題します。"
+      custom: "選択した条件（テーマ・タグ）から、優先度順にバランスよく出題します。",
+      review: "要復習・まだまだ・過去に間違えた問題を選択範囲から優先出題します。",
+      random: "学習状況に関係なく、選択範囲から分野均等にランダム出題します。",
+      bookmark: "★ブックマーク済みの問題から、選択範囲を分野均等に出題します。"
     };
     const CUSTOM_COUNT_OPTIONS = [10, 20, 30, 40, 50, 60];
 
@@ -5524,17 +5600,38 @@
 
       const tagCounts = { unlearned: 0, review3: 0, unsure2: 0, learned1: 0, perfect: 0 };
       QUESTIONS.forEach((q) => { tagCounts[getQuestionTagKey(q)]++; });
+      function getTagFaceSvg(key) {
+        if (key === "review3") {
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6" stroke-width="1.9"></circle><path d="M7.8 8.8l2.2 2.2M10 8.8l-2.2 2.2" stroke-width="1.8"></path><path d="M14 8.8l2.2 2.2M16.2 8.8l-2.2 2.2" stroke-width="1.8"></path><path d="M8.5 16.4c1.2-1.8 5.8-1.8 7 0" fill="currentColor" stroke-width="1.4"></path></svg>`;
+        }
+        if (key === "unsure2") {
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6" stroke-width="1.9"></circle><circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none"></circle><path d="M8.5 16c1-1.3 2.2-1.9 3.5-1.9s2.5.6 3.5 1.9" stroke-width="1.85" stroke-linecap="round"></path></svg>`;
+        }
+        if (key === "learned1") {
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6" stroke-width="1.9"></circle><circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none"></circle><path d="M8.5 14.3c1 2 6 2 7 0" stroke-width="1.85"></path></svg>`;
+        }
+        if (key === "perfect") {
+          return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6" stroke-width="1.9"></circle><path d="M7.5 10.2c.7-1.4 2.1-1.4 2.8 0" stroke-width="1.8"></path><path d="M13.7 10.2c.7-1.4 2.1-1.4 2.8 0" stroke-width="1.8"></path><path d="M8 13.8c1.1 2.8 6.9 2.8 8 0" fill="currentColor" stroke-width="1.4"></path></svg>`;
+        }
+        return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6" stroke-width="1.9"></circle><circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none"></circle><path d="M9 15h6" stroke-width="1.85" stroke-linecap="round"></path></svg>`;
+      }
+
       const tagsGrid = document.getElementById("customTagsGrid");
       if (tagsGrid) {
-        tagsGrid.innerHTML = CUSTOM_TAG_DEFS.map((t) => {
+        tagsGrid.innerHTML = CUSTOM_TAG_DEFS.map((t, idx) => {
           const on = customPrefs.tags.includes(t.key);
-          return `<button type="button" data-custom-tag="${t.key}" class="custom-tag-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold border transition ${
-            on ? "bg-[#1cc997]/18 border-[#1cc997]/65 text-white" : "bg-[#0f141c] border-slate-700/80 text-slate-400"
-          }">
-            <span class="w-2 h-2 rounded-full" style="background:${t.color}"></span>
-            <span>${t.label}</span>
-            <span class="text-[11px] tabular-nums opacity-80">${tagCounts[t.key]}</span>
-          </button>`;
+          const borderCls = idx > 0 ? "border-t border-slate-800/80" : "";
+          const labelColor = t.key === "unlearned" ? "#cbd5e1" : (t.key === "review3" ? "#e85d3f" : t.color);
+          return `<div class="custom-sheet-row flex items-center justify-between gap-3 px-4 py-3.5 ${borderCls}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="shrink-0 inline-flex items-center" style="color:${labelColor};">${getTagFaceSvg(t.key)}</span>
+              <span class="text-[14.5px] font-bold whitespace-nowrap" style="color:${labelColor};">${t.label}</span>
+              <span class="text-[13px] font-bold text-slate-400 tabular-nums whitespace-nowrap">${tagCounts[t.key]}問</span>
+            </div>
+            <button type="button" role="switch" aria-checked="${on ? "true" : "false"}" aria-label="${t.label}" data-custom-tag="${t.key}" class="custom-tag-btn custom-sheet-toggle">
+              <span class="custom-sheet-toggle-knob"></span>
+            </button>
+          </div>`;
         }).join("");
         tagsGrid.querySelectorAll(".custom-tag-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -5554,15 +5651,23 @@
         });
       }
 
+      const catCounts = {};
+      CATEGORIES.forEach((cat) => { catCounts[cat] = 0; });
+      QUESTIONS.forEach((q) => { if (catCounts[q.category] !== undefined) catCounts[q.category]++; });
       const catsGrid = document.getElementById("customCatsGrid");
       if (catsGrid) {
-        catsGrid.innerHTML = CATEGORIES.map((cat) => {
+        catsGrid.innerHTML = CATEGORIES.map((cat, idx) => {
           const on = customPrefs.categories.includes(cat);
-          return `<button type="button" data-custom-cat="${escapeHtml(cat)}" class="custom-cat-btn w-full min-w-0 rounded-xl px-2.5 py-2.5 border text-left transition ${
-            on ? "bg-[#1cc997]/18 border-[#1cc997]/65 text-[#5eead4]" : "bg-[#0f141c] border-slate-700/80 text-slate-400"
-          }">
-            <div class="text-[11px] sm:text-[12px] font-bold leading-snug tracking-[-0.02em] whitespace-nowrap">${escapeHtml(cat)}</div>
-          </button>`;
+          const borderCls = idx > 0 ? "border-t border-slate-800/80" : "";
+          return `<div class="custom-sheet-row flex items-center justify-between gap-3 px-4 py-3.5 ${borderCls}">
+            <div class="flex items-baseline gap-2 min-w-0">
+              <span class="text-[14.5px] font-bold text-slate-100 whitespace-nowrap">${escapeHtml(cat)}</span>
+              <span class="text-[13px] font-bold text-slate-400 tabular-nums whitespace-nowrap">${catCounts[cat] || 0}問</span>
+            </div>
+            <button type="button" role="switch" aria-checked="${on ? "true" : "false"}" aria-label="${escapeHtml(cat)}" data-custom-cat="${escapeHtml(cat)}" class="custom-cat-btn custom-sheet-toggle">
+              <span class="custom-sheet-toggle-knob"></span>
+            </button>
+          </div>`;
         }).join("");
         catsGrid.querySelectorAll(".custom-cat-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -5588,9 +5693,7 @@
       if (!box) return;
       box.innerHTML = CUSTOM_COUNT_OPTIONS.map((num) => {
         const active = pendingCustomCount === num;
-        return `<button type="button" data-pick-count="${num}" class="py-3 rounded-xl text-[14px] font-extrabold border tabular-nums transition ${
-          active ? "bg-[#1cc997] text-white border-[#1cc997]" : "bg-[#0f172a] text-slate-200 border-slate-700/80 hover:bg-slate-800"
-        }">${num}問</button>`;
+        return `<button type="button" data-pick-count="${num}" class="custom-count-opt tabular-nums${active ? " is-selected" : ""}">${num}問</button>`;
       }).join("");
       box.querySelectorAll("[data-pick-count]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -5609,12 +5712,13 @@
     });
 
     const customCountSheet = document.getElementById("customCountSheet");
+    const customTagsSheet = document.getElementById("customTagsSheet");
+    const customCatsSheet = document.getElementById("customCatsSheet");
     document.getElementById("customCountRowBtn")?.addEventListener("click", () => {
       pendingCustomCount = getCustomQuestionCount();
       renderCustomCountChips();
       customCountSheet?.classList.remove("hidden");
     });
-    document.getElementById("customCountCloseBtn")?.addEventListener("click", () => customCountSheet?.classList.add("hidden"));
     customCountSheet?.addEventListener("click", (e) => {
       if (e.target === customCountSheet) customCountSheet.classList.add("hidden");
     });
@@ -5626,16 +5730,18 @@
     });
 
     document.getElementById("customTagsRowBtn")?.addEventListener("click", () => {
-      document.getElementById("customTagsPanel")?.classList.toggle("hidden");
+      renderCustomStudyView();
+      customTagsSheet?.classList.remove("hidden");
     });
     document.getElementById("customTagsCloseBtn")?.addEventListener("click", () => {
-      document.getElementById("customTagsPanel")?.classList.add("hidden");
+      customTagsSheet?.classList.add("hidden");
     });
     document.getElementById("customCatsRowBtn")?.addEventListener("click", () => {
-      document.getElementById("customCatsPanel")?.classList.toggle("hidden");
+      renderCustomStudyView();
+      customCatsSheet?.classList.remove("hidden");
     });
     document.getElementById("customCatsCloseBtn")?.addEventListener("click", () => {
-      document.getElementById("customCatsPanel")?.classList.add("hidden");
+      customCatsSheet?.classList.add("hidden");
     });
 
     document.getElementById("customStartBtn")?.addEventListener("click", () => {
@@ -5714,7 +5820,7 @@
     render();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=118").then((reg) => {
+        navigator.serviceWorker.register("./sw.js?v=132").then((reg) => {
           reg.update().catch(() => {});
         }).catch(() => {});
       });

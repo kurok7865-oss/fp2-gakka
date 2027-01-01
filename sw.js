@@ -1,10 +1,10 @@
-const CACHE_NAME = "fp2-quiz-pwa-v118";
+const CACHE_NAME = "fp2-quiz-pwa-v132";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./manifest.json?v=118",
-  "./icon-192.png?v=118",
-  "./icon-512.png?v=118"
+  "./manifest.json?v=132",
+  "./icon-192.png?v=132",
+  "./icon-512.png?v=132"
 ];
 
 self.addEventListener("install", (event) => {
