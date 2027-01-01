@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FP2級 学科演習アプリ（CBT集中・折りたたみ一覧・ダークモード）</title>
   <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="./manifest.json?v=132" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=132" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=132" />
+  <link rel="manifest" href="./manifest.json?v=133" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=133" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=133" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -2663,8 +2663,8 @@
                   <div class="py-3 flex items-start gap-2.5">
                     <span class="shrink-0 w-5 h-5 rounded text-[11px] font-bold flex items-center justify-center mt-0.5 ${badge}">${dispIdx + 1}</span>
                     <div class="flex-1 min-w-0 space-y-1.5">
-                      <p class="text-[15px] sm:text-base text-slate-400 leading-[1.7]">“${escapeHtml(optText)}”</p>
-                      <p class="text-[15px] sm:text-base text-slate-100 leading-[1.7]">${formatChoiceNoteHtml(note, isAnsOpt)}${isPicked && !isAnsOpt ? ` <span class="text-[11px] font-semibold text-rose-300">（あなたの選択）</span>` : ""}</p>
+                      <p class="text-xs sm:text-sm text-slate-400 leading-[1.7]">“${escapeHtml(optText)}”</p>
+                      <p class="text-xs sm:text-sm text-slate-100 leading-[1.7]">${formatChoiceNoteHtml(note, isAnsOpt)}${isPicked && !isAnsOpt ? ` <span class="text-[11px] font-semibold text-rose-300">（あなたの選択）</span>` : ""}</p>
                     </div>
                   </div>
                 `;
@@ -2762,7 +2762,7 @@
             ${notesHtml}
             <div class="mt-2 pt-2.5 border-t border-slate-800">
               <div class="text-[11px] font-bold text-slate-300 mb-1">まとめ</div>
-              <p class="text-[15px] sm:text-base text-slate-200 leading-[1.7]">${linkifyTerms(q.explanation)}</p>
+              <p class="text-xs sm:text-sm text-slate-200 leading-[1.7]">${linkifyTerms(q.explanation)}</p>
               <p class="text-[10.5px] text-slate-400 mt-1.5">※ 点線の用語をタップすると Google 検索（FP2級）が開きます。</p>
             </div>
             <div class="mt-3 flex justify-end">
@@ -2816,7 +2816,7 @@
       `;
       return `
         ${bodyTopRowHtml}
-        <p class="text-[0.80rem] sm:text-base font-medium text-slate-100 leading-[1.7] mb-3">${linkifyTerms(q.prompt)}</p>
+        <p class="text-xs sm:text-sm font-medium text-slate-100 leading-[1.7] mb-3">${linkifyTerms(q.prompt)}</p>
         ${q.image ? `<div class="relative mb-3.5 rounded-xl overflow-hidden border border-slate-700 bg-slate-950/60 cursor-zoom-in" data-action="zoom-img" data-qid="${q.id}"><span class="pointer-events-none absolute top-2 right-2 z-10 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-950/85 border border-[#1cc997]/40 text-[#5eead4]">🔍 タップで拡大</span><img src="${q.image}" alt="${escapeHtml(q.topic)}の資料画像" class="w-full h-auto block" loading="lazy" /></div>` : ""}
         <div class="space-y-2">${optionsHtml}</div>
         ${explanationHtml}
@@ -5820,7 +5820,7 @@
     render();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=132").then((reg) => {
+        navigator.serviceWorker.register("./sw.js?v=133").then((reg) => {
           reg.update().catch(() => {});
         }).catch(() => {});
       });
