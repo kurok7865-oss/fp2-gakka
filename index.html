@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FP2級 学科演習アプリ（CBT集中・折りたたみ一覧・ダークモード）</title>
   <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json?v=114" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=114" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=114" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -302,7 +303,52 @@
     html.light-theme .bg-slate-800 {
       background-color: #f1f5f9 !important;
     }
-  </style>
+  
+    .brand-wordmark {
+      color: #ffffff;
+    }
+    .brand-wordmark .brand-num {
+      color: #fb7185;
+    }
+    html.light-theme .brand-wordmark {
+      color: #0f172a;
+    }
+    html.light-theme .brand-wordmark .brand-num {
+      color: #e11d48;
+    }
+    .brand-badge {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fb7185;
+    }
+    html.light-theme .brand-badge {
+      background: rgba(225, 29, 72, 0.10);
+      border: 1px solid rgba(225, 29, 72, 0.34);
+      color: #be123c;
+    }
+
+    .analysis-pill-btn {
+      background: linear-gradient(95deg, rgba(220, 38, 38, 0.22) 0%, rgba(225, 29, 72, 0.22) 50%, rgba(244, 63, 94, 0.22) 100%);
+      border: 1px solid rgba(251, 113, 133, 0.46);
+      color: #fecdd3;
+    }
+    .analysis-pill-btn:hover {
+      background: linear-gradient(95deg, rgba(220, 38, 38, 0.32) 0%, rgba(225, 29, 72, 0.32) 50%, rgba(244, 63, 94, 0.32) 100%);
+    }
+    html.light-theme .analysis-pill-btn {
+      background: linear-gradient(95deg, rgba(220, 38, 38, 0.12) 0%, rgba(225, 29, 72, 0.12) 50%, rgba(244, 63, 94, 0.12) 100%);
+      border: 1px solid rgba(190, 18, 60, 0.38);
+      color: #be123c;
+    }
+
+    html.light-theme .bg-\[\#0bd599\],
+    html.light-theme .bg-\[\#1cc997\],
+    html.light-theme .bg-\[\#059669\],
+    html.light-theme .bg-emerald-500,
+    html.light-theme .bg-emerald-600 {
+      color: #ffffff !important;
+    }
+</style>
 </head>
 <body class="min-h-screen pb-[88px]">
   <div class="max-w-2xl mx-auto px-1 sm:px-4 py-2 sm:py-5">
@@ -311,7 +357,11 @@
       <!-- Brand + Exam Date Pill -->
       <div class="flex items-center justify-between gap-[8px] px-[2px] pt-[2px]">
         <div class="flex items-center gap-[6px] min-w-0 select-none">
-          <span class="text-[19px] font-black italic tracking-tight text-slate-100 whitespace-nowrap leading-none">FP2級学科</span>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABXCAYAAAD750AtAAAmHklEQVR42u19aZRd1Xnl3t+9rybNRAMSSAxGgCU0oJJkCTCFbcBgA7bxKtrukLjT7aRjJ93uxk7S7e528WwvJ16xE8cZO3GcON3pjvXsJB5IsGWGMgZEQZlRsjECCU1ICNBUqum9c3b/OOfed1/VK1GoJOL0yl3UAqRX9517hv3tb3/DJV7lEmAE/PMXr+isSZ8x4gkAD3jY1r/68RPby4DPPrsJ3QkAdKPiCQj/H10CiJ4eVrZt4y2Viiv++YErbj6v3bW80dGvTY3nw1V/c+aDf/tjoceIsj/RfTnZBXju4ou7Eqb3ttAwIkHiAZBbDbgP8HelHS39Z/X3D9Z/rzsBKmJhgf55TnyPoXsbWZz0zhs6Xm4rrUy9dYHcIPBCkPMppCSPy+s9sx/c9PBkFiCd9EAcfS3BqKDUAywZF7SSC4z21gGPnuqQe3Ln8tXfE5JvJTNKW7ilMpTvHID/3BZC6DGgLKLsUQF2behub/Oja0uJve0Q7fLEY5kn5hAQwSEJVVGjBKqv5XsmvQBMQUkG0ACoKqkmedIDsKSNtiIxW3Hcu4/oWPWxnZes+Sa8r3DbY9sQ4WgyO+KnYeKJss/G+eK6d19YSnmTV/U6JnaxhA5SNZCjBF4hCFCESAiE0UoZ+vYAKJ+iBWiCXQSQRBTTkLzgvQxM2sg1CW3NoPGjuy/pvIO0L5395MN3E2UfTkQPf9oWomHHA3hx401XpuKtkq4VMN+IUQ8MGzFIABIIQqAo0UB4xp1WTcVTfgJUg5g0N6wKC2LFxaAks2TGNCbvO+5d955L1n3XG77IJx6+EyhLgMWF9P+0E5+NI078hhu6DPZBer7dEzMBDkI4IgIEKSAVIAN8XIR4mzALBCSXhGcqv/r321QfgOEmFOQUJpNxMRIn6ZirOQFJuyXXQ7hj18p139i1Yt2VBDwBL/SYJkEGTgerCXATxnFw4w3rDq6/8cuJ+L8B3QhIBA4RqgIwCAaF+aXg1TgJIugBCgBKr2Eck18AUtLYPyIkjHqpNsPSpJ1mAiTJCRABkkwEaMDVnEBOY3ITxbueX7Hhy3tWrrsw4C2UUdjXD+chouwPrb/xvINveufvwOvroG4GkFIYBOkhWfbsQJx0cRrBGQKHRYwgfMgBEiBBUlV+0htqKrvPt5DwwLPwuOa4858akX8yJTk9SZMEJNC4EAR43DlHMp1h9guU3bdn5caP/eSCC1pvQcVtApLTP/ndSWaLXlx3/Qcd3D8S/CUKLQYMQjCQceLhSDhAJYKzAZRIPA7oMz7l+wHskJiG+5LRDtSQyE/2FKYMS0cAVgGwFdDtYdLU+GHK4hHLcB8AjKie8/TjvQTufbaz8/MY8l3H6H6OwHXTLZk+IqAmZdBEkokPJ8KXkmR+C+232THvnbtWzf2NJY9v6cs2xKl25Or3rbhj625cfpC1T0H2DgkjgAZAWpjF+HHBgWwh0ALpAMi7Dfza7BZ7iL2VAQB4ZeN7HSmJJnoIgDwmtJPhkXpuJ7ZtIyrBWU0FJAQcwk9uOzIH7FUfTEqfO//8mZuee27gDf39RwB8E8A3dy5bvWzA8VaSP9tGW1IT4CAn0KI9S6qSnJyfZulVw959b/eqyz/Bx+//Al7D90/W0Gb3Orj+HT83rNqnAJxN6Eh0U0oAJFIUqgBKom+DuM0RX0vEv5uz5e925vfr6bFn/nH7dGKkDUAKaRikCFCC5Khm1BYgUK4v0D1dXWn67NKlf7rDbEbNo0/iE1T1Rxc8++yesQ+fEvIcv7oE6Mx0C+AEWAXd7EbFR/7/8T3L1/7xsNwHSfvFaZYuHPIOHvLMFgJMBlzNpWYzSsTv7l552WrV/G3ctuWVwuaYIuRU3Evrr5vphE/K+w+AJMHs/vlWCvaT0yA8bcYvJc7+ZtbDf/9yTlN7AJTLYLnsD3R1e4yKcXEThPkSaCqZ941zVPb3dHWl66sL5zsrLU3oL64Ba0zJkVTAullmK4aJ7iHvIaT7d1x08fYdnnclQ8c+iz17hoPt4YSQMCdJsr/TLaj4Or3rJrdWdgPo2bly/V8e9+7XU+LftjFpGfTeBQQLsFQTBHmfMvmAT/nGPSuv/GU+8f1Hp7IIm4CEqLj9ndevcHJfpGwdgYHIFi0cRDgFMzWL4BFBX2pn2+9Oe7CyN9vtt5cjTS3XoWx+S6uOVIecAvsJE0TAIFaTaENQ1q4N3e2z0/TXvON6l3AB4Oc5oM1o7ZC/30AOHffeDXlfFYDE7MwZSXqFo/7jcFvb9Mlg8UvN6aknKq4HsE3oTs59om/Hkif7PuQcrht2/vvTkiRJSQrBYGUL4aBRkuuN/o49Ky+/kYDTSTAkoTu5BXAvdV57Dem/DvFNAI5HA8vMfin4QjMh3O3lb57b9+2PTdtS2avu7kQAWS77cjOn8dg8rwYxTUS+GvkcaJardoB8b0JsBDSfwbAfEXQYwJAFuotEkYE4yQ1670EeamtpyXceJUrjGZMAufoJGHeVAX9LXAgBtnhr3z2Dwy9fO+hrHwf8oVaaSfUdTqBF8DUjF9K4ac+qK36BqLjgqU6KsUV+X3H7115zqwf+CtCZAAYQn1FhsryANgAvA7zt0Cu1d83vu+M+RWbISsWdaPPtxh5IgftnHjAJGUE6l9N7tXZ4Soe9NCjRxWdIGFlTMz+AFqFhcu7B5NhKOTo8m9CdXLh9+8jiJ/p+c0TubSPyd6VkIqGq/IGZ1uS9gW0l2pf2rL78o4E69vBEtDk6VyTK/sW1b/8IwD8A2EJwBEBJwUgmFD2IRNJdhHvXvL5v/+GF2+8cUU/umL3qMy1u7ZARXvBx8ukVx1AquGJKSvKkAYSRQsMmzvhuE2kBAgd83aGo1SkaxtLT1wINt6DiBHATkJz3xCOPHqm1vrsm//l4xHwdkmgO8h5gG0uf2736zf81MImeE2yMMPkHOq/+DQ//28g8IygJGAGQ8gLaJfTOSw7dOrfvzm1FuJnsc+weGaQkD1JgJCwCIUpJ3QjTVTPMU7QgguiDvwpnE8kLgjjdTK8mGlHwcw61vya6SCBjTckl23oHFj+55WPy+GUQQy00k+Ti58xBqMqr3ZLP7Lv0ytuiE5U02TQJUfYH1rztwwI+CWEobrIkB9GM60CtBnuOW7YMCT3pq8FN0xMw+1iwAcED8MWRNOjRtSq9JBAFIaEu1tlYx6o+SY07uzZxNEcuKZ2U0xQMbDgNS5568C9E/6+89HJbkiQ+0uAEoAdU9b4K8dP7Vr/5AwRcT+PYjYB7Yc3VtwD4NMDBuCuZo3M+XookPH1rhLOT8jWeibATl5T5/icbtaC0JJCZ/VThBzaRFqR4AooQNCFUEUwWVE9aTCuehsWPPfQPNacbq17PTzMzhD8XgZqDRgTUSH7uxdVXXl8O2oxlTtYLa655K6HPB41HNShqM4W9FWdKCiuiqXjbS3fNkJTLY4r/UNK4iEyBPUTXJx8YbeI4JVWEoBMZPqtWp6xmxtOQnP3UAw8OUe8akZ41MBFwHJI3sATKA5hRg338J9dd15oZzB1dXW2E+ySIeSJ9MG5RHIhOVmGyGSdqSkrwM0uOsW4Ug3mZOMaruN7ZQgVdDBQnPYi0AcMarwOnSK/JFuH8x+5/fFT+XR54AlBJ4KioanbUSXTM2Ocys6SOg0gFdAQWLQNE5Q8cLVUdjxQkGztFY1bmiBmazVGtSj/ewgarAE5+FNUmlDMYoVMrmmWO1zmP37+V0PsBPAMigajojiQEWhtk2bRFQbUELMRIIQaYgaiC4BhPA/1Uj+zScCcDLCqnCoZ8jB+AtCQrskVF0x0CmPVjyJObrNNyERV3T1dXuuixH2yD+FECo4VvNN9kzSn6bKKzyRbrATfmJivuUnJqG2doQTStyqJhkWZBGAPdvrh52Th7xjiQJiqbDhc83ImiPCK44DQswlW9vcHIevc8gn5T2Cwc9aVWjRmHBEE5xWMjm6NEBt5OymNMUOvklL5wx4gDPhwAeFnimzlMcXl8+JeidKfmAWQCmDXmu17vsCEB75G2CGqhIqRMZIpiRISqj5PK4FeAoKCmnOpBMhMNFHkpSjWncd5SHa7ZoDrE32l6HXOOYzDfN6ORB07jIpTM+bpiJx8fQ8AL9SNeapUCQ4KoQDElKYCQAgoEW5Ad9VMSaKBEeg9m4Xnlkz0Btc/lmzDGoAVNCsprqlOt1/MajQaMhKQQhiZVW1SawPkTMzOgCD/KJiX8h0RQU+ZA7TOznLMC1WQzMA9+AOXHwL1gwHgIqnsWmDEwTuWsvd4LUCpAXzBk8gL9vvG+h+qELMo+hB/jh8GikynY1DbT0NGw70WFL2YAOUBVJRxrhCN4RmYWHTIFCNJE1ObYdDdmkGrQYBz0OmXgxlQQAVHIcm6CE0AiQ1ovwTBGQ1QuS2hKKLQTOyPv8SEnSsHgj9ci6nyMmZ8QNhIbaOhJEE8Gzid/uiEo7GSIoBPlmymwBEwyRb7hoZgsGOE3c8yYM1VNEU7PDVJrsDIS4T3l0USLsAaaGSFS8PJBS0EzCEITCCJQi2faQ3KuIHSdrqslH7R8RgI4sVeacXKHkLmWK5VRC2B2AqYKQee2HxBJUfSqL3SY77Tu5ykJYQhkwkVOxAJpsxMde8+jYzxfCVIVUJXASCPunibwqSVeCPJ02EmBtSXjbAADDwziKWOgCnnyYKSKiu7CVCHoGdQJsUWBh2I4D7X6vqaLUkQuWbNgr05mGwQ48J5IItqOLjidC8BqzmoCqmTZkE38AGbyJBWli0IUVRExwhHxU4SgpfHsx+gKi/GRCWhozJwLRzA7EHZivJ9ddCUyCx5S1LP8SL4O1DROq0Cvulc5jpMr8gs1IG4uSzPqD9Ej1ZSliGh4fcb/lWdvVtEAQTExTXUksUgoJjbCBGCFHMcCzjlILgpagk6dGnoCb7NB9BFkwMJmTqnqonsz4QA+xHeCBjOlMY0MMvMtikadzYQbUmxAEOYe/Wv2R9Tkf+cdLJ0+Q0CLG0sklFA0I3mwOsLxRxxSQX3LPdCCilsIjExpzLsLG9jq7CYuSLUJi26MDUQXThNGXATA0xrEOOVsIttpjRGn04I+Zqq7nGHcTTMjCFeHlRgAKbCMoBkgE+umzJ0Xzz7TZ1GW3MgqO2H1E9AYlA9By4wKecRwnjsJdTlIA8HQHZxXPW12oNX7bDJD5jsnkHEU00IESvThR16ZFCAZC16/TdUG4Bnk4p7gs/Ghid7nx9liCFGDMwBZ2oDGc+rDJ9b/I7SdTggajWmkitE7RgM8ryBHLyq1ZzE/GbP0D+W6S0aFQvZgyJ+d8sCGFpDj5o1BtWrQDkpqiD2EiRchGNkEgpgrV77IghpxVq+zNh2j3XVXVo14vDsE+YrbT8U0d+ZyuhodypO3AdEIx+B/xPnGIYzxoaAQC8hV0wyCxv6CXGDcbmzsgaArqIwAGBS+Radz8lszb0ch9RKeUK0oRyfVuazrkPXYO1iUFvMUWqcsS20Kl2vtqEfW4g9BSmSJrsERC8Oni6ZMdYkiiCdsRnRMsMOzx8mN+fnKKgVfj5PAfCblA6emHyfGWaBJMS4rNArFOVnQKar9SEYGmQc+x1zVsRCEgmAmgDQJMK8QUNZIoAa5kGIkPOFmHks13tvPH9BbLM08rVoQq5Lk80gXx7tQi0rtgpilmkSmETdIIeCkwMg9QXlp6qk0yorzCidNUtokJEkWXXLPTMS0OkLlBZeuFrx2HXU1jjsDhVOSeZXPl06nES4xdwDrwZWG79tXHcpoagZT9c0CtUByCg9cRcgNxYkigZOioQGCsogMC4JIQ5He7EIko9GFDxvKGIII2U08iVz8mn0iMTrc0QvyZ+857RYgc7CiF9OMxtOY5QJRceewCmErwTRLW8nTyaVk6tCIQmZcfVO0FD5zOIs9MKOWkkImtRlzT44gUKPgJDnkAfD6VcsnQpLgJbrIaJG40+cHiNUAj8XN07ROQRYJgifogr3SZ0eGcLPIf6DQbll6C6E0v0X5pMa1e2SQWYrjGMmhkc67agjbFEW6sOmdh48RuvBbLvgHTJp5t2mGoQ05lSEV4WSTcycbkAHz4IpvNK+NeBx0Fu8AJIDKCx7Z/EdLtn33lYPHhz8i6G8lTSdQCzilQkOHkz0BGguJAqRqwb4ozg3r6TJ1DSnTMnym6pNeQhLPqR2b6TnG61L0YiLjMFHwLmk9bQsQpYgGIzSBFOElmIA2AZ8+s/97fxKq8Hvskm29AyPprNtAfE0ah6xT8U7gcx4SVVdD0ySqOnUPGRSZjGMgXSwUIENe5WiUqvyMo2P9NPrA/WNFIDw8qMSNnDYIaskcKMU647j/iwEZV2oXJE+i1YDfOrN/8//c1N2dZM03egBbsqUydLxj+NcE/R2AWZpi9eXi1o68P0TmdDCLNFcbIYiE95CH4AnWECp0BAYjbMGzkou9Zzya+urVcRZHod5Tp/MEZGpi4XspgMW0lFcGDxuIxAvl+f13fVHose5KvWtXGfA96LHzenuH583FfwL1VZDTp+oJk3lWlgfkosajJsNnBj7FtEpTdMQIGHNJiBnON8e8BldbkGSn8wSMKjiYWe5ZBj67i0xp5Lg52acX/fB7nwvwVB5nDMsoe0HknXeOlNpbf8VBlfBMU2ibU4zHBq1KBJr6AcjyIrIUS4EeZCqyBsARqhJMQm5FFuk5XNAnAkDZWAx+HSJiuSdsHOfKCiCffuAYgO+MYyVNcFgA2fuNwwDunsqYhmcf8zOOTG+A+Jhy3jRal4jOE45ZeVX2SJASCxkuVvDIlHHYZsep/pB5Fs5pF+NgAEJJ3ERVPTYZjaGQQT2l5LilQwvYeNsISMD4binRO2SjdlqPiDES/2BCYvyS0MwJ6n/jYmXm57SegNYw1KDlRz1CzSfWT/5EYcrNBHdiJ9QoFOeecUsz8M5VOHoERywT6ehcSHIrtpiIgeQ5BUegBDKWO+WONU57c8rRUKcmMWY6xKhKkQX1nKpyl9dwnTt/vg+ZcWqUIgCD0kY/IGhmyptrIcboM/Eqs6t5wTEz3aUBxupfVMj1IOmA06dFtJhlGZjMdfHGqlmW/wnanm3dCvgsyy3PAxAgJWjasCnztfJqDgNIi40wQopdQ4SHmmVFCFIei41+QJaJ5goofcrhaCT+u+DHR6hfmHnm/sDqt6za23n1EkzkpJ1iTqCeHlseNmU1Mv8I8TTGHmfj7E5sa2ZjYhXWqM3luYaeAI54V6iUV7HONXM5HAQt2bNnqN4DDtyEUHl+arSgrLghD/aJhG8ZsISA9q1+6zKQv5N4P7upZnhqKADV05NRds9y2XNbZRRkTTAXP+TDlmTT1qGMGOpj3znF4Gpa15Ho4nnyBFJRybGCHF2KenCIDTJGoDgKYPHON676jMD7zPNxPv3oPqDiCruRHKMWnsQEZBnFDqCD6Oc+/c2BPWvfvNic/kDk4sQ0Utd2yqdo4rNWlhDKZQHAi53vWdjSzuXe2QYKi0HV8m6J8j7kYZTGLeDYzcFg0JA2FNCHcJ8ASyjZ7DFUKidaeZKsQHKWgF8F9EGf8MUdyy99DMJdaVLbzCef3JPN3yZ0JyfbU9oEpyyhiahBOL5zVdc5bc6+IOIiQkdq1ZPvgTp2sird3XZLpeIyJ+2lDd1nGVwXoKsIXuI954BqRWgCErMi8gRslAp9Qy31CUaV1P2DLDs+zGGaBREKgZtctTtWMCZVQharS/KqwDp8DQUeq7MpXAjyvd6Xdj+/ovMeo756don3sb9SHberJkNDR6typcRHzdAbOSphVqvZ74tYQ+C4gGSqNWxZc26Wyx6V0FDklY3v2kjxZrDaJXBR7Bs6SGgUobNiIoyhYKQvyhGs1RjqMGRSFheTQKOJSiOP8jFcn/N7UbSCDUhp3sNXQ883Zm0OstT3NNrxqsjD0UNbAM+fF/ju3Z59zy9fX0mc7uCPyy8XjParLoTMJNHB4pmVdzRbLPjzARsk1ALZkKYy8Vkn33JZO1a9a/aMae5tLzneZNI6gLMkjBA6GissQ61yBAMDvbJ6hKzZn6t3S1GaCiM15kUZyMIIkGdsuViQeoI6mmleM+t/6aRa1OSneyg1oEqwFvzTeoiSdcFgBNBgSFrGFaC/zKX80PMr1n+VZhU+vmXviaDp9qIRpjxF7yEloIWgEkcgpTkjpulkoCZ0RS/rwLp3nGmJvZteN8HbBbF4ZRTCYYYUilB35CEYveo5wEYgDd0gBQOPjKSFBlS1WpaxUQzih9g7GHFTSnK7Gr0winmBhgD2H23dNmf24L+m53Ial0tcDuKNBsyNiDQUjDKjARYJC4tBDYfyHVxgwu1y+uDuS9b/9Sj45Tc8VTmQQdMJhDEJosEy0p2XG8YUm6RFr824hq7oFbe384a5pUS3EnwfhcWEHxQwCFgCoQRmEULGUjAyxJnZFv2glwE87YTtCbBV5n90RvuxZzJdyo90eKaD9YStrNlCjOancZd5K5Tz5xlfs+oWfO0L/YN4AfcBuA8AXli5ctqxavXCEtONBK+UsJbEopB6zUEjRxRtikIdgoysgagCWgTgEyXyfbtXbfijs4/P/ktuL4/0AHb7WFiiKTiSNEGuUG+hPLYBcnQS3WqLcKOurvSl49PeB/p/D9hFpIYgDiBUvbSAWTlsnhBQItAeQwD7Cf7QCQ+mCR6ZkXQ8x96vDI+jrgD3VQdtepr7T4hEQgiVmj6NIlas287S9igQwzx0aDiKV7YJsPM7Ow0AOvvP93yichzAo/Hnj/YsX754FMllVHKNURsFnh0VwqEQaWNSaAU8CmGYwLkUf3dP+5Gbd63e8Jklj23pzXqW3p6HgJzJgkpb2B8+2zhUCGmzJE5q16Osg+uuX3twiP8ZhqsIOAMOSWGPxBpGEqopRAhbY4XRC17oM/Ieh+oP5z34zX0N9+/uTvqfmxPm54aFDuUyCPgXzkiGMOSquZOFvL0oJTA11MvPmXvMdKBaR2bMOH/vws4dfCG+GaO/P2JbPwRYf2dnEhak33Hr1t0Avgrgq3uWL19cU+t1BrwbxFoAHSKGY+8li50rEhBDAAYBXUZnm3atuuzPh1trv8W+vqPq7Czd3t+vXS0lllytRWgMCCiLxfLE1e8CWEG3EeXQO9TrVwT8HKDpBAcsbMek3qgtr7aeDuE4gX4Q326lu2taYdKFHuvv/HbSOX260Nvr4hs2XJweAMCBru7p7UNaIsIk1CKNICRj6NbBNFoFq6t1oAGjFBZ4j8rIrMH9z85cvh/AT5KEz8jz2da25Fk+9thB9PfnmH1PV1c6Y2CAhcX4My1b9pVdaL+KwAdJXENoOsij2UIo05fIAQBm0oc7RtI1e1dd8Sn2/+B+ANg7MlxCkmaFDSiUNyqWboNCzVepCSRqD1TcC53XvEke/93AdSAGAA6FVYwiDOli9c9MAaMUe73sywcG0h9csq0y2jDp55/vWSk79NcVkqNd75/rRkcXM0kvgPAGAYvN2ULC/4zAGSKqWWIxCsUhRRbkFUYck2CZADgT4CIyJP45LyM5NDLi9z33xhVbKesbpR5on9XxxJLe3qH8wbu60v6BAbK/fxTAdwF89/lL3nQNqF8mdLXEFOTR0DY0FpJDNYFDFFaJ+sqe1Zf/yVmz0i8cOlgbHEpYbIhUb/uSJ8ABLWNYUAY56u5OXtp59BclfEjADJCHCKRZfVzodkgAmCmiBmCzhL/4mb5v3Jt9l7q60nsBsLdcQz88+vuhrg+0HR45uoxJsg7iGld1F9GSMyG1EqwZ6bzgPVELKZUZhDLm6YbDnEa3ViZ55speHuZxAEZjM66kLobhHAOWyvSeVuGQOzr01M6LV9+nlJurw8d+yN7ekUwmvrGzM1nb318956mHNgPY/PzKtTdS+gjEjaJGDDaYMVgCKcgRAi0SP7H3sLuUJfsKiGps3C/kbIJFt96NWDVfgNAxt+z2dl695MUdRz4B4GqQQ5CGGerbFHmaBLUBTCjcC/DP5vZ9M4+UPdLZWersv8Gxt1wDgJ9cd13rGQPTVideVx6qDqynJRdDnAkDJFUNNiRiVLGHP1koycvb1QgopLDzmaVLv0dgA8BhgKLVHYXY2jcmksWq+uxlBarXZIkoQWY0HIO4lcDmEnHnoq2P/ij7oqeWLWtZvm1blYD2dnZ2uNH03xD8MKmFAo/FiJIhRtwYdK0ZEvdbWJgW5Sqs5XW3DO0jjieGm+c9cs/T6upK2dtbe3nd2zfWvP88wfNAHhJpiO8akdFFJ3IWaTsN+L0zlnRUGD1gdP5Syv4/zRW1gxtvvrjk/Vs82UXyYgHtID2DFhZgnZkTaxYKSszlqkF+OnOdQZHG/pDbL7zwTgAbM12DIc3aVP8F1WUHZnWtyptiWKaCxt6kYCvEVgIvwfB97/V/zl1+websNVDq7Cyxv78KAM+9ceM5ral+1QPdoiWkRg1sgSLft8xZtBoMNcWGLyEXIaYiioRxUA7vXfjY3T8ioANrr75ZwGcptoIcis/jQ4sw1mBokVCloaKa/5P5/d95Idvxa+PY1N2dHN41+mYP3gzDlRBmEhxleHFDFBUsS3dgDJmYWbE01ur2KhaHxLCBF9hG8ofcvnTpnSLjCQBJyuLrI0K9B1lPD4cZY4IjYneegu4hC78bToyVQHRYWNgHCHz57DZ9i/39VQFEV1fC3t4aAOxecfn1pP9vIpdCGLRIDiIlcIWebzEfiUnw8UJIT5Arpbxxbt/d2/avufoXQfwGAROtZvENKwTkSWdCO4w/Bu235j10x70ZxqO31xHQpu7u5G27Rt9O4lYBaym0wmwY0ijNsnIkZmoKC7kB2c4IX2ceooyZgMZ6/YzgSWsX8Ci3X3jh1yRdRpoD0EqyFWArpCTm/XjAaiBrgGoGG43KZD0sH/RuC/GInK+HaFk4mh2AeRD3y/OL52zt+27hwUXA7Vq14SzAftOEmwgOCKwGfKFQj2n7mN1hOQQJxsBg3k2zywH8uoDhmAKSGkyCPMhWgm0Gfr1m6SfPfOhbB+5BV3pVF5BthEPrb3yrM/0CxMti5dbRhPSipci0K9HD4OtNmEx5kb5kMGsN1UdMBKQRxIUg2wwTHCE5EhvKPsofXXTRosS52aVSqbXm/WxzOINJMpfyczy5AMR8iHMBziU4A4ZpENtIpjFHogbR5dUywXMzYxZEJADUIgNoM3JQwB3e4Q/O3da3rXj01dWV7j5cvS2RfSQUgXKQ2TuCItqHtvN5ExQZaBKGSTwGcgOAUYI+SzMIiMBpIEdF/M786zf8MctlX4SbF9ddfyGZfJjk2wG1MsBWbAptFg1hRnuzMhWDmDJsBkGsghglOCjiCMVDnniJxAGjvUzikHM4VCrhUM3paEmtwzUbGZpU9OiRzs7SnEPoADDLWkYXOfBcg84heYGICww8T+JcEokAb7ARUCMBeuljkwwHohpeg8JpoA4a7U8XtePPuWXLUBEG9q284jpPfNqI+RCG4w4U6oYuX4DQlkyEsQ2woRjPyGoEHGXTQezz5j++sG/z3QJ4b1dX8pbe3trezhs6Wsz9PGm3ApwvYIg5lASVmDADUQJYCqdIFDgM8mWIuyHsMOOz3vweettTTWoH6NzA3GsuPT6ZXtQc0/YJFYDdAIBuABW9mmS8a8OGdvfKwDlIkotFriC5gp5LSZ0NYytlHtAwyEHBnGUGhUhAa6PQD8/PnL31wQcE2L3osregt7Zn5RUX0vA5eq5BgkGAaaZLJTD5PChkWWSo0LrFRKIKsB3Aw970Xxb2bd6RMSQAeGn9dRsk+yjAS0EOAaiFkAYlY0KgJKGFIM04JHAvgGcBPEXY04K2H2mZceC8MRpQM8W1O8wrupctU2Owrjy5Mp3swW8HeDuA8JoSABNEuPatvmJedXToIhouhdda0JYLWEBjCYIjGOKpIbAwB+Ax7+3zS5564PczynrJtm2j+1ZfMQ/i7xG82hNHQ7d3kcj6AtExM/ohwSC8sQnmREwn+K3E7Nfn9t15NGNf6upKDw61/yrFD4MsQTgS30FnBrQE9Y8jIvZB3ArhUZltNd+xfW7fXx9tOjfd3YZ8csvFqvzJJIpNPYSHoLcQCO3px37m+YsuXcTWdCWly7xsvQEXgZgVxbSB+E6XGZD9r7b26v+Y29d3NFuEVzqvnjXsRv8QwDtAvhJTYgjSxzIjAvBiCNJTEMk5IL5eU9ttZ/V/ezC7165l157RNi35FIn3CDwafDtrj5mdr0j8Cc36XI0PVcmnz47vj2k22beXgdtfQ2TvtC3ABLCGbFHGBlv2dnZ21IbSNZboWohdNLtIQkpqQGDJwB/UHD5+ztYHns0M5QsrV07zNuuLoN1g0iuCpUHgFoPfgignUAbOFvG1BS9VP8bne4cz2Dnced0bqsZPA1of3zTSQWBQwDbA7kpS3b1jdP/TmWFugJDKMuEUTPbrtQAT6vBAuSGF8MCyrumjHF5Ls2sBbIBhCWAzKGxnoo8sevSBR7JF2HFOV1tpjn7bwJsIHhdDKVakeTWjVRWcpcp8Hvovwd/oSone2kud1673Zp8FcB7EAQK7Rd5P2XfmDrY/zii25THr8LYkvR4vpf4neYdjQVjLF+P5FVfMSeDfDOKdAN9OogW0D5312H3f2ITu5BZU3E8uuK512vTBLxjsnTIMQfm7WGqEdQD4+z08fNva/v7qpu7u5JZKxR1Ye+17AXwB4FEQ303IfzRXe+iM/u8daUw/yY3i69oE4HVfgOYnozFPf8/KKy+FufcBuMqYfHbRo9//W3V3J6yE94HVqsN/7oE3gzwa8W6mjPfyjOTfLdy8+Xj22f3rrv1ZCv/BgM018m8WPvydrT8Nk/5TswATwFQ+IbtWbTjLVLqCJf/gWf3378omdteqt55VMv9/QZwfxfxnmLS9f8HD/7A/+8yBS6+9wJNXJMR3Mq2n2Xf8y9V8May+Q4MwNnbn7u3sunjfpW/p37/mLQ/v7ey6uHFXR5mj8DvFv/uXa5JX9u6x8QsUFmR/51uv2X/p1W/L0luaL+RPzylvdv0/5P1Rv7Amzk4AAAAASUVORK5CYII=" alt="FP2級 学科" class="h-[21px] w-auto shrink-0 block" />
+          <div class="flex items-center gap-[6px] min-w-0">
+            <span class="brand-wordmark text-[21px] font-black italic tracking-[-0.03em] whitespace-nowrap leading-none pr-[2px] inline-block" style="transform: translateY(-1.5px);">FP<span class="brand-num">2</span></span>
+            <span class="brand-badge text-[10.5px] font-extrabold tracking-[0.12em] px-[7px] py-[3px] rounded-full whitespace-nowrap leading-none">学科</span>
+          </div>
         </div>
         <button id="examDateBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-[6px] text-[11px] font-bold text-slate-100 bg-[#181f29] hover:bg-[#222c3b] border border-slate-700/80 rounded-full px-[12px] py-[6px] transition shadow-sm">
           <svg class="w-[14px] h-[14px] text-[#1cc997]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -320,7 +370,7 @@
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
-          <span id="examDateLabel">試験日を更新</span>
+          <span id="examDateLabel">試験日</span>
         </button>
       </div>
 
@@ -329,10 +379,15 @@
         <div class="flex items-start justify-between gap-[8px]">
           <div>
             <div class="flex items-center gap-[8px] text-[16px] font-bold text-slate-100 leading-tight">
-              <svg class="w-[16px] h-[16px] text-[#1cc997] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4 3a1 1 0 011 1v1.08l13.2 2.64a1 1 0 01.08 1.94L15 11l3.28 1.34a1 1 0 01-.08 1.94L5 16.92V21a1 1 0 11-2 0V4a1 1 0 011-1z"/>
+              <svg class="w-[16px] h-[16px] text-[#1cc997] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
               </svg>
-              今日の目標
+              今日の実績
             </div>
             <div class="flex items-baseline gap-[6px] mt-[12px]">
               <span id="todayCount" class="text-[36px] font-black text-white leading-none tabular-nums">0</span>
@@ -341,10 +396,10 @@
           </div>
           <div class="flex flex-col items-stretch gap-[8px] shrink-0">
             <span id="todayGoalBadge" class="w-full inline-flex items-center justify-center px-[12px] py-[4px] rounded-full text-[12px] font-bold bg-[#1cc997]/15 text-[#1cc997] border border-[#1cc997]/30 whitespace-nowrap leading-none">
-              まずは1問から！
+              今日の目標数！
             </span>
-            <button id="homeAnalysisBtn" type="button" class="w-full inline-flex items-center justify-center gap-[4px] px-[12px] py-[6px] rounded-full text-[12px] font-bold bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-400/35 whitespace-nowrap leading-none transition active:scale-[0.98]">
-              <span aria-hidden="true">📊</span><span>分析</span>
+            <button id="homeAnalysisBtn" type="button" class="analysis-pill-btn w-full inline-flex items-center justify-center gap-[6px] px-[12px] py-[6px] rounded-full text-[12px] font-bold tracking-[0.04em] shadow-sm whitespace-nowrap leading-none transition active:scale-[0.98]">
+              <svg class="w-[14px] h-[14px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg><span>分析</span>
             </button>
           </div>
         </div>
@@ -363,13 +418,11 @@
 
         <button id="quickOmakaseBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-[16px] p-[14px] flex items-center gap-[14px] transition shadow-sm">
           <div class="w-[44px] h-[44px] rounded-[12px] bg-[#1cc997]/15 border border-[#1cc997]/25 flex items-center justify-center shrink-0">
-            <svg class="w-[20px] h-[20px] text-[#1cc997]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm7 12l.9 2.6L22.5 17.5l-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z"/>
-            </svg>
+            <svg class="w-[20px] h-[20px] text-[#1cc997]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M5 7l-2.5 6a3 3 0 005 0L5 7z"></path><path d="M19 7l-2.5 6a3 3 0 005 0L19 7z"></path><path d="M8 21h8"></path></svg>
           </div>
           <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-white">おまかせ出題</div>
-            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">学習状況に応じて、新しい問題と復習問題をバランスよく出題します。</div>
+            <div class="text-[15px] font-extrabold text-white">バランス</div>
+            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">未学習・要復習・まだまだ・あと少しをバランスよく組み合わせて出題します。</div>
           </div>
         </button>
 
@@ -382,8 +435,8 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-white">復習優先出題</div>
-            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">間違えた問題や、要復習・不安ありの問題を優先して出題します。</div>
+            <div class="text-[15px] font-extrabold text-white">復習優先</div>
+            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">間違えた問題や、要復習・まだまだの問題を優先して出題します。</div>
           </div>
         </button>
 
@@ -398,8 +451,8 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-white">ランダム出題</div>
-            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">学習状況に関係なく、問題をランダムに出題します。</div>
+            <div class="text-[15px] font-extrabold text-white">ランダム</div>
+            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">学習状況にかかわらず、全600問からランダムに出題します。</div>
           </div>
         </button>
 
@@ -447,7 +500,7 @@
           </button>
           <button type="button" data-stat-bucket="learned1" class="stat-bucket-btn w-full flex items-center gap-[10px] py-[6px] px-[6px] -mx-[6px] rounded-[12px] hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
             <div class="w-[82px] shrink-0 flex items-center gap-[6px] text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
-              <span class="text-[#2ecc71] text-[11px]">●</span>覚えた
+              <span class="text-[#2ecc71] text-[11px]">●</span>あと少し
             </div>
             <div class="flex-1 h-[12px] bg-[#0f141c] rounded-full overflow-hidden relative">
               <div id="statLearnedBar" class="h-full bg-[#2ecc71] rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -456,7 +509,7 @@
           </button>
           <button type="button" data-stat-bucket="unsure2" class="stat-bucket-btn w-full flex items-center gap-[10px] py-[6px] px-[6px] -mx-[6px] rounded-[12px] hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
             <div class="w-[82px] shrink-0 flex items-center gap-[6px] text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
-              <span class="text-[#f1c40f] text-[11px]">●</span>不安あり
+              <span class="text-[#f1c40f] text-[11px]">●</span>まだまだ
             </div>
             <div class="flex-1 h-[12px] bg-[#0f141c] rounded-full overflow-hidden relative">
               <div id="statUnsureBar" class="h-full bg-[#f1c40f] rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -508,12 +561,15 @@
 
     <!-- Collapsible Analytics Dashboard -->
     <section id="statsAccordion" class="hidden accordion-item bg-slate-900 border border-slate-800 rounded-2xl shadow-md overflow-hidden mb-3.5" data-open="false">
-      <button id="statsToggleBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800/60 transition">
-        <span class="text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          分野別スコア・弱点分析（タップで閉じる）
+      <button id="statsToggleBtn" type="button" class="w-full px-[16px] py-[12px] flex items-center justify-between gap-[8px] text-left hover:bg-slate-800/60 transition">
+        <span class="flex items-center gap-[8px] min-w-0">
+          <span class="w-[8px] h-[8px] shrink-0 rounded-full bg-emerald-400"></span>
+          <span class="flex flex-col leading-tight min-w-0">
+            <span class="text-[15px] font-bold text-slate-100 leading-snug">分野別スコア・弱点分析</span>
+            <span class="text-[11px] font-medium text-slate-400 leading-none mt-[2px]">タップで閉じる</span>
+          </span>
         </span>
-        <svg class="chevron w-4 h-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <svg class="chevron w-[18px] h-[18px] shrink-0 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
         </svg>
       </button>
@@ -650,7 +706,7 @@
       </div>
 
       <!-- Start Button -->
-      <button id="customStartBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#0bd599] hover:bg-[#10e0a3] text-[#042218] text-[15px] font-extrabold shadow-lg transition active:scale-[0.99]">
+      <button id="customStartBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#0bd599] hover:bg-[#10e0a3] text-white text-[15px] font-extrabold shadow-lg transition active:scale-[0.99]">
         学習を開始する
       </button>
     </section>
@@ -671,14 +727,11 @@
     <section id="statsView" class="hidden space-y-3 mb-24">
       <div class="relative flex items-center justify-center px-0.5 pt-0.5 min-h-[36px]">
         <h1 class="text-[18px] font-black text-slate-100 leading-none">実績確認</h1>
-        <button id="statsShareBtn" type="button" class="absolute right-0 inline-flex items-center gap-1 text-[11px] font-bold text-[#5eead4] hover:text-white border border-[#1cc997]/40 bg-[#1cc997]/15 hover:bg-[#1cc997]/25 rounded-full px-3 py-1.5 transition whitespace-nowrap">
-          共有
-        </button>
       </div>
 
       <!-- 3-way Segment Control -->
       <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#181f29] border border-slate-800/90">
-        <button type="button" data-stats-range="week" class="stats-range-btn py-2 rounded-xl text-[13px] font-bold transition bg-[#1cc997] text-[#052e23]">週間</button>
+        <button type="button" data-stats-range="week" class="stats-range-btn py-2 rounded-xl text-[13px] font-bold transition bg-[#1cc997] text-white">週間</button>
         <button type="button" data-stats-range="month" class="stats-range-btn py-2 rounded-xl text-[13px] font-bold transition text-slate-300 hover:text-white">月間</button>
         <button type="button" data-stats-range="all" class="stats-range-btn py-2 rounded-xl text-[13px] font-bold transition text-slate-300 hover:text-white">全期間</button>
       </div>
@@ -703,43 +756,43 @@
         <div id="statsBarChart" class="pt-1"></div>
       </div>
 
-      <!-- 2x3 KPI Cards (隙間トレ v41-v44準拠) -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
+      <!-- 2x3 KPI Cards (隙間 v74-v79 統一仕様) -->
+      <div id="statsKpiGrid" class="grid grid-cols-2 gap-[10px]">
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
           <div class="text-[11px] font-semibold text-slate-400">解答数</div>
-          <div id="kpiAnswers" class="text-[20px] font-black text-white mt-1 tabular-nums leading-tight">0問</div>
-          <div id="kpiAnswersSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">1日平均 0問</div>
+          <div id="kpiAnswers" class="mt-[4px] text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">問</small></div>
+          <div id="kpiAnswersSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">1日平均 0問</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
           <div class="text-[11px] font-semibold text-slate-400">学習時間</div>
-          <div id="kpiTime" class="text-[20px] font-black text-white mt-1 tabular-nums leading-tight">0分</div>
-          <div id="kpiTimeSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">1日平均 0分</div>
+          <div id="kpiTime" class="mt-[4px] text-white tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">分</small></div>
+          <div id="kpiTimeSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">1日平均 0分</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
           <div class="text-[11px] font-semibold text-slate-400">進捗率</div>
-          <div id="kpiProgress" class="text-[20px] font-black text-[#60a5fa] mt-1 tabular-nums leading-tight">0.0%</div>
-          <div id="kpiProgressSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">1日平均 0.0%</div>
+          <div id="kpiProgress" class="mt-[4px] text-[#60a5fa] tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0.0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">%</small></div>
+          <div id="kpiProgressSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">1日平均 0.0%</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
           <div class="text-[11px] font-semibold text-slate-400">学習日数</div>
-          <div id="kpiDays" class="text-[20px] font-black text-[#f5c946] mt-1 tabular-nums leading-tight">0日</div>
-          <div id="kpiDaysSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">最大連続 0日</div>
+          <div id="kpiDays" class="mt-[4px] text-[#f5c946] tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">0<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">日</small></div>
+          <div id="kpiDaysSub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">最大連続 0日</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[14px]">
           <div class="text-[11px] font-semibold text-slate-400">正答率</div>
-          <div id="kpiAccuracy" class="text-[20px] font-black text-[#0bd599] mt-1 tabular-nums leading-tight">--%</div>
-          <div id="kpiAccuracySub" class="text-[11px] text-slate-400 mt-1 tabular-nums">前期比 --</div>
+          <div id="kpiAccuracy" class="mt-[4px] text-[#0bd599] tabular-nums" style="font-size:20.5px;font-weight:900;line-height:1.15;">--<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">%</small></div>
+          <div id="kpiAccuracySub" class="text-[11px] text-slate-400 mt-[4px] tabular-nums">前期比 --</div>
         </div>
-        <button id="openTrendModalBtn" type="button" class="text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.98] border border-blue-400/35 hover:border-blue-400/60 rounded-2xl p-3.5 transition flex flex-col justify-between">
-          <div class="text-[11px] font-semibold text-blue-300 flex items-center gap-1">📈 学習推移分析</div>
-          <div class="text-[15px] font-black text-white mt-1 leading-tight">推移グラフ</div>
-          <div class="text-[11px] text-slate-400 mt-1">タップして開く ›</div>
+        <button id="openTrendModalBtn" type="button" class="text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.98] border border-blue-400/35 hover:border-blue-400/60 rounded-[16px] p-[14px] transition flex flex-col justify-between">
+          <div class="text-[11px] font-semibold text-blue-300 flex items-center gap-[4px]">📈 学習推移分析</div>
+          <div class="text-[15px] font-black text-white mt-[4px] leading-tight">推移グラフ</div>
+          <div class="text-[11px] text-slate-400 mt-[4px]">タップして開く ›</div>
         </button>
       </div>
 
       <!-- Detailed Analytics Trigger -->
-      <button id="statsOpenDetailBtn" type="button" class="w-full px-4 py-3 rounded-2xl text-[13px] font-bold bg-[#181f29] hover:bg-slate-800 text-[#5eead4] border border-[#1cc997]/35 transition">
-        📊 詳細な分野別スコア・弱点分析を開く
+      <button id="statsOpenDetailBtn" type="button" class="w-full px-[16px] py-[12px] rounded-[16px] text-[13.5px] font-bold bg-[#181f29] hover:bg-slate-800 border border-[#1cc997]/35 transition flex items-center justify-center" style="color:#34dfb0;gap:6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg><span>詳細分析</span>
       </button>
     </section>
 
@@ -763,7 +816,7 @@
       <div class="bg-slate-900 rounded-2xl max-w-md w-full p-4 sm:p-5 my-2 shadow-2xl border border-slate-700 space-y-3.5 max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-slate-100">⇄ 履歴の共有・引継ぎ</h2>
+            <h2 class="text-[15.5px] font-bold text-slate-100 whitespace-nowrap tracking-[-0.01em] leading-snug">⇄ 履歴の共有・引継ぎ</h2>
             <p class="text-[11px] text-slate-400 mt-1">
               スマホとPCの間で解答履歴・復習マーク・並び順を移せます（外部サーバーへの送信は一切ありません）。
             </p>
@@ -931,7 +984,7 @@
                   <circle cx="15.2" cy="10" r="1.2" fill="#f5c946" stroke="none"></circle>
                   <path d="M8.5 16c1-1.3 2.2-1.9 3.5-1.9s2.5.6 3.5 1.9" stroke-width="1.85" stroke-linecap="round"></path>
                 </svg>
-                <div class="text-[13px] font-extrabold leading-tight text-[#f5c946] whitespace-nowrap">不安あり</div>
+                <div class="text-[13px] font-extrabold leading-tight text-[#f5c946] whitespace-nowrap">まだまだ</div>
                 <div class="text-[10.5px] font-semibold text-slate-400 leading-tight whitespace-nowrap">あと2回復習</div>
               </button>
               <button type="button" data-conf="learned1" class="conf-btn rounded-[14px] py-[9px] px-[4px] flex flex-col items-center justify-center gap-[3px] border transition">
@@ -941,7 +994,7 @@
                   <circle cx="15.2" cy="10" r="1.2" fill="#0bd599" stroke="none"></circle>
                   <path d="M8.5 14.3c1 2 6 2 7 0" stroke-width="1.85"></path>
                 </svg>
-                <div class="text-[13px] font-extrabold leading-tight text-[#0bd599] whitespace-nowrap">覚えた</div>
+                <div class="text-[13px] font-extrabold leading-tight text-[#0bd599] whitespace-nowrap">あと少し</div>
                 <div class="text-[10.5px] font-semibold text-slate-400 leading-tight whitespace-nowrap">あと1回復習</div>
               </button>
               <button type="button" data-conf="perfect" class="conf-btn rounded-[14px] py-[9px] px-[4px] flex flex-col items-center justify-center gap-[3px] border transition">
@@ -964,7 +1017,7 @@
             ← 前の問題
           </button>
           <span id="sheetCounter" class="text-[12px] font-semibold text-slate-400 px-[2px] whitespace-nowrap">1 / 600</span>
-          <button id="sheetNextBtn" type="button" class="px-[12px] py-[12px] rounded-[14px] text-[14px] font-extrabold bg-[#1cc997] hover:bg-[#22dca7] text-[#042a1f] shadow-[0_0_16px_rgba(28,201,151,0.35)] disabled:opacity-45 disabled:cursor-not-allowed transition whitespace-nowrap leading-none">
+          <button id="sheetNextBtn" type="button" class="px-[12px] py-[12px] rounded-[14px] text-[14px] font-extrabold bg-[#1cc997] hover:bg-[#22dca7] text-white shadow-[0_0_16px_rgba(28,201,151,0.35)] disabled:opacity-45 disabled:cursor-not-allowed transition whitespace-nowrap leading-none">
             次の問題 →
           </button>
         </div>
@@ -976,7 +1029,7 @@
   <div id="examDateModal" class="hidden fixed inset-0 z-[65] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-[#181f29] border border-slate-700 rounded-2xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-extrabold text-white">📅 試験日・今日の目標を設定</h2>
+        <h2 class="text-sm font-extrabold text-white">📅 試験日を設定</h2>
         <button id="closeExamDateModalBtn" type="button" class="text-slate-400 hover:text-white text-sm px-2 py-0.5">✕</button>
       </div>
       <div class="space-y-3 text-xs">
@@ -991,7 +1044,7 @@
       </div>
       <div class="flex items-center justify-between gap-2 pt-1">
         <button id="clearExamDateBtn" type="button" class="text-xs text-slate-400 hover:text-rose-300 px-2.5 py-2 rounded-xl border border-slate-700/80 transition">クリア</button>
-        <button id="saveExamDateBtn" type="button" class="flex-1 text-xs font-extrabold bg-[#1cc997] hover:bg-[#22dca7] text-[#052e23] px-4 py-2.5 rounded-xl transition">保存する</button>
+        <button id="saveExamDateBtn" type="button" class="flex-1 text-xs font-extrabold bg-[#1cc997] hover:bg-[#22dca7] text-white px-4 py-2.5 rounded-xl transition">保存する</button>
       </div>
     </div>
   </div>
@@ -1070,7 +1123,7 @@
         </div>
       </div>
       <div class="flex justify-end">
-        <button id="closeStudySettingsBtn" type="button" style="padding:9px 20px;font-size:13.5px;font-weight:800;border-radius:12px;color:#042218;background:#0bd599;white-space:nowrap;">閉じる</button>
+        <button id="closeStudySettingsBtn" type="button" style="padding:9px 20px;font-size:13.5px;font-weight:800;border-radius:12px;color:#ffffff;background:#0bd599;white-space:nowrap;">閉じる</button>
       </div>
     </div>
   </div>
@@ -1142,17 +1195,18 @@
         <button id="customCountCloseBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-[18px] leading-none" aria-label="閉じる">×</button>
       </div>
       <div id="customCountChips" class="grid grid-cols-3 gap-2"></div>
-      <button id="customCountApplyBtn" type="button" class="w-full py-3 rounded-2xl bg-[#0bd599] hover:bg-[#10e0a3] text-[#042218] text-[14.5px] font-extrabold transition">設定する</button>
+      <button id="customCountApplyBtn" type="button" class="w-full py-3 rounded-2xl bg-[#0bd599] hover:bg-[#10e0a3] text-white text-[14.5px] font-extrabold transition">設定する</button>
     </div>
   </div>
 
   <!-- 学習推移分析モーダル (隙間トレ v41-v44準拠) -->
   <div id="trendModal" class="hidden fixed inset-0 z-[72] bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
-    <div class="w-full max-w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto bg-[#10182b] border border-[#25334a] rounded-2xl p-4 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between gap-2">
+    <div class="w-full max-w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto bg-[#10182b] border border-[#25334a] rounded-[16px] shadow-2xl">
+      <div class="trend-modal-head sticky top-0 z-10 flex items-center justify-between gap-[8px] px-[16px] py-[12px] rounded-t-[15px]" style="background-color: #be123c;">
         <h2 class="text-[16px] font-black text-white leading-tight">学習推移分析（学科）</h2>
-        <button id="closeTrendModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center text-[18px] leading-none transition" aria-label="閉じる">×</button>
+        <button id="closeTrendModalBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center text-[18px] leading-none transition" aria-label="閉じる">×</button>
       </div>
+      <div class="p-[16px] space-y-[12px]">
 
       <div class="flex items-center justify-between gap-2">
         <select id="trendRangeSelect" class="bg-[#0f172a] border border-slate-700 rounded-xl px-2.5 py-2 text-[12px] font-bold text-slate-100 focus:outline-none focus:border-[#1cc997]">
@@ -1164,7 +1218,7 @@
           <option value="7">直近7日</option>
         </select>
         <div class="inline-flex p-0.5 rounded-xl bg-[#0f172a] border border-slate-800">
-          <button type="button" data-trend-metric="count" class="trend-metric-btn px-3 py-1.5 rounded-lg text-[12px] font-bold transition bg-[#1cc997] text-[#052e23]">問題数</button>
+          <button type="button" data-trend-metric="count" class="trend-metric-btn px-3 py-1.5 rounded-lg text-[12px] font-bold transition bg-[#1cc997] text-white">問題数</button>
           <button type="button" data-trend-metric="accuracy" class="trend-metric-btn px-3 py-1.5 rounded-lg text-[12px] font-bold transition text-slate-300 hover:text-white">正解率</button>
         </div>
       </div>
@@ -1178,6 +1232,24 @@
         </div>
         <div id="trendWeeklyTable" class="space-y-2"></div>
       </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 学習分析モーダル (隙間 v80 統一仕様) -->
+  <div id="analyticsModal" class="hidden fixed inset-0 z-[73] bg-black/75 backdrop-blur-sm flex items-center justify-center p-[10px] sm:p-[16px]">
+    <div class="w-full max-w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto bg-[#10182b] border border-[#25334a] rounded-[16px] p-[16px] shadow-2xl">
+      <div class="flex items-center justify-between gap-[8px] mb-[14px]">
+        <h2 class="flex items-center text-[16px] font-black text-white leading-tight" style="gap:7px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34dfb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="#34dfb0" stroke="none"/></svg>
+          <span>学習分析</span>
+        </h2>
+        <button id="closeAnalyticsModalBtn" type="button" class="rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center text-[18px] leading-none transition" style="width:34px;height:34px;" aria-label="閉じる">×</button>
+      </div>
+      <div id="anKpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;"></div>
+      <div id="anSummaryBar" style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.6);border:1px solid rgba(51,65,85,0.6);margin-bottom:10px;"></div>
+      <div id="anRadarBox" class="flex justify-center my-[6px]"></div>
+      <div id="anCategoryList" class="space-y-[6px] mt-[8px]"></div>
     </div>
   </div>
 
@@ -2103,10 +2175,10 @@
           targetCount = remaining > 0 ? remaining : 10;
           goalCalcNote = `試験当日！（残り${remaining}問）`;
         } else {
-          if (examDateLabel) examDateLabel.textContent = "試験日を更新";
+          if (examDateLabel) examDateLabel.textContent = "試験日";
         }
       } else if (examDateLabel) {
-        examDateLabel.textContent = "試験日を更新";
+        examDateLabel.textContent = "試験日";
       }
       if (state.dailyGoalOverride && state.dailyGoalOverride > 0) {
         targetCount = state.dailyGoalOverride;
@@ -2133,7 +2205,7 @@
       if (todayBarEl) todayBarEl.style.width = `${Math.min(100, (todayAnswered / Math.max(1, targetCount)) * 100)}%`;
       if (todayBadgeEl) {
         if (todayAnswered >= targetCount) todayBadgeEl.textContent = "今日の目標達成！";
-        else if (todayAnswered === 0) todayBadgeEl.textContent = "まずは1問から！";
+        else if (todayAnswered === 0) todayBadgeEl.textContent = "今日の目標数！";
         else todayBadgeEl.textContent = `あと${targetCount - todayAnswered}問！`;
       }
 
@@ -2298,7 +2370,7 @@
           </div>
           <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs font-semibold ${overallAcc !== null && overallAcc >= 60 ? "text-emerald-300" : "text-amber-300"}">
+              <div class="text-[13px] leading-relaxed font-semibold text-emerald-300">
                 ${judgeText}
               </div>
               ${wrongCount > 0 ? `<button id="retryWrongBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 transition">不正解 ${wrongCount}問だけ復習</button>` : ""}
@@ -2386,7 +2458,7 @@
         }
 
         const numCls = isAnswered && origIdx === q.answerIndex
-          ? "bg-[#1cc997] text-[#052e23]"
+          ? "bg-[#1cc997] text-white"
           : isAnswered && origIdx === selected
           ? "bg-rose-600 text-white"
           : "bg-slate-700 text-slate-200";
@@ -2439,7 +2511,7 @@
                 const isAnsOpt = origIdx === q.answerIndex;
                 const isPicked = origIdx === selected;
                 const badge = isAnsOpt
-                  ? "bg-[#1cc997] text-[#052e23]"
+                  ? "bg-[#1cc997] text-white"
                   : isPicked
                   ? "bg-rose-600 text-white"
                   : "bg-slate-600 text-slate-100";
@@ -2474,25 +2546,25 @@
           </div>`;
         }
         if (confKey === "unsure2") {
-          return `<div id="expMasteryPill" class="shrink-0 flex flex-col items-center justify-center leading-none" style="color:#f5c946;background:rgba(245,201,70,0.16);${pillStyleBase}" aria-label="不安あり">
+          return `<div id="expMasteryPill" class="shrink-0 flex flex-col items-center justify-center leading-none" style="color:#f5c946;background:rgba(245,201,70,0.16);${pillStyleBase}" aria-label="まだまだ">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9.6" stroke-width="1.9"></circle>
               <circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none"></circle>
               <circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none"></circle>
               <path d="M8.5 16c1-1.3 2.2-1.9 3.5-1.9s2.5.6 3.5 1.9" stroke-width="1.85" stroke-linecap="round"></path>
             </svg>
-            <span style="font-size:10.5px;font-weight:800;line-height:1;white-space:nowrap;">不安あり</span>
+            <span style="font-size:10.5px;font-weight:800;line-height:1;white-space:nowrap;">まだまだ</span>
           </div>`;
         }
         if (confKey === "learned1") {
-          return `<div id="expMasteryPill" class="shrink-0 flex flex-col items-center justify-center leading-none" style="color:#0bd599;background:rgba(11,213,153,0.16);${pillStyleBase}" aria-label="覚えた">
+          return `<div id="expMasteryPill" class="shrink-0 flex flex-col items-center justify-center leading-none" style="color:#0bd599;background:rgba(11,213,153,0.16);${pillStyleBase}" aria-label="あと少し">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9.6" stroke-width="1.9"></circle>
               <circle cx="8.8" cy="10" r="1.2" fill="currentColor" stroke="none"></circle>
               <circle cx="15.2" cy="10" r="1.2" fill="currentColor" stroke="none"></circle>
               <path d="M8.5 14.3c1 2 6 2 7 0" stroke-width="1.85"></path>
             </svg>
-            <span style="font-size:10.5px;font-weight:800;line-height:1;white-space:nowrap;">覚えた</span>
+            <span style="font-size:10.5px;font-weight:800;line-height:1;white-space:nowrap;">あと少し</span>
           </div>`;
         }
         if (confKey === "perfect") {
@@ -2774,8 +2846,8 @@
 
     const CONF_META = {
       review3: { label: "要復習", sub: "あと3回", badgeCls: "bg-rose-500/15 text-rose-300 border-rose-500/35" },
-      unsure2: { label: "不安あり", sub: "あと2回", badgeCls: "bg-amber-500/15 text-amber-300 border-amber-500/35" },
-      learned1: { label: "覚えた", sub: "あと1回", badgeCls: "bg-sky-500/15 text-sky-300 border-sky-500/35" },
+      unsure2: { label: "まだまだ", sub: "あと2回", badgeCls: "bg-amber-500/15 text-amber-300 border-amber-500/35" },
+      learned1: { label: "あと少し", sub: "あと1回", badgeCls: "bg-sky-500/15 text-sky-300 border-sky-500/35" },
       perfect: { label: "完璧", sub: "復習不要", badgeCls: "bg-[#1cc997]/15 text-[#5eead4] border-[#1cc997]/40" }
     };
 
@@ -3755,7 +3827,7 @@
       const quickOmakase = document.getElementById("quickOmakaseBtn");
       if (quickOmakase) {
         quickOmakase.addEventListener("click", () => {
-          if (typeof beginStudySession === "function") beginStudySession("おまかせ出題");
+          if (typeof beginStudySession === "function") beginStudySession("バランス");
           state.mockActive = false;
           state.activeBucketIds = null;
           state.freshSession = true;
@@ -3815,7 +3887,7 @@
             const lv = state.confidence && state.confidence[q.id];
             return lv === "review3" || lv === "unsure2" || (typeof state.answers[q.id] === "number" && state.answers[q.id] !== q.answerIndex);
           });
-          if (typeof beginStudySession === "function") beginStudySession("復習優先出題");
+          if (typeof beginStudySession === "function") beginStudySession("復習優先");
           state.filter = "all";
           let _reviewIds;
           if (hasWrongOrReview) {
@@ -3861,7 +3933,7 @@
           state.shuffleOrders = {};
           state.search = "";
           const _si = document.getElementById("searchInput"); if (_si) _si.value = "";
-          if (typeof beginStudySession === "function") beginStudySession("ランダム出題");
+          if (typeof beginStudySession === "function") beginStudySession("ランダム");
           state.filter = "all";
           state.category = "all";
           state.mode = "focus";
@@ -3961,8 +4033,8 @@
         const bucket = btn.dataset.statBucket;
         const labelMap = {
           perfect: "完璧✨",
-          learned1: "覚えた",
-          unsure2: "不安あり",
+          learned1: "あと少し",
+          unsure2: "まだまだ",
           review3: "要復習",
           unlearned: "未学習"
         };
@@ -4167,8 +4239,8 @@
               <span class="px-2 py-0.5 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 tabular-nums">全${tot}問</span>
               <div class="flex items-center gap-2 text-slate-300 tabular-nums">
                 <span class="text-[#60a5fa]" title="完璧">✨${cPerf}</span>
-                <span class="text-[#0bd599]" title="覚えた">✓${cLearn}</span>
-                <span class="text-[#f5c946]" title="不安あり">?${cUnsure}</span>
+                <span class="text-[#0bd599]" title="あと少し">✓${cLearn}</span>
+                <span class="text-[#f5c946]" title="まだまだ">?${cUnsure}</span>
                 <span class="text-[#fb7185]" title="要復習">!${cRev}</span>
                 <span class="text-slate-400" title="未学習">○${cUn}</span>
               </div>
@@ -4270,7 +4342,7 @@
       document.querySelectorAll(".stats-range-btn").forEach((btn) => {
         const active = btn.dataset.statsRange === statsRange;
         btn.className = active
-          ? "stats-range-btn py-2 rounded-xl text-[13px] font-bold transition bg-[#1cc997] text-[#052e23]"
+          ? "stats-range-btn py-2 rounded-xl text-[13px] font-bold transition bg-[#1cc997] text-white"
           : "stats-range-btn py-2 rounded-xl text-[13px] font-bold transition text-slate-300 hover:text-white";
       });
 
@@ -4450,15 +4522,29 @@
         const el = document.getElementById(id);
         if (el) el.textContent = txt;
       };
-      setTxt("kpiAnswers", `${cur.answers}問`);
+      const setHtmlKpi = (id, markup) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = markup;
+      };
+      const kpiUnit = (u) => `<small style="font-size:12.5px;color:#94a3b8;font-weight:700;">${u}</small>`;
+      const formatDurationKpiHtml = (totalSec) => {
+        const sec = Math.max(0, Math.round(totalSec || 0));
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        if (h > 0) return `${h}${kpiUnit("時間")}${m}${kpiUnit("分")}`;
+        if (m > 0) return `${m}${kpiUnit("分")}${s}${kpiUnit("秒")}`;
+        return `${s}${kpiUnit("秒")}`;
+      };
+      setHtmlKpi("kpiAnswers", `${cur.answers}${kpiUnit("問")}`);
       setTxt("kpiAnswersSub", `1日平均 ${avgAns}問`);
-      setTxt("kpiAccuracy", curAcc !== null ? `${curAcc.toFixed(1)}%` : "--%");
+      setHtmlKpi("kpiAccuracy", `${curAcc !== null ? curAcc.toFixed(1) : "--"}${kpiUnit("%")}`);
       setTxt("kpiAccuracySub", accDiff !== null ? `前期比 ${accDiff >= 0 ? "+" : ""}${accDiff.toFixed(1)}%` : "前期比 --");
-      setTxt("kpiProgress", `${masteryPct.toFixed(1)}%`);
+      setHtmlKpi("kpiProgress", `${masteryPct.toFixed(1)}${kpiUnit("%")}`);
       setTxt("kpiProgressSub", `1日平均 +${progDaily.toFixed(1)}%`);
-      setTxt("kpiDays", `${cur.days}日`);
+      setHtmlKpi("kpiDays", `${cur.days}${kpiUnit("日")}`);
       setTxt("kpiDaysSub", `最大連続 ${maxStreak}日`);
-      setTxt("kpiTime", formatDurationJP(cur.seconds));
+      setHtmlKpi("kpiTime", formatDurationKpiHtml(cur.seconds));
       setTxt("kpiTimeSub", `1日平均 ${formatDurationJP(avgTime)}`);
 
     }
@@ -4650,9 +4736,6 @@
     });
 
     // Wire StatsView controls
-    document.getElementById("statsShareBtn")?.addEventListener("click", () => {
-      document.getElementById("shareHistoryBtn")?.click();
-    });
     document.querySelectorAll(".stats-range-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         statsRange = btn.dataset.statsRange;
@@ -4668,15 +4751,129 @@
       if (statsOffset < 0) statsOffset += 1;
       renderStatsView();
     });
-    document.getElementById("statsOpenDetailBtn")?.addEventListener("click", () => {
-      currentAppTab = "home";
-      state.statsOpen = true;
-      state.mode = "list";
-      render();
-      requestAnimationFrame(() => {
-        const panel = document.getElementById("statsAccordion");
-        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    function computeCurrentStreakDays() {
+      const d = new Date();
+      let streak = 0;
+      for (let i = 0; i < 366; i++) {
+        const cur = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+        const rec = studyLog[dateKeyOf(cur)];
+        if (rec && rec.answers > 0) streak += 1;
+        else if (i === 0) continue; // Allow today not answered yet without breaking yesterday's streak
+        else break;
+      }
+      return streak;
+    }
+
+    function openAnalyticsModal() {
+      const modal = document.getElementById("analyticsModal");
+      if (!modal) return;
+      renderAnalyticsModal();
+      modal.classList.remove("hidden");
+    }
+
+    function renderAnalyticsModal() {
+      const answeredQs = QUESTIONS.filter((q) => typeof state.answers[q.id] === "number");
+      const totalAns = answeredQs.length;
+      const totalOk = answeredQs.filter((q) => state.answers[q.id] === q.answerIndex).length;
+      const overallPct = totalAns > 0 ? (totalOk / totalAns) * 100 : 0;
+      const todayKey = dateKeyOf(new Date());
+      const todayAns = (studyLog[todayKey] && studyLog[todayKey].answers) || 0;
+      const streakDays = computeCurrentStreakDays();
+
+      const unitSm = (u) => `<small style="font-size:11.5px;font-weight:700;">${u}</small>`;
+      const kpiWrap = document.getElementById("anKpis");
+      if (kpiWrap) {
+        const cellStyle = "border-radius:12px;padding:10px 4px;text-align:center;background:rgba(15,23,42,0.65);border:1px solid rgba(51,65,85,0.55);";
+        const vStyle = "font-size:17.3px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;";
+        const kStyle = "font-size:9.9px;font-weight:700;margin-top:2px;color:#94a3b8;white-space:nowrap;";
+        kpiWrap.innerHTML = `
+          <div style="${cellStyle}"><div style="${vStyle}color:#f1f5f9;">${totalAns}${unitSm("問")}</div><div style="${kStyle}">累計解答</div></div>
+          <div style="${cellStyle}"><div style="${vStyle}color:#1cc997;">${totalAns > 0 ? Math.round(overallPct) : 0}${unitSm("%")}</div><div style="${kStyle}">正答率</div></div>
+          <div style="${cellStyle}"><div style="${vStyle}color:#60a5fa;">${todayAns}${unitSm("問")}</div><div style="${kStyle}">今日の解答</div></div>
+          <div style="${cellStyle}"><div style="${vStyle}color:#f7d164;">${streakDays}${unitSm("日")}</div><div style="${kStyle}">連続学習</div></div>
+        `;
+      }
+
+      const sumBar = document.getElementById("anSummaryBar");
+      if (sumBar) {
+        const pctColor = totalAns === 0 ? "#94a3b8" : overallPct >= 60 ? "#0bd599" : "#f43f5e";
+        sumBar.innerHTML = `
+          <span style="font-size:13.5px;font-weight:700;color:#e2e8f0;">総合: ${totalAns}問中 ${totalOk}問正解</span>
+          <span style="font-size:16.8px;font-weight:800;font-variant-numeric:tabular-nums;color:${pctColor};">${overallPct.toFixed(1)}%</span>
+        `;
+      }
+
+      const radarCats = [
+        { cat: "ライフプランニング", short: "ライフ" },
+        { cat: "リスク管理", short: "リスク" },
+        { cat: "金融資産運用", short: "金融" },
+        { cat: "タックスプランニング", short: "タックス" },
+        { cat: "不動産", short: "不動産" },
+        { cat: "相続・事業承継", short: "相続" }
+      ];
+      const catStats = radarCats.map((item) => {
+        const cAns = QUESTIONS.filter((q) => q.category === item.cat && typeof state.answers[q.id] === "number");
+        const cOk = cAns.filter((q) => state.answers[q.id] === q.answerIndex).length;
+        const pct = cAns.length > 0 ? (cOk / cAns.length) * 100 : null;
+        return { ...item, ans: cAns.length, ok: cOk, pct };
       });
+
+      const cx = 160, cy = 140, maxR = 86;
+      const strokeCol = overallPct >= 60 && totalAns > 0 ? "#0bd599" : "#f43f5e";
+      const fillCol = overallPct >= 60 && totalAns > 0 ? "rgba(11,213,153,0.22)" : "rgba(244,63,94,0.22)";
+      const pt = (idx, frac) => {
+        const ang = (-90 + idx * 60) * Math.PI / 180;
+        return [cx + Math.cos(ang) * maxR * frac, cy + Math.sin(ang) * maxR * frac];
+      };
+      const rings = [20, 40, 60, 80, 100].map((lv) => {
+        const pts = radarCats.map((_, i) => pt(i, lv / 100).map((n) => n.toFixed(1)).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="${lv === 60 ? "rgba(148,163,184,0.45)" : "rgba(148,163,184,0.2)"}" stroke-width="${lv === 60 ? "1.2" : "1"}" stroke-dasharray="${lv === 60 ? "3,3" : "none"}" />`;
+      }).join("");
+      const spokes = radarCats.map((_, i) => {
+        const [x, y] = pt(i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.2)" stroke-width="1" />`;
+      }).join("");
+      const ringLabels = [20, 40, 60, 80, 100].map((lv) => {
+        const y = cy - maxR * (lv / 100);
+        return `<text x="${cx - 4}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="8.5" font-weight="600">${lv}%</text>`;
+      }).join("");
+      const dataPts = catStats.map((s, i) => pt(i, s.pct !== null ? Math.max(0, Math.min(1, s.pct / 100)) : 0).map((n) => n.toFixed(1)).join(",")).join(" ");
+      const axisLabels = catStats.map((s, i) => {
+        const [x, y] = pt(i, 1.24);
+        return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">${s.short}</text>`;
+      }).join("");
+      const dots = catStats.map((s, i) => {
+        const [x, y] = pt(i, s.pct !== null ? Math.max(0, Math.min(1, s.pct / 100)) : 0);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${strokeCol}" />`;
+      }).join("");
+
+      const radarBox = document.getElementById("anRadarBox");
+      if (radarBox) {
+        radarBox.innerHTML = `<svg viewBox="0 0 320 272" style="width:100%;max-width:320px;height:auto;">${rings}${spokes}${ringLabels}<polygon points="${dataPts}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2" />${dots}${axisLabels}</svg>`;
+      }
+
+      const listBox = document.getElementById("anCategoryList");
+      if (listBox) {
+        listBox.innerHTML = catStats.map((s) => {
+          const pctStr = s.pct !== null ? `${s.pct.toFixed(1)}%` : "-";
+          const col = s.pct === null ? "#94a3b8" : s.pct >= 60 ? "#0bd599" : "#f43f5e";
+          return `<div class="flex items-center justify-between gap-[8px] px-[10px] py-[8px] rounded-[10px] bg-[#0b1120]/70 border border-slate-800/80">
+            <span class="text-[12.5px] font-bold text-slate-200">${s.short}</span>
+            <span class="flex items-center gap-[10px] tabular-nums">
+              <span class="text-[11px] text-slate-400">${s.ans}問中 ${s.ok}問正解</span>
+              <span class="text-[12.5px] font-extrabold min-w-[44px] text-right" style="color:${col};">${pctStr}</span>
+            </span>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    document.getElementById("statsOpenDetailBtn")?.addEventListener("click", openAnalyticsModal);
+    document.getElementById("closeAnalyticsModalBtn")?.addEventListener("click", () => {
+      document.getElementById("analyticsModal")?.classList.add("hidden");
+    });
+    document.getElementById("analyticsModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "analyticsModal") e.currentTarget.classList.add("hidden");
     });
 
     // ===== Session Complete Summary View (学習完了サマリー画面) =====
@@ -4753,8 +4950,8 @@
       const totalQ = Math.max(1, QUESTIONS.length);
       const statRows = [
         { key: "perfect", label: "完璧✨", color: "#60a5fa", dot: "bg-[#60a5fa]" },
-        { key: "learned1", label: "覚えた", color: "#0bd599", dot: "bg-[#0bd599]" },
-        { key: "unsure2", label: "不安あり", color: "#f5c946", dot: "bg-[#f5c946]" },
+        { key: "learned1", label: "あと少し", color: "#0bd599", dot: "bg-[#0bd599]" },
+        { key: "unsure2", label: "まだまだ", color: "#f5c946", dot: "bg-[#f5c946]" },
         { key: "review3", label: "要復習", color: "#fb7185", dot: "bg-[#fb7185]" },
         { key: "unlearned", label: "未学習", color: "#64748b", dot: "bg-slate-500" }
       ];
@@ -4843,7 +5040,7 @@
 
         <div id="summaryActionBar" class="fixed left-0 right-0 bottom-0 z-30 border-t border-[#25334a] bg-[#0e1729]/95 backdrop-blur-md px-4 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))]">
           <div class="max-w-2xl mx-auto flex flex-col items-center gap-1.5">
-            <button id="summaryContinueBtn" type="button" class="w-full bg-[#0bd599] hover:bg-[#10e0a3] text-[#042218] text-[14.5px] font-extrabold rounded-2xl py-3.5 shadow-md transition">
+            <button id="summaryContinueBtn" type="button" class="w-full bg-[#0bd599] hover:bg-[#10e0a3] text-white text-[14.5px] font-extrabold rounded-2xl py-3.5 shadow-md transition">
               このペースで続ける
             </button>
             <button id="summaryCloseBtn" type="button" class="px-6 py-1.5 text-[13px] font-bold text-slate-300 hover:text-white transition">
@@ -4890,15 +5087,15 @@
           render();
         } else {
           const curLabel = activeSession && activeSession.label;
-          if (curLabel === "おまかせ出題") {
+          if (curLabel === "バランス") {
             document.getElementById("quickOmakaseBtn")?.click();
             return;
           }
-          if (curLabel === "復習優先出題") {
+          if (curLabel === "復習優先") {
             document.getElementById("quickReviewBtn")?.click();
             return;
           }
-          if (curLabel === "ランダム出題") {
+          if (curLabel === "ランダム") {
             document.getElementById("quickRandomBtn")?.click();
             return;
           }
@@ -5042,7 +5239,7 @@
       document.querySelectorAll(".trend-metric-btn").forEach((btn) => {
         const active = btn.dataset.trendMetric === trendMetric;
         btn.className = "trend-metric-btn px-3 py-1.5 rounded-lg text-[12px] font-bold transition " +
-          (active ? "bg-[#1cc997] text-[#052e23]" : "text-slate-300 hover:text-white");
+          (active ? "bg-[#1cc997] text-white" : "text-slate-300 hover:text-white");
       });
 
       const days = getTrendDays(sel.value);
@@ -5228,13 +5425,13 @@
     const CUSTOM_TAG_DEFS = [
       { key: "unlearned", label: "未学習", color: "#94a3b8" },
       { key: "review3", label: "要復習", color: "#fb7185" },
-      { key: "unsure2", label: "不安あり", color: "#f5c946" },
-      { key: "learned1", label: "覚えた", color: "#0bd599" },
+      { key: "unsure2", label: "まだまだ", color: "#f5c946" },
+      { key: "learned1", label: "あと少し", color: "#0bd599" },
       { key: "perfect", label: "完璧", color: "#60a5fa" }
     ];
     const CUSTOM_MODE_DESCS = {
       custom: "選択した出題数・学習タグ・出題テーマの条件を組み合わせて、優先度順にバランスよく出題します。",
-      review: "要復習・不安あり・過去に間違えた問題を優先して出題します（選択したテーマ・タグ範囲内）。",
+      review: "要復習・まだまだ・過去に間違えた問題を優先して出題します（選択したテーマ・タグ範囲内）。",
       random: "学習状況に関係なく、選択したテーマ・タグ範囲から分野均等にランダム出題します。",
       bookmark: "ブックマーク（★）に登録した問題から、選択したテーマ・タグ条件に合う問題を分野均等に出題します。"
     };
@@ -5283,7 +5480,7 @@
       document.querySelectorAll(".custom-mode-btn").forEach((btn) => {
         const active = btn.dataset.customMode === customPrefs.mode;
         btn.style.background = active ? "#1cc997" : "transparent";
-        btn.style.color = active ? "#052e23" : "#cbd5e1";
+        btn.style.color = active ? "#ffffff" : "#cbd5e1";
       });
       const descEl = document.getElementById("customModeDescCard");
       if (descEl) descEl.textContent = CUSTOM_MODE_DESCS[customPrefs.mode] || CUSTOM_MODE_DESCS.custom;
@@ -5371,7 +5568,7 @@
       box.innerHTML = CUSTOM_COUNT_OPTIONS.map((num) => {
         const active = pendingCustomCount === num;
         return `<button type="button" data-pick-count="${num}" class="py-3 rounded-xl text-[14px] font-extrabold border tabular-nums transition ${
-          active ? "bg-[#1cc997] text-[#052e23] border-[#1cc997]" : "bg-[#0f172a] text-slate-200 border-slate-700/80 hover:bg-slate-800"
+          active ? "bg-[#1cc997] text-white border-[#1cc997]" : "bg-[#0f172a] text-slate-200 border-slate-700/80 hover:bg-slate-800"
         }">${num}問</button>`;
       }).join("");
       box.querySelectorAll("[data-pick-count]").forEach((btn) => {
@@ -5439,13 +5636,13 @@
       let chosenIds = [];
       let label = "カスタム出題";
       if (customPrefs.mode === "random") {
-        label = "ランダム出題";
+        label = "ランダム";
         chosenIds = roundRobinCategoryShuffle(pool).slice(0, limit);
       } else if (customPrefs.mode === "bookmark") {
         label = "ブックマーク問題";
         chosenIds = roundRobinCategoryShuffle(pool).slice(0, limit);
       } else if (customPrefs.mode === "review") {
-        label = "復習優先出題";
+        label = "復習優先";
         const reviewQs = pool.filter((q) => {
           const t = getQuestionTagKey(q);
           return t === "review3" || t === "unsure2" || (typeof state.answers[q.id] === "number" && state.answers[q.id] !== q.answerIndex);
@@ -5496,7 +5693,7 @@
     render();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=114").catch(() => {});
       });
     }
   </script>
