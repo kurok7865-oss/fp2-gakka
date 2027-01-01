@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FP2級 学科演習アプリ（CBT集中・折りたたみ一覧・ダークモード）</title>
   <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="./manifest.json?v=116" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=116" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=116" />
+  <link rel="manifest" href="./manifest.json?v=117" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=117" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=117" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -347,6 +347,23 @@
     html.light-theme .bg-emerald-500,
     html.light-theme .bg-emerald-600 {
       color: #ffffff !important;
+    }
+    /* Installed PWA: scale up text to match Gemini Canvas readability without double-scaling Canvas */
+    @media (display-mode: standalone) {
+      html {
+        font-size: 26.5px;
+      }
+      #homeHeader .text-\[10\.5px\] { font-size: 12px; }
+      #homeHeader .text-\[11px\] { font-size: 12.5px; }
+      #homeHeader .text-\[12px\] { font-size: 13.5px; }
+      #homeHeader .text-\[13px\] { font-size: 15px; }
+      #homeHeader .text-\[13\.5px\] { font-size: 15.5px; }
+      #homeHeader .text-\[14px\] { font-size: 16px; }
+      #homeHeader .text-\[15px\] { font-size: 17px; }
+      #homeHeader .text-\[16px\] { font-size: 18px; }
+      #homeHeader .text-\[21px\] { font-size: 24px; }
+      #homeHeader .text-\[36px\] { font-size: 42px; }
+      #appBottomNav .text-\[10px\] { font-size: 11px; }
     }
 </style>
 </head>
@@ -5685,7 +5702,7 @@
     render();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=116").then((reg) => {
+        navigator.serviceWorker.register("./sw.js?v=117").then((reg) => {
           reg.update().catch(() => {});
         }).catch(() => {});
       });
