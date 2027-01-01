@@ -276,6 +276,9 @@
     html.light-theme #filterPanel,
     html.light-theme #settingsPopover,
     html.light-theme #studySettingsModal > div,
+    html.light-theme #trendModal > div,
+    html.light-theme #customCountSheet > div,
+    html.light-theme #customStudyView .bg-\[\#181f29\],
     html.light-theme #bookmarkToast,
     html.light-theme #summaryActionBar,
     html.light-theme #appBottomNav {
@@ -301,17 +304,17 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-24">
+<body class="min-h-screen pb-[88px]">
   <div class="max-w-2xl mx-auto px-1 sm:px-4 py-2 sm:py-5">
     <!-- Top App Header (秒トレ風ホーム) -->
-    <header id="homeHeader" class="mb-4 space-y-3">
+    <header id="homeHeader" class="mb-[16px] space-y-[12px]">
       <!-- Brand + Exam Date Pill -->
-      <div class="flex items-center justify-between gap-2 px-0.5 pt-0.5">
-        <div class="flex items-center gap-1.5 min-w-0 select-none">
+      <div class="flex items-center justify-between gap-[8px] px-[2px] pt-[2px]">
+        <div class="flex items-center gap-[6px] min-w-0 select-none">
           <span class="text-[19px] font-black italic tracking-tight text-slate-100 whitespace-nowrap leading-none">FP2級学科</span>
         </div>
-        <button id="examDateBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-100 bg-[#181f29] hover:bg-[#222c3b] border border-slate-700/80 rounded-full px-3 py-1.5 transition shadow-sm">
-          <svg class="w-3.5 h-3.5 text-[#1cc997]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="examDateBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-[6px] text-[11px] font-bold text-slate-100 bg-[#181f29] hover:bg-[#222c3b] border border-slate-700/80 rounded-full px-[12px] py-[6px] transition shadow-sm">
+          <svg class="w-[14px] h-[14px] text-[#1cc997]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="3"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -322,43 +325,102 @@
       </div>
 
       <!-- 今日の目標 Card -->
-      <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-4 shadow-md">
-        <div class="flex items-start justify-between gap-2">
+      <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[16px] shadow-md">
+        <div class="flex items-start justify-between gap-[8px]">
           <div>
-            <div class="flex items-center gap-2 text-[16px] font-bold text-slate-100 leading-tight">
-              <svg class="w-4 h-4 text-[#1cc997] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <div class="flex items-center gap-[8px] text-[16px] font-bold text-slate-100 leading-tight">
+              <svg class="w-[16px] h-[16px] text-[#1cc997] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M4 3a1 1 0 011 1v1.08l13.2 2.64a1 1 0 01.08 1.94L15 11l3.28 1.34a1 1 0 01-.08 1.94L5 16.92V21a1 1 0 11-2 0V4a1 1 0 011-1z"/>
               </svg>
               今日の目標
             </div>
-            <div class="flex items-baseline gap-1.5 mt-3">
+            <div class="flex items-baseline gap-[6px] mt-[12px]">
               <span id="todayCount" class="text-[36px] font-black text-white leading-none tabular-nums">0</span>
               <span class="text-[15px] font-semibold text-slate-400">/ <span id="todayTarget">20</span>問</span>
             </div>
           </div>
-          <div class="flex flex-col items-stretch gap-2 shrink-0">
-            <span id="todayGoalBadge" class="w-full inline-flex items-center justify-center px-3 py-1 rounded-full text-[12px] font-bold bg-[#1cc997]/15 text-[#1cc997] border border-[#1cc997]/30 whitespace-nowrap leading-none">
+          <div class="flex flex-col items-stretch gap-[8px] shrink-0">
+            <span id="todayGoalBadge" class="w-full inline-flex items-center justify-center px-[12px] py-[4px] rounded-full text-[12px] font-bold bg-[#1cc997]/15 text-[#1cc997] border border-[#1cc997]/30 whitespace-nowrap leading-none">
               まずは1問から！
             </span>
-            <button id="homeAnalysisBtn" type="button" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full text-[12px] font-bold bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-400/35 whitespace-nowrap leading-none transition active:scale-[0.98]">
+            <button id="homeAnalysisBtn" type="button" class="w-full inline-flex items-center justify-center gap-[4px] px-[12px] py-[6px] rounded-full text-[12px] font-bold bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-400/35 whitespace-nowrap leading-none transition active:scale-[0.98]">
               <span aria-hidden="true">📊</span><span>分析</span>
             </button>
           </div>
         </div>
-        <div class="w-full h-2.5 bg-[#0f141c] rounded-full overflow-hidden mt-3.5">
+        <div class="w-full h-[10px] bg-[#0f141c] rounded-full overflow-hidden mt-[14px]">
           <div id="todayGoalBar" class="h-full bg-gradient-to-r from-[#1cc997] to-[#34d399] rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div class="flex items-center justify-between text-[13px] text-slate-400 mt-3">
+        <div class="flex items-center justify-between text-[13px] text-slate-400 mt-[12px]">
           <span>解答数（収録 <span id="stockCount" class="font-semibold text-slate-200">600</span>問・正答率 <span id="accuracyRate" class="font-semibold text-[#1cc997]">-</span>）</span>
           <span id="answeredCount" class="font-bold text-slate-100 tabular-nums text-[14px]">0</span>
         </div>
       </div>
 
+      <!-- 学習スタート Section -->
+      <div class="pt-[4px] space-y-[10px]">
+        <div class="text-[13px] font-bold text-slate-300 px-[2px]">学習スタート</div>
+
+        <button id="quickOmakaseBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-[16px] p-[14px] flex items-center gap-[14px] transition shadow-sm">
+          <div class="w-[44px] h-[44px] rounded-[12px] bg-[#1cc997]/15 border border-[#1cc997]/25 flex items-center justify-center shrink-0">
+            <svg class="w-[20px] h-[20px] text-[#1cc997]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm7 12l.9 2.6L22.5 17.5l-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[15px] font-extrabold text-white">おまかせ出題</div>
+            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">学習状況に応じて、新しい問題と復習問題をバランスよく出題します。</div>
+          </div>
+        </button>
+
+        <button id="quickReviewBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-[16px] p-[14px] flex items-center gap-[14px] transition shadow-sm">
+          <div class="w-[44px] h-[44px] rounded-[12px] bg-[#e74c3c]/15 border border-[#e74c3c]/25 flex items-center justify-center shrink-0">
+            <svg class="w-[20px] h-[20px] text-[#f06455]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[15px] font-extrabold text-white">復習優先出題</div>
+            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">間違えた問題や、要復習・不安ありの問題を優先して出題します。</div>
+          </div>
+        </button>
+
+        <button id="quickRandomBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-[16px] p-[14px] flex items-center gap-[14px] transition shadow-sm">
+          <div class="w-[44px] h-[44px] rounded-[12px] border border-[#3b82f6]/30 flex items-center justify-center shrink-0" style="background:rgba(59,130,246,0.16)">
+            <svg class="w-[20px] h-[20px] text-[#60a5fa]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[15px] font-extrabold text-white">ランダム出題</div>
+            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">学習状況に関係なく、問題をランダムに出題します。</div>
+          </div>
+        </button>
+
+        <button id="quickBookmarkBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-[16px] p-[14px] flex items-center gap-[14px] transition shadow-sm">
+          <div class="w-[44px] h-[44px] rounded-[12px] border border-[#f59e0b]/30 flex items-center justify-center shrink-0" style="background:rgba(245,158,11,0.16)">
+            <svg class="w-[20px] h-[20px] text-[#fbbf24]" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[15px] font-extrabold text-white">ブックマーク</div>
+            <div id="quickBookmarkDesc" class="text-[12px] text-slate-400 leading-snug mt-[2px]">保存したブックマーク（現在 0問）を出題します。</div>
+          </div>
+        </button>
+      </div>
+
       <!-- 学習状況 Card -->
-      <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-4 shadow-md">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2 text-[16px] font-bold text-slate-100 leading-tight">
-            <svg class="w-4 h-4 text-[#1cc997] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[16px] shadow-md">
+        <div class="flex items-center justify-between gap-[8px] mb-[12px]">
+          <div class="flex items-center gap-[8px] text-[16px] font-bold text-slate-100 leading-tight">
+            <svg class="w-[16px] h-[16px] text-[#1cc997] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <rect x="4" y="11" width="3.5" height="9" rx="1"/>
               <rect x="10.25" y="6" width="3.5" height="14" rx="1"/>
               <rect x="16.5" y="14" width="3.5" height="6" rx="1"/>
@@ -370,51 +432,51 @@
           </div>
         </div>
         <!-- Slim overall progress bar kept synced -->
-        <div class="w-full h-1 bg-[#0f141c] rounded-full overflow-hidden mb-3.5">
+        <div class="w-full h-[4px] bg-[#0f141c] rounded-full overflow-hidden mb-[14px]">
           <div id="progressBar" class="h-full bg-gradient-to-r from-[#1cc997] to-[#34d399] rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <div class="space-y-1.5">
-          <button type="button" data-stat-bucket="perfect" class="stat-bucket-btn w-full flex items-center gap-2.5 py-1.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
-            <div class="w-[82px] shrink-0 flex items-center gap-1.5 text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
+        <div class="space-y-[6px]">
+          <button type="button" data-stat-bucket="perfect" class="stat-bucket-btn w-full flex items-center gap-[10px] py-[6px] px-[6px] -mx-[6px] rounded-[12px] hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
+            <div class="w-[82px] shrink-0 flex items-center gap-[6px] text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
               <span class="text-[#4f8ef7] text-[11px]">●</span>完璧✨
             </div>
-            <div class="flex-1 h-3 bg-[#0f141c] rounded-full overflow-hidden relative">
+            <div class="flex-1 h-[12px] bg-[#0f141c] rounded-full overflow-hidden relative">
               <div id="statPerfectBar" class="h-full bg-[#4f8ef7] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
             <span id="statPerfectCount" class="w-[42px] shrink-0 text-right text-[14px] font-extrabold text-[#4f8ef7] tabular-nums">0</span>
           </button>
-          <button type="button" data-stat-bucket="learned1" class="stat-bucket-btn w-full flex items-center gap-2.5 py-1.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
-            <div class="w-[82px] shrink-0 flex items-center gap-1.5 text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
+          <button type="button" data-stat-bucket="learned1" class="stat-bucket-btn w-full flex items-center gap-[10px] py-[6px] px-[6px] -mx-[6px] rounded-[12px] hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
+            <div class="w-[82px] shrink-0 flex items-center gap-[6px] text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
               <span class="text-[#2ecc71] text-[11px]">●</span>覚えた
             </div>
-            <div class="flex-1 h-3 bg-[#0f141c] rounded-full overflow-hidden relative">
+            <div class="flex-1 h-[12px] bg-[#0f141c] rounded-full overflow-hidden relative">
               <div id="statLearnedBar" class="h-full bg-[#2ecc71] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
             <span id="statLearnedCount" class="w-[42px] shrink-0 text-right text-[14px] font-extrabold text-[#2ecc71] tabular-nums">0</span>
           </button>
-          <button type="button" data-stat-bucket="unsure2" class="stat-bucket-btn w-full flex items-center gap-2.5 py-1.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
-            <div class="w-[82px] shrink-0 flex items-center gap-1.5 text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
+          <button type="button" data-stat-bucket="unsure2" class="stat-bucket-btn w-full flex items-center gap-[10px] py-[6px] px-[6px] -mx-[6px] rounded-[12px] hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
+            <div class="w-[82px] shrink-0 flex items-center gap-[6px] text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
               <span class="text-[#f1c40f] text-[11px]">●</span>不安あり
             </div>
-            <div class="flex-1 h-3 bg-[#0f141c] rounded-full overflow-hidden relative">
+            <div class="flex-1 h-[12px] bg-[#0f141c] rounded-full overflow-hidden relative">
               <div id="statUnsureBar" class="h-full bg-[#f1c40f] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
             <span id="statUnsureCount" class="w-[42px] shrink-0 text-right text-[14px] font-extrabold text-[#f1c40f] tabular-nums">0</span>
           </button>
-          <button type="button" data-stat-bucket="review3" class="stat-bucket-btn w-full flex items-center gap-2.5 py-1.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
-            <div class="w-[82px] shrink-0 flex items-center gap-1.5 text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
+          <button type="button" data-stat-bucket="review3" class="stat-bucket-btn w-full flex items-center gap-[10px] py-[6px] px-[6px] -mx-[6px] rounded-[12px] hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
+            <div class="w-[82px] shrink-0 flex items-center gap-[6px] text-[13.5px] font-bold text-slate-200 whitespace-nowrap">
               <span class="text-[#e74c3c] text-[11px]">●</span>要復習
             </div>
-            <div class="flex-1 h-3 bg-[#0f141c] rounded-full overflow-hidden relative">
+            <div class="flex-1 h-[12px] bg-[#0f141c] rounded-full overflow-hidden relative">
               <div id="statReviewBar" class="h-full bg-[#e74c3c] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
             <span id="statReviewCount" class="w-[42px] shrink-0 text-right text-[14px] font-extrabold text-[#e74c3c] tabular-nums">0</span>
           </button>
-          <button type="button" data-stat-bucket="unlearned" class="stat-bucket-btn w-full flex items-center gap-2.5 py-1.5 px-1.5 -mx-1.5 rounded-xl hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
-            <div class="w-[82px] shrink-0 flex items-center gap-1.5 text-[13.5px] font-bold text-slate-300 whitespace-nowrap">
+          <button type="button" data-stat-bucket="unlearned" class="stat-bucket-btn w-full flex items-center gap-[10px] py-[6px] px-[6px] -mx-[6px] rounded-[12px] hover:bg-slate-800/60 active:scale-[0.99] transition text-left cursor-pointer">
+            <div class="w-[82px] shrink-0 flex items-center gap-[6px] text-[13.5px] font-bold text-slate-300 whitespace-nowrap">
               <span class="text-slate-400 text-[11px]">●</span>未学習
             </div>
-            <div class="flex-1 h-3 bg-[#0f141c] rounded-full overflow-hidden relative">
+            <div class="flex-1 h-[12px] bg-[#0f141c] rounded-full overflow-hidden relative">
               <div id="statUnlearnedBar" class="h-full bg-slate-500 rounded-full transition-all duration-300" style="width: 100%"></div>
             </div>
             <span id="statUnlearnedCount" class="w-[42px] shrink-0 text-right text-[14px] font-extrabold text-slate-300 tabular-nums">600</span>
@@ -422,81 +484,22 @@
         </div>
       </div>
 
-      <!-- クイックスタート Section -->
-      <div class="pt-1 space-y-2.5">
-        <div class="text-[13px] font-bold text-slate-300 px-0.5">クイックスタート</div>
-
-        <button id="quickOmakaseBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-[#1cc997]/15 border border-[#1cc997]/25 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-[#1cc997]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm7 12l.9 2.6L22.5 17.5l-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-white">おまかせ出題</div>
-            <div class="text-[12px] text-slate-400 leading-snug mt-0.5">学習状況に応じて、新しい問題と復習問題をバランスよく20問出題します。</div>
-          </div>
-        </button>
-
-        <button id="quickReviewBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl bg-[#e74c3c]/15 border border-[#e74c3c]/25 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-[#f06455]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-              <path d="M12 7v5l3 2"></path>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-white">復習優先出題</div>
-            <div class="text-[12px] text-slate-400 leading-snug mt-0.5">間違えた問題や、要復習・不安ありの問題を優先して20問出題します。</div>
-          </div>
-        </button>
-
-        <button id="quickRandomBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl border border-[#3b82f6]/30 flex items-center justify-center shrink-0" style="background:rgba(59,130,246,0.16)">
-            <svg class="w-5 h-5 text-[#60a5fa]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 3 21 3 21 8"></polyline>
-              <line x1="4" y1="20" x2="21" y2="3"></line>
-              <polyline points="21 16 21 21 16 21"></polyline>
-              <line x1="15" y1="15" x2="21" y2="21"></line>
-              <line x1="4" y1="4" x2="9" y2="9"></line>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-white">ランダム出題</div>
-            <div class="text-[12px] text-slate-400 leading-snug mt-0.5">学習状況に関係なく、問題をランダムに20問出題します。</div>
-          </div>
-        </button>
-
-        <button id="quickBookmarkBtn" type="button" class="w-full text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.99] border border-slate-800/90 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-sm">
-          <div class="w-11 h-11 rounded-xl border border-[#f59e0b]/30 flex items-center justify-center shrink-0" style="background:rgba(245,158,11,0.16)">
-            <svg class="w-5 h-5 text-[#fbbf24]" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-white">ブックマーク問題</div>
-            <div id="quickBookmarkDesc" class="text-[12px] text-slate-400 leading-snug mt-0.5">ブックマークした問題から最大20問出題します（現在0件）。</div>
-          </div>
-        </button>
-      </div>
-
       <!-- Secondary Mode & Sync Controls (hidden from home; keeps IDs alive for settings menu/modals) -->
-      <div class="hidden bg-[#181f29] border border-slate-800/90 rounded-2xl p-2.5 space-y-2">
-        <div class="flex flex-col gap-2">
-          <button id="startMockBtn" type="button" class="w-full px-4 py-3 rounded-xl text-[14px] font-bold bg-[#1cc997] hover:bg-[#19b588] text-white shadow-sm transition">
+      <div class="hidden bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[10px] space-y-[8px]">
+        <div class="flex flex-col gap-[8px]">
+          <button id="startMockBtn" type="button" class="w-full px-[16px] py-[12px] rounded-[12px] text-[14px] font-bold bg-[#1cc997] hover:bg-[#19b588] text-white shadow-sm transition">
             ミニ模試 10問
           </button>
-          <button id="analysisBtn" type="button" class="w-full px-4 py-3 rounded-xl text-[14px] font-semibold bg-[#0f141c] hover:bg-slate-800 text-[#5eead4] border border-[#1cc997]/35 transition">
+          <button id="analysisBtn" type="button" class="w-full px-[16px] py-[12px] rounded-[12px] text-[14px] font-semibold bg-[#0f141c] hover:bg-slate-800 text-[#5eead4] border border-[#1cc997]/35 transition">
             📊 分析
           </button>
         </div>
-        <div class="flex items-center justify-end gap-1.5 pt-1.5 border-t border-slate-800/80">
-          <button id="shareHistoryBtn" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5eead4] hover:text-white border border-[#1cc997]/35 bg-[#1cc997]/10 hover:bg-[#1cc997]/20 rounded-full px-3 py-1 transition">
-            <span id="gdriveDot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+        <div class="flex items-center justify-end gap-[6px] pt-[6px] border-t border-slate-800/80">
+          <button id="shareHistoryBtn" type="button" class="inline-flex items-center gap-[6px] text-[11px] font-semibold text-[#5eead4] hover:text-white border border-[#1cc997]/35 bg-[#1cc997]/10 hover:bg-[#1cc997]/20 rounded-full px-[12px] py-[4px] transition">
+            <span id="gdriveDot" class="w-[6px] h-[6px] rounded-full bg-slate-500"></span>
             ⇄ 履歴共有
           </button>
-          <button id="resetBtn" type="button" class="text-[11px] font-medium text-slate-400 hover:text-rose-300 border border-slate-700/80 hover:border-rose-500/50 hover:bg-rose-500/10 rounded-full px-3 py-1 transition">
+          <button id="resetBtn" type="button" class="text-[11px] font-medium text-slate-400 hover:text-rose-300 border border-slate-700/80 hover:border-rose-500/50 hover:bg-rose-500/10 rounded-full px-[12px] py-[4px] transition">
             履歴リセット
           </button>
         </div>
@@ -523,10 +526,10 @@
     </section>
 
     <!-- Filters Panel -->
-    <section id="filterPanel" class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3 sm:p-3.5 mb-3.5">
-      <div class="text-[12.5px] font-bold text-slate-300 px-0.5 mb-2.5">分野から選ぶ</div>
+    <section id="filterPanel" class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[12px] sm:p-[14px] mb-[14px]">
+      <div class="text-[12.5px] font-bold text-slate-300 px-[2px] mb-[10px]">分野から選ぶ</div>
       <!-- Category Pills (2x3 Grid) -->
-      <div id="categoryFilterBar" class="grid grid-cols-2 gap-2" aria-label="分野フィルタ"></div>
+      <div id="categoryFilterBar" class="grid grid-cols-2 gap-[8px]" aria-label="分野フィルタ"></div>
 
       <!-- Status Filters + Smart Toggles (hidden; IDs preserved) -->
       <div class="hidden flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
@@ -582,11 +585,81 @@
       </button>
     </div>
 
-    <!-- Select Study View (選択学習専用ビュー) -->
+    <!-- Custom Study View (カスタム出題専用ビュー / 隙間トレ v45-v49準拠) -->
+    <section id="customStudyView" class="hidden space-y-3 mb-24">
+      <div class="px-0.5 pt-0.5">
+        <h1 class="text-[19px] font-black text-slate-100 leading-tight">カスタム出題</h1>
+      </div>
+
+      <!-- Mode Switcher Bar (4-way variable-width flex) -->
+      <div id="customModeBar" style="display:flex;gap:4px;padding:4px;border-radius:16px;background:#181f29;border:1px solid rgba(30,41,59,0.9);">
+        <button type="button" data-custom-mode="custom" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">カスタム</button>
+        <button type="button" data-custom-mode="review" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">復習優先</button>
+        <button type="button" data-custom-mode="random" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">ランダム</button>
+        <button type="button" data-custom-mode="bookmark" class="custom-mode-btn" style="flex:1 1 auto;font-size:0.75rem;padding:8px 6px;letter-spacing:-0.02em;white-space:nowrap;border-radius:12px;font-weight:700;transition:all 0.15s ease;">ブックマーク</button>
+      </div>
+
+      <!-- Mode Description Card -->
+      <div id="customModeDescCard" class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5 text-[12.5px] text-slate-300 leading-relaxed"></div>
+
+      <!-- Basic Settings -->
+      <div class="space-y-1.5">
+        <div class="text-[11.5px] font-bold text-slate-400 px-1">基本設定</div>
+        <button id="customCountRowBtn" type="button" class="w-full bg-[#181f29] hover:bg-[#1e2736] border border-slate-800/90 rounded-2xl px-4 py-3.5 flex items-center justify-between transition active:scale-[0.99]">
+          <span class="text-[14px] font-bold text-slate-100">出題数</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span id="customCountValue" class="text-[14px] font-extrabold text-[#1cc997] tabular-nums">20問</span>
+            <span class="text-slate-500 text-[16px] font-bold leading-none">›</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Target Settings -->
+      <div class="space-y-2">
+        <div class="text-[11.5px] font-bold text-slate-400 px-1">対象設定</div>
+
+        <!-- 学習タグ -->
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl overflow-hidden">
+          <button id="customTagsRowBtn" type="button" class="w-full hover:bg-[#1e2736] px-4 py-3.5 flex items-center justify-between transition">
+            <span class="text-[14px] font-bold text-slate-100">学習タグ</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span id="customTagsSummary" class="text-[13px] font-bold text-[#1cc997] tabular-nums">すべて</span>
+              <span class="text-slate-500 text-[16px] font-bold leading-none">›</span>
+            </span>
+          </button>
+          <div id="customTagsPanel" class="hidden border-t border-slate-800/80 px-3.5 pt-3 pb-2.5 space-y-2.5">
+            <div id="customTagsGrid" class="flex flex-wrap gap-2"></div>
+            <button id="customTagsCloseBtn" type="button" class="w-full py-2 text-center text-[12.5px] font-bold text-slate-300 hover:text-white border-t border-slate-800/80 transition">∨ 戻る</button>
+          </div>
+        </div>
+
+        <!-- 出題テーマ -->
+        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl overflow-hidden">
+          <button id="customCatsRowBtn" type="button" class="w-full hover:bg-[#1e2736] px-4 py-3.5 flex items-center justify-between transition">
+            <span class="text-[14px] font-bold text-slate-100">出題テーマ</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span id="customCatsSummary" class="text-[13px] font-bold text-[#1cc997] tabular-nums">全分野</span>
+              <span class="text-slate-500 text-[16px] font-bold leading-none">›</span>
+            </span>
+          </button>
+          <div id="customCatsPanel" class="hidden border-t border-slate-800/80 px-3.5 pt-3 pb-2.5 space-y-2.5">
+            <div id="customCatsGrid" class="grid grid-cols-2 gap-2"></div>
+            <button id="customCatsCloseBtn" type="button" class="w-full py-2 text-center text-[12.5px] font-bold text-slate-300 hover:text-white border-t border-slate-800/80 transition">∨ 戻る</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Button -->
+      <button id="customStartBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#0bd599] hover:bg-[#10e0a3] text-[#042218] text-[15px] font-extrabold shadow-lg transition active:scale-[0.99]">
+        学習を開始する
+      </button>
+    </section>
+
+    <!-- Select Study View (分野学習専用ビュー) -->
     <section id="selectStudyView" class="hidden space-y-3 mb-24">
       <div class="flex items-center justify-between gap-2 px-0.5 pt-0.5">
         <div>
-          <h1 class="text-[19px] font-black text-slate-100 leading-tight">選択学習</h1>
+          <h1 class="text-[19px] font-black text-slate-100 leading-tight">分野学習</h1>
           <p class="text-[12px] text-slate-400 mt-0.5">科目を選んで演習を開始</p>
         </div>
         <span id="selectStudyTotalBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#181f29] border border-slate-700 text-[#5eead4] whitespace-nowrap">全600問</span>
@@ -630,7 +703,7 @@
         <div id="statsBarChart" class="pt-1"></div>
       </div>
 
-      <!-- 2x3 KPI Cards -->
+      <!-- 2x3 KPI Cards (隙間トレ v41-v44準拠) -->
       <div class="grid grid-cols-2 gap-2.5">
         <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
           <div class="text-[11px] font-semibold text-slate-400">解答数</div>
@@ -638,9 +711,9 @@
           <div id="kpiAnswersSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">1日平均 0問</div>
         </div>
         <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
-          <div class="text-[11px] font-semibold text-slate-400">正答率</div>
-          <div id="kpiAccuracy" class="text-[20px] font-black text-[#0bd599] mt-1 tabular-nums leading-tight">--%</div>
-          <div id="kpiAccuracySub" class="text-[11px] text-slate-400 mt-1 tabular-nums">前期比 --</div>
+          <div class="text-[11px] font-semibold text-slate-400">学習時間</div>
+          <div id="kpiTime" class="text-[20px] font-black text-white mt-1 tabular-nums leading-tight">0分</div>
+          <div id="kpiTimeSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">1日平均 0分</div>
         </div>
         <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
           <div class="text-[11px] font-semibold text-slate-400">進捗率</div>
@@ -653,15 +726,15 @@
           <div id="kpiDaysSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">最大連続 0日</div>
         </div>
         <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
-          <div class="text-[11px] font-semibold text-slate-400">学習時間</div>
-          <div id="kpiTime" class="text-[20px] font-black text-white mt-1 tabular-nums leading-tight">0分</div>
-          <div id="kpiTimeSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">1日平均 0分</div>
+          <div class="text-[11px] font-semibold text-slate-400">正答率</div>
+          <div id="kpiAccuracy" class="text-[20px] font-black text-[#0bd599] mt-1 tabular-nums leading-tight">--%</div>
+          <div id="kpiAccuracySub" class="text-[11px] text-slate-400 mt-1 tabular-nums">前期比 --</div>
         </div>
-        <div class="bg-[#181f29] border border-slate-800/90 rounded-2xl p-3.5">
-          <div class="text-[11px] font-semibold text-slate-400">1問の所要時間</div>
-          <div id="kpiAvgSec" class="text-[20px] font-black text-white mt-1 tabular-nums leading-tight">--秒</div>
-          <div id="kpiAvgSecSub" class="text-[11px] text-slate-400 mt-1 tabular-nums">前期比 --</div>
-        </div>
+        <button id="openTrendModalBtn" type="button" class="text-left bg-[#181f29] hover:bg-[#1e2736] active:scale-[0.98] border border-blue-400/35 hover:border-blue-400/60 rounded-2xl p-3.5 transition flex flex-col justify-between">
+          <div class="text-[11px] font-semibold text-blue-300 flex items-center gap-1">📈 学習推移分析</div>
+          <div class="text-[15px] font-black text-white mt-1 leading-tight">推移グラフ</div>
+          <div class="text-[11px] text-slate-400 mt-1">タップして開く ›</div>
+        </button>
       </div>
 
       <!-- Detailed Analytics Trigger -->
@@ -821,12 +894,20 @@
             </button>
           </div>
           <div id="sheetStatusLabel" class="text-[14px] font-bold text-slate-100 truncate text-center"></div>
-          <button id="sheetSettingsBtn" type="button" class="w-[40px] h-[40px] shrink-0 rounded-full bg-[#162033] hover:bg-slate-700 border border-slate-700/80 text-slate-200 flex items-center justify-center transition" aria-label="クイック設定">
+          <div class="flex items-center gap-[8px] shrink-0">
+            <button id="sheetHomeBtn" type="button" class="w-[40px] h-[40px] shrink-0 rounded-full bg-[#162033] hover:bg-slate-700 border border-slate-700/80 text-slate-200 flex items-center justify-center transition" aria-label="ホームへ戻る">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+              </svg>
+            </button>
+            <button id="sheetSettingsBtn" type="button" class="w-[40px] h-[40px] shrink-0 rounded-full bg-[#162033] hover:bg-slate-700 border border-slate-700/80 text-slate-200 flex items-center justify-center transition" aria-label="学習設定">
             <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
-          </button>
+            </button>
+          </div>
         </div>
 
         <!-- Collapsible 4-Stage Confidence Buttons -->
@@ -995,31 +1076,39 @@
   </div>
 
   <!-- 5-Tab Fixed Bottom Navigation -->
-  <nav id="appBottomNav" aria-label="メインナビゲーション" class="fixed bottom-0 inset-x-0 z-40 bg-[#101827]/95 backdrop-blur-md border-t border-slate-800/90 px-2 pt-1.5">
-    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1">
-      <button id="navHomeBtn" type="button" data-app-tab="home" class="app-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[#1cc997] transition">
+  <nav id="appBottomNav" aria-label="メインナビゲーション" class="fixed bottom-0 inset-x-0 z-40 bg-[#101827]/95 backdrop-blur-md border-t border-slate-800/90 px-[8px] pt-[6px]">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-[4px]">
+      <button id="navHomeBtn" type="button" data-app-tab="home" class="app-nav-btn flex flex-col items-center justify-center gap-[2px] py-[4px] rounded-[12px] text-[#1cc997] transition">
         <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 10.5L12 3l9 7.5"></path>
           <path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"></path>
         </svg>
         <span class="text-[10px] font-bold leading-none whitespace-nowrap">ホーム</span>
       </button>
-      <button id="navOmakaseBtn" type="button" class="app-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-slate-100 transition">
+      <button id="navCustomBtn" type="button" data-app-tab="custom" class="app-nav-btn flex flex-col items-center justify-center gap-[2px] py-[4px] rounded-[12px] text-slate-400 hover:text-slate-100 transition">
         <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          <line x1="4" y1="21" x2="4" y2="14"></line>
+          <line x1="4" y1="10" x2="4" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12" y2="3"></line>
+          <line x1="20" y1="21" x2="20" y2="16"></line>
+          <line x1="20" y1="12" x2="20" y2="3"></line>
+          <line x1="1" y1="14" x2="7" y2="14"></line>
+          <line x1="9" y1="8" x2="15" y2="8"></line>
+          <line x1="17" y1="16" x2="23" y2="16"></line>
         </svg>
-        <span class="text-[10px] font-bold leading-none whitespace-nowrap">おまかせ</span>
+        <span class="text-[10px] font-bold leading-none whitespace-nowrap">カスタム</span>
       </button>
-      <button id="navSelectBtn" type="button" data-app-tab="select" class="app-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-slate-100 transition">
+      <button id="navSelectBtn" type="button" data-app-tab="select" class="app-nav-btn flex flex-col items-center justify-center gap-[2px] py-[4px] rounded-[12px] text-slate-400 hover:text-slate-100 transition">
         <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="4" width="7" height="7" rx="1.5"></rect>
           <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
-        <span class="text-[10px] font-bold leading-none whitespace-nowrap">選択学習</span>
+        <span class="text-[10px] font-bold leading-none whitespace-nowrap">分野学習</span>
       </button>
-      <button id="navStatsBtn" type="button" data-app-tab="stats" class="app-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-slate-100 transition">
+      <button id="navStatsBtn" type="button" data-app-tab="stats" class="app-nav-btn flex flex-col items-center justify-center gap-[2px] py-[4px] rounded-[12px] text-slate-400 hover:text-slate-100 transition">
         <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="6" y1="20" x2="6" y2="14"></line>
           <line x1="12" y1="20" x2="12" y2="8"></line>
@@ -1027,7 +1116,7 @@
         </svg>
         <span class="text-[10px] font-bold leading-none whitespace-nowrap">実績</span>
       </button>
-      <button id="navSettingsBtn" type="button" class="app-nav-btn flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-400 hover:text-slate-100 transition">
+      <button id="navSettingsBtn" type="button" class="app-nav-btn flex flex-col items-center justify-center gap-[2px] py-[4px] rounded-[12px] text-slate-400 hover:text-slate-100 transition">
         <svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"></path>
@@ -1043,6 +1132,53 @@
   <!-- Top Floating Toast Notification (high-contrast, non-overlapping) -->
   <div id="appToast" class="hidden fixed top-[14px] inset-x-0 z-[80] flex justify-center px-4 pointer-events-none">
     <div id="appToastInner" class="max-w-sm px-4 py-2.5 rounded-full bg-[#1a263b] text-slate-50 border border-[#1cc997]/70 shadow-[0_8px_28px_rgba(0,0,0,0.5)] text-[13px] font-bold tracking-wide text-center"></div>
+  </div>
+
+  <!-- 出題数選択ボトムシート -->
+  <div id="customCountSheet" class="hidden fixed inset-0 z-[74] bg-black/70 backdrop-blur-sm flex items-end justify-center">
+    <div class="w-full max-w-2xl bg-[#10182b] border-t border-x border-[#25334a] rounded-t-2xl p-4 pb-[max(1.1rem,env(safe-area-inset-bottom))] space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-black text-white">出題数を選択</h3>
+        <button id="customCountCloseBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-[18px] leading-none" aria-label="閉じる">×</button>
+      </div>
+      <div id="customCountChips" class="grid grid-cols-3 gap-2"></div>
+      <button id="customCountApplyBtn" type="button" class="w-full py-3 rounded-2xl bg-[#0bd599] hover:bg-[#10e0a3] text-[#042218] text-[14.5px] font-extrabold transition">設定する</button>
+    </div>
+  </div>
+
+  <!-- 学習推移分析モーダル (隙間トレ v41-v44準拠) -->
+  <div id="trendModal" class="hidden fixed inset-0 z-[72] bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="w-full max-w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto bg-[#10182b] border border-[#25334a] rounded-2xl p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-[16px] font-black text-white leading-tight">学習推移分析（学科）</h2>
+        <button id="closeTrendModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center text-[18px] leading-none transition" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <select id="trendRangeSelect" class="bg-[#0f172a] border border-slate-700 rounded-xl px-2.5 py-2 text-[12px] font-bold text-slate-100 focus:outline-none focus:border-[#1cc997]">
+          <option value="all">全期間</option>
+          <option value="90">直近90日</option>
+          <option value="60">直近60日</option>
+          <option value="30" selected>直近30日</option>
+          <option value="14">直近14日</option>
+          <option value="7">直近7日</option>
+        </select>
+        <div class="inline-flex p-0.5 rounded-xl bg-[#0f172a] border border-slate-800">
+          <button type="button" data-trend-metric="count" class="trend-metric-btn px-3 py-1.5 rounded-lg text-[12px] font-bold transition bg-[#1cc997] text-[#052e23]">問題数</button>
+          <button type="button" data-trend-metric="accuracy" class="trend-metric-btn px-3 py-1.5 rounded-lg text-[12px] font-bold transition text-slate-300 hover:text-white">正解率</button>
+        </div>
+      </div>
+
+      <div id="trendChartBox" class="bg-[#0b1120] border border-slate-800/90 rounded-2xl p-2.5"></div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-[12px] font-bold text-slate-300 px-0.5">
+          <span>週ごとの推移（最新週が上）</span>
+          <span id="trendLegend" class="text-[10.5px] font-semibold text-slate-400"></span>
+        </div>
+        <div id="trendWeeklyTable" class="space-y-2"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1865,7 +2001,7 @@
       let html = "";
       CATEGORIES.forEach((cat) => {
         const cnt = QUESTIONS.filter((q) => q.category === cat).length;
-        html += `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-btn w-full h-full min-w-0 rounded-xl px-2.5 py-2.5 border text-left transition active:scale-[0.98] flex flex-col justify-center gap-0.5 bg-[#0f141c] hover:bg-[#1e2736] border-slate-700/70 text-slate-100">
+        html += `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-btn w-full h-full min-w-0 rounded-[12px] px-[10px] py-[10px] border text-left transition active:scale-[0.98] flex flex-col justify-center gap-[2px] bg-[#0f141c] hover:bg-[#1e2736] border-slate-700/70 text-slate-100">
           <span class="text-[11px] sm:text-[12.5px] font-bold leading-snug tracking-[-0.02em] whitespace-nowrap">${escapeHtml(cat)}</span>
           <span class="text-[11px] font-semibold tabular-nums text-slate-400">${cnt}問</span>
         </button>`;
@@ -1941,7 +2077,7 @@
       const bmDescEl = document.getElementById("quickBookmarkDesc");
       if (bmDescEl) {
         const bmCount = QUESTIONS.filter((q) => state.reviews && state.reviews[q.id]).length;
-        bmDescEl.textContent = `ブックマークした問題から最大20問出題します（現在${bmCount}件）。`;
+        bmDescEl.textContent = `保存したブックマーク（現在 ${bmCount}問）を出題します。`;
       }
 
       // Today's goal calculation
@@ -3509,6 +3645,19 @@
       if (typeof showBookmarkToast === "function") showBookmarkToast(_bmSaved);
     });
 
+    document.getElementById("sheetHomeBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (typeof flushStudyTimer === "function") flushStudyTimer();
+      currentAppTab = "home";
+      state.mockActive = false;
+      state.freshSession = false;
+      state.activeBucketIds = null;
+      state.mode = "list";
+      saveState();
+      render();
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+    });
+
     document.getElementById("sheetSettingsBtn").addEventListener("click", (e) => {
       e.stopPropagation();
       if (typeof syncStudySettingSwitches === "function") syncStudySettingSwitches();
@@ -3627,7 +3776,7 @@
               : 4;
             tiers[t].push(q);
           });
-          const _omakaseIds = tiers.flatMap((tierQs) => roundRobinCategoryShuffle(tierQs)).slice(0, 20);
+          const _omakaseIds = tiers.flatMap((tierQs) => roundRobinCategoryShuffle(tierQs)).slice(0, getCustomQuestionCount());
           state.activeBucketIds = _omakaseIds;
           state.questionOrder = _omakaseIds;
           state.focusIndex = 0;
@@ -3676,9 +3825,9 @@
             });
             const reviewSet = new Set(reviewQs.map((q) => q.id));
             const restQs = QUESTIONS.filter((q) => !reviewSet.has(q.id));
-            _reviewIds = [...roundRobinCategoryShuffle(reviewQs), ...roundRobinCategoryShuffle(restQs)].slice(0, 20);
+            _reviewIds = [...roundRobinCategoryShuffle(reviewQs), ...roundRobinCategoryShuffle(restQs)].slice(0, getCustomQuestionCount());
           } else {
-            _reviewIds = roundRobinCategoryShuffle(QUESTIONS).slice(0, 20);
+            _reviewIds = roundRobinCategoryShuffle(QUESTIONS).slice(0, getCustomQuestionCount());
           }
           state.activeBucketIds = _reviewIds;
           state.questionOrder = _reviewIds;
@@ -3716,7 +3865,7 @@
           state.filter = "all";
           state.category = "all";
           state.mode = "focus";
-          const _randomIds = roundRobinCategoryShuffle(QUESTIONS).slice(0, 20);
+          const _randomIds = roundRobinCategoryShuffle(QUESTIONS).slice(0, getCustomQuestionCount());
           state.activeBucketIds = _randomIds;
           state.questionOrder = _randomIds;
           state.focusIndex = 0;
@@ -4311,8 +4460,7 @@
       setTxt("kpiDaysSub", `最大連続 ${maxStreak}日`);
       setTxt("kpiTime", formatDurationJP(cur.seconds));
       setTxt("kpiTimeSub", `1日平均 ${formatDurationJP(avgTime)}`);
-      setTxt("kpiAvgSec", curAvgSec !== null ? `${Math.round(curAvgSec)}秒` : "--秒");
-      setTxt("kpiAvgSecSub", secDiff !== null ? `前期比 ${secDiff >= 0 ? "+" : ""}${Math.round(secDiff)}秒` : "前期比 --");
+
     }
 
     function syncAppTabUI() {
@@ -4325,6 +4473,7 @@
       const mockBanner = document.getElementById("mockBanner");
       const questionList = document.getElementById("questionList");
       const emptyState = document.getElementById("emptyState");
+      const customView = document.getElementById("customStudyView");
       const selectView = document.getElementById("selectStudyView");
       const statsView = document.getElementById("statsView");
       const summaryView = document.getElementById("sessionSummaryView");
@@ -4334,6 +4483,7 @@
         if (nav) nav.classList.add("hidden");
         if (pop) pop.classList.add("hidden");
         document.getElementById("settingsBackdrop")?.classList.add("hidden");
+        if (customView) customView.classList.add("hidden");
         if (selectView) selectView.classList.add("hidden");
         if (statsView) statsView.classList.add("hidden");
         // Keep homeHeader / statsAccordion / filterPanel hidden during focus for clean CBT view
@@ -4347,6 +4497,7 @@
       if (_bsDock) _bsDock.classList.add("hidden");
       if (nav) nav.classList.remove("hidden");
       const isHome = currentAppTab === "home";
+      const isCustom = currentAppTab === "custom";
       const isSelect = currentAppTab === "select";
       const isStats = currentAppTab === "stats";
 
@@ -4357,6 +4508,10 @@
       if (emptyState && !isHome) emptyState.classList.add("hidden");
       if (mockBanner && !isHome) mockBanner.classList.add("hidden");
 
+      if (customView) {
+        customView.classList.toggle("hidden", !isCustom);
+        if (isCustom && typeof renderCustomStudyView === "function") renderCustomStudyView();
+      }
       if (selectView) {
         selectView.classList.toggle("hidden", !isSelect);
         if (isSelect) renderSelectStudyView();
@@ -4376,13 +4531,9 @@
 
     // Wire 5-tab navigation buttons
     document.getElementById("navHomeBtn")?.addEventListener("click", () => setAppTab("home"));
-    document.getElementById("navSelectBtn")?.addEventListener("click", () => setAppTab("select"));
-    document.getElementById("navStatsBtn")?.addEventListener("click", () => setAppTab("stats"));
-    document.getElementById("navOmakaseBtn")?.addEventListener("click", () => {
-      flushStudyTimer();
-      if (typeof closeSettingsPopover === "function") closeSettingsPopover();
-      document.getElementById("quickOmakaseBtn")?.click();
-    });
+    document.getElementById("navSelectBtn")?.addEventListener("click", () => setAppTab(currentAppTab === "select" ? "home" : "select"));
+    document.getElementById("navStatsBtn")?.addEventListener("click", () => setAppTab(currentAppTab === "stats" ? "home" : "stats"));
+    document.getElementById("navCustomBtn")?.addEventListener("click", () => setAppTab(currentAppTab === "custom" ? "home" : "custom"));
 
     const AUTO_SCROLL_KEY = "fp2_quiz_autoscroll_v1";
     let autoScrollEnabled = true;
@@ -4580,7 +4731,7 @@
         closeSessionToHome();
         return;
       }
-      ["homeHeader", "statsAccordion", "filterPanel", "mockBanner", "questionList", "emptyState", "selectStudyView", "statsView", "focusView", "focusBottomSheet", "appBottomNav", "settingsPopover", "settingsBackdrop", "studySettingsModal"].forEach((id) => {
+      ["homeHeader", "statsAccordion", "filterPanel", "mockBanner", "questionList", "emptyState", "customStudyView", "selectStudyView", "statsView", "focusView", "focusBottomSheet", "appBottomNav", "settingsPopover", "settingsBackdrop", "studySettingsModal"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add("hidden");
       });
@@ -4802,7 +4953,7 @@
       }
       if (typeof beginStudySession === "function") beginStudySession("ブックマーク問題");
       state.mockActive = false;
-      state.activeBucketIds = roundRobinCategoryShuffle(matched).slice(0, 20);
+      state.activeBucketIds = roundRobinCategoryShuffle(matched).slice(0, getCustomQuestionCount());
       state.freshSession = true;
       state.sessionAnswers = {};
       state.shuffleOrders = {};
@@ -4813,6 +4964,520 @@
       state.mode = "focus";
       state.focusIndex = 0;
       const firstId = state.activeBucketIds[0];
+      if (firstId != null) {
+        delete state.optionMemos[firstId];
+        delete state.shuffleOrders[firstId];
+      }
+      saveState();
+      render();
+      requestAnimationFrame(() => {
+        const fv = document.getElementById("focusView");
+        if (fv && !fv.classList.contains("hidden")) {
+          const y = fv.getBoundingClientRect().top + window.scrollY - 8;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      });
+    });
+
+    // ===== 学習推移分析モーダル (隙間トレ v41-v44準拠) =====
+    let trendMetric = "count";
+
+    function getTrendDays(rangeVal) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      let numDays = 30;
+      if (rangeVal === "all") {
+        const keys = Object.keys(studyLog || {}).filter((k) => {
+          const e = studyLog[k];
+          return e && ((e.answers || 0) > 0 || (e.seconds || 0) > 0);
+        }).sort();
+        if (keys.length > 0) {
+          const parts = keys[0].split("-").map(Number);
+          const firstD = new Date(parts[0], parts[1] - 1, parts[2]);
+          const diff = Math.floor((today - firstD) / 86400000) + 1;
+          numDays = Math.min(365, Math.max(7, diff));
+        } else {
+          numDays = 30;
+        }
+      } else {
+        numDays = Math.min(365, Math.max(1, Number(rangeVal) || 30));
+      }
+      const list = [];
+      let cumAns = 0;
+      let cumOk = 0;
+      for (let i = numDays - 1; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const key = dateKeyOf(d);
+        const e = studyLog[key] || { answers: 0, correct: 0, seconds: 0 };
+        const ans = Number(e.answers) || 0;
+        const ok = Number(e.correct) || 0;
+        cumAns += ans;
+        cumOk += ok;
+        const dailyAcc = ans > 0 ? (ok / ans) * 100 : null;
+        const cumAcc = cumAns > 0 ? (cumOk / cumAns) * 100 : null;
+        list.push({
+          key,
+          d,
+          label: `${d.getMonth() + 1}/${d.getDate()}`,
+          ans,
+          ok,
+          cumAns,
+          cumOk,
+          dailyAcc,
+          cumAcc
+        });
+      }
+      return list;
+    }
+
+    function renderTrendModal() {
+      const sel = document.getElementById("trendRangeSelect");
+      const chartBox = document.getElementById("trendChartBox");
+      const tableBox = document.getElementById("trendWeeklyTable");
+      const legendEl = document.getElementById("trendLegend");
+      if (!sel || !chartBox || !tableBox) return;
+
+      const isCount = trendMetric === "count";
+      document.querySelectorAll(".trend-metric-btn").forEach((btn) => {
+        const active = btn.dataset.trendMetric === trendMetric;
+        btn.className = "trend-metric-btn px-3 py-1.5 rounded-lg text-[12px] font-bold transition " +
+          (active ? "bg-[#1cc997] text-[#052e23]" : "text-slate-300 hover:text-white");
+      });
+
+      const days = getTrendDays(sel.value);
+      const n = Math.max(1, days.length);
+      const barColor = isCount ? "#f59e0b" : "#0bd599";
+      const lineColor = isCount ? "#fb7185" : "#60a5fa";
+      if (legendEl) {
+        legendEl.innerHTML = isCount
+          ? `<span class="text-[#f59e0b]">■</span> 日別 <span class="ml-1.5 text-[#fb7185]">●</span> 累計`
+          : `<span class="text-[#0bd599]">■</span> 日別% <span class="ml-1.5 text-[#60a5fa]">●</span> 累計%`;
+      }
+
+      const W = 340, H = 196;
+      const padL = 30, padR = 36, padT = 28, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const stepX = plotW / n;
+      const barW = Math.max(1.5, Math.min(18, stepX * 0.68));
+
+      const maxBar = isCount ? Math.max(5, ...days.map((x) => x.ans)) : 100;
+      const maxLine = isCount ? Math.max(5, ...days.map((x) => x.cumAns)) : 100;
+
+      const barRects = days.map((x, idx) => {
+        const val = isCount ? x.ans : (x.dailyAcc === null ? 0 : x.dailyAcc);
+        const bh = (val / maxBar) * plotH;
+        const bx = padL + idx * stepX + (stepX - barW) / 2;
+        const by = padT + plotH - bh;
+        return `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(val > 0 ? 1.5 : 0, bh).toFixed(1)}" rx="1.5" fill="${barColor}" opacity="0.82"></rect>`;
+      }).join("");
+
+      const linePts = [];
+      days.forEach((x, idx) => {
+        const lv = isCount ? x.cumAns : x.cumAcc;
+        if (lv === null) return;
+        const px = padL + idx * stepX + stepX / 2;
+        const py = padT + plotH - (lv / maxLine) * plotH;
+        linePts.push({ px, py, val: lv, label: x.label });
+      });
+
+      const polyStr = linePts.map((p) => `${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(" ");
+      let calloutSvg = "";
+      if (linePts.length > 0) {
+        const last = linePts[linePts.length - 1];
+        const callTxt = isCount ? `${last.val}問` : `${Math.round(last.val)}%`;
+        const cw = Math.max(40, callTxt.length * 8 + 12);
+        const cx = Math.min(W - padR - cw / 2 + 28, Math.max(padL + cw / 2, last.px));
+        const cy = Math.max(12, last.py - 18);
+        calloutSvg = `
+          <circle cx="${last.px.toFixed(1)}" cy="${last.py.toFixed(1)}" r="3.5" fill="${lineColor}" stroke="#0b1120" stroke-width="1.5"></circle>
+          <rect x="${(cx - cw / 2).toFixed(1)}" y="${(cy - 9).toFixed(1)}" width="${cw}" height="17" rx="5" fill="${lineColor}"></rect>
+          <text x="${cx.toFixed(1)}" y="${(cy + 3).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#0b1120">${callTxt}</text>
+        `;
+      }
+
+      const gridYs = [0, 0.5, 1].map((r) => {
+        const y = (padT + plotH - plotH * r).toFixed(1);
+        const lLbl = isCount ? Math.round(maxBar * r) : `${Math.round(100 * r)}%`;
+        const rLbl = isCount ? Math.round(maxLine * r) : `${Math.round(100 * r)}%`;
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.18)" stroke-width="1"></line>
+          <text x="${padL - 4}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#94a3b8">${lLbl}</text>
+          <text x="${W - padR + 4}" y="${(Number(y) + 3).toFixed(1)}" text-anchor="start" font-size="8.5" fill="${lineColor}">${rLbl}</text>
+        `;
+      }).join("");
+
+      const midDay = days[Math.floor((days.length - 1) / 2)];
+      const xLabels = `
+        <text x="${padL}" y="${H - 7}" text-anchor="start" font-size="9" fill="#94a3b8">${days[0].label}</text>
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9" fill="#94a3b8">${midDay.label}</text>
+        <text x="${W - padR}" y="${H - 7}" text-anchor="end" font-size="9" fill="#94a3b8">${days[days.length - 1].label}</text>
+      `;
+
+      chartBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full block" role="img" aria-label="学習推移複合グラフ">
+        ${gridYs}
+        ${barRects}
+        ${linePts.length > 1 ? `<polyline fill="none" stroke="${lineColor}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="${polyStr}"></polyline>` : ""}
+        ${calloutSvg}
+        ${xLabels}
+      </svg>`;
+
+      // Build Monday-Sunday weeks from newest to oldest (8 cells = 7 days + summary)
+      const dayMap = new Map(days.map((x) => [x.key, x]));
+      const wdNames = ["月", "火", "水", "木", "金", "土", "日"];
+      const latestD = new Date(days[days.length - 1].d);
+      const earliestD = new Date(days[0].d);
+      const startOfWeek = (d) => {
+        const res = new Date(d);
+        const dow = (res.getDay() + 6) % 7;
+        res.setDate(res.getDate() - dow);
+        res.setHours(0, 0, 0, 0);
+        return res;
+      };
+
+      const weeks = [];
+      let curMon = startOfWeek(latestD);
+      const minMon = startOfWeek(earliestD);
+      let guard = 0;
+      while (curMon >= minMon && guard < 60) {
+        const cells = [];
+        let wAns = 0, wOk = 0;
+        for (let k = 0; k < 7; k++) {
+          const dd = new Date(curMon);
+          dd.setDate(curMon.getDate() + k);
+          const dk = dateKeyOf(dd);
+          const rec = dayMap.get(dk);
+          const e = studyLog[dk] || { answers: 0, correct: 0 };
+          const ans = Number(e.answers) || 0;
+          const ok = Number(e.correct) || 0;
+          if (rec) {
+            wAns += ans;
+            wOk += ok;
+          }
+          cells.push({ dd, dk, wd: wdNames[k], inRange: Boolean(rec), ans, ok });
+        }
+        weeks.push({ mon: new Date(curMon), cells, wAns, wOk });
+        curMon.setDate(curMon.getDate() - 7);
+        guard++;
+      }
+
+      tableBox.innerHTML = weeks.map((w, wIdx) => {
+        const prevW = weeks[wIdx + 1];
+        let totalStr = "";
+        let diffHtml = `<span class="text-[9.5px] font-bold text-slate-500">前週比 --</span>`;
+        if (isCount) {
+          totalStr = `${w.wAns}問`;
+          if (prevW) {
+            const diff = w.wAns - prevW.wAns;
+            if (diff > 0) diffHtml = `<span class="text-[9.5px] font-bold text-emerald-400">▲+${diff}</span>`;
+            else if (diff < 0) diffHtml = `<span class="text-[9.5px] font-bold text-rose-400">▼${diff}</span>`;
+            else diffHtml = `<span class="text-[9.5px] font-bold text-slate-400">±0</span>`;
+          }
+        } else {
+          const wAcc = w.wAns > 0 ? Math.round((w.wOk / w.wAns) * 100) : null;
+          totalStr = wAcc !== null ? `${wAcc}%` : "--%";
+          if (prevW && wAcc !== null && prevW.wAns > 0) {
+            const pAcc = Math.round((prevW.wOk / prevW.wAns) * 100);
+            const diff = wAcc - pAcc;
+            if (diff > 0) diffHtml = `<span class="text-[9.5px] font-bold text-emerald-400">▲+${diff}%</span>`;
+            else if (diff < 0) diffHtml = `<span class="text-[9.5px] font-bold text-rose-400">▼${diff}%</span>`;
+            else diffHtml = `<span class="text-[9.5px] font-bold text-slate-400">±0%</span>`;
+          }
+        }
+        const dayCellsHtml = w.cells.map((c) => {
+          const valTxt = !c.inRange ? "-" : isCount ? `${c.ans}` : (c.ans > 0 ? `${Math.round((c.ok / c.ans) * 100)}%` : "-");
+          const activeCol = !c.inRange || c.ans === 0
+            ? "text-slate-500"
+            : isCount ? "text-[#f5c946]" : "text-[#0bd599]";
+          return `<div class="rounded-lg bg-[#0b1120] border border-slate-800/80 px-1.5 py-1.5 text-center ${c.inRange ? "" : "opacity-45"}">
+            <div class="text-[9px] text-slate-400 leading-none">${c.dd.getMonth() + 1}/${c.dd.getDate()}(${c.wd})</div>
+            <div class="text-[12px] font-extrabold tabular-nums mt-1 leading-none ${activeCol}">${valTxt}</div>
+          </div>`;
+        }).join("");
+        const sumCellHtml = `<div class="rounded-lg bg-[#162033] border border-slate-700/80 px-1.5 py-1.5 text-center flex flex-col justify-center">
+          <div class="text-[9px] font-bold text-slate-300 leading-none">週合計</div>
+          <div class="text-[12px] font-black text-white tabular-nums mt-0.5 leading-none">${totalStr}</div>
+          <div class="mt-0.5 leading-none">${diffHtml}</div>
+        </div>`;
+        return `<div class="grid grid-cols-4 gap-1.5">${dayCellsHtml}${sumCellHtml}</div>`;
+      }).join("");
+    }
+
+    const trendModalEl = document.getElementById("trendModal");
+    document.getElementById("openTrendModalBtn")?.addEventListener("click", () => {
+      renderTrendModal();
+      trendModalEl?.classList.remove("hidden");
+    });
+    document.getElementById("closeTrendModalBtn")?.addEventListener("click", () => {
+      trendModalEl?.classList.add("hidden");
+    });
+    trendModalEl?.addEventListener("click", (e) => {
+      if (e.target === trendModalEl) trendModalEl.classList.add("hidden");
+    });
+    document.getElementById("trendRangeSelect")?.addEventListener("change", renderTrendModal);
+    document.querySelectorAll(".trend-metric-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        trendMetric = btn.dataset.trendMetric || "count";
+        renderTrendModal();
+      });
+    });
+
+    // ===== カスタム出題タブ (隙間トレ v45-v49準拠) =====
+    const CUSTOM_PREFS_KEY = "fp2_quiz_custom_prefs_v1";
+    const CUSTOM_TAG_DEFS = [
+      { key: "unlearned", label: "未学習", color: "#94a3b8" },
+      { key: "review3", label: "要復習", color: "#fb7185" },
+      { key: "unsure2", label: "不安あり", color: "#f5c946" },
+      { key: "learned1", label: "覚えた", color: "#0bd599" },
+      { key: "perfect", label: "完璧", color: "#60a5fa" }
+    ];
+    const CUSTOM_MODE_DESCS = {
+      custom: "選択した出題数・学習タグ・出題テーマの条件を組み合わせて、優先度順にバランスよく出題します。",
+      review: "要復習・不安あり・過去に間違えた問題を優先して出題します（選択したテーマ・タグ範囲内）。",
+      random: "学習状況に関係なく、選択したテーマ・タグ範囲から分野均等にランダム出題します。",
+      bookmark: "ブックマーク（★）に登録した問題から、選択したテーマ・タグ条件に合う問題を分野均等に出題します。"
+    };
+    const CUSTOM_COUNT_OPTIONS = [10, 20, 30, 40, 50, 60];
+
+    let customPrefs = {
+      mode: "custom",
+      count: 20,
+      tags: CUSTOM_TAG_DEFS.map((t) => t.key),
+      categories: [...CATEGORIES]
+    };
+    try {
+      const savedCp = localStorage.getItem(CUSTOM_PREFS_KEY);
+      if (savedCp) {
+        const parsedCp = JSON.parse(savedCp);
+        if (parsedCp && typeof parsedCp === "object") {
+          if (["custom", "review", "random", "bookmark"].includes(parsedCp.mode)) customPrefs.mode = parsedCp.mode;
+          if (CUSTOM_COUNT_OPTIONS.includes(Number(parsedCp.count))) customPrefs.count = Number(parsedCp.count);
+          if (Array.isArray(parsedCp.tags)) customPrefs.tags = parsedCp.tags.filter((k) => CUSTOM_TAG_DEFS.some((d) => d.key === k));
+          if (Array.isArray(parsedCp.categories)) customPrefs.categories = parsedCp.categories.filter((c) => CATEGORIES.includes(c));
+        }
+      }
+    } catch (_) {}
+
+    function saveCustomPrefs() {
+      try { localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs)); } catch (_) {}
+    }
+
+    function getCustomQuestionCount() {
+      const n = Number(customPrefs && customPrefs.count);
+      return CUSTOM_COUNT_OPTIONS.includes(n) ? n : 20;
+    }
+
+    function getQuestionTagKey(q) {
+      const lv = state.confidence && state.confidence[q.id];
+      if (lv === "perfect" || lv === "learned1" || lv === "unsure2" || lv === "review3") return lv;
+      if (typeof state.answers[q.id] === "number") {
+        return state.answers[q.id] === q.answerIndex ? "unsure2" : "review3";
+      }
+      return "unlearned";
+    }
+
+    let pendingCustomCount = customPrefs.count;
+
+    function renderCustomStudyView() {
+      document.querySelectorAll(".custom-mode-btn").forEach((btn) => {
+        const active = btn.dataset.customMode === customPrefs.mode;
+        btn.style.background = active ? "#1cc997" : "transparent";
+        btn.style.color = active ? "#052e23" : "#cbd5e1";
+      });
+      const descEl = document.getElementById("customModeDescCard");
+      if (descEl) descEl.textContent = CUSTOM_MODE_DESCS[customPrefs.mode] || CUSTOM_MODE_DESCS.custom;
+
+      const countValEl = document.getElementById("customCountValue");
+      if (countValEl) countValEl.textContent = `${getCustomQuestionCount()}問`;
+
+      const tagSummaryEl = document.getElementById("customTagsSummary");
+      if (tagSummaryEl) {
+        tagSummaryEl.textContent = customPrefs.tags.length === CUSTOM_TAG_DEFS.length
+          ? "すべて"
+          : `${customPrefs.tags.length} / ${CUSTOM_TAG_DEFS.length}種`;
+      }
+      const catSummaryEl = document.getElementById("customCatsSummary");
+      if (catSummaryEl) {
+        catSummaryEl.textContent = customPrefs.categories.length === CATEGORIES.length
+          ? "全分野"
+          : `${customPrefs.categories.length} / ${CATEGORIES.length}分野`;
+      }
+
+      const tagCounts = { unlearned: 0, review3: 0, unsure2: 0, learned1: 0, perfect: 0 };
+      QUESTIONS.forEach((q) => { tagCounts[getQuestionTagKey(q)]++; });
+      const tagsGrid = document.getElementById("customTagsGrid");
+      if (tagsGrid) {
+        tagsGrid.innerHTML = CUSTOM_TAG_DEFS.map((t) => {
+          const on = customPrefs.tags.includes(t.key);
+          return `<button type="button" data-custom-tag="${t.key}" class="custom-tag-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-bold border transition ${
+            on ? "bg-[#1cc997]/18 border-[#1cc997]/65 text-white" : "bg-[#0f141c] border-slate-700/80 text-slate-400"
+          }">
+            <span class="w-2 h-2 rounded-full" style="background:${t.color}"></span>
+            <span>${t.label}</span>
+            <span class="text-[11px] tabular-nums opacity-80">${tagCounts[t.key]}</span>
+          </button>`;
+        }).join("");
+        tagsGrid.querySelectorAll(".custom-tag-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const k = btn.dataset.customTag;
+            if (customPrefs.tags.includes(k)) {
+              if (customPrefs.tags.length <= 1) {
+                if (typeof showAppToast === "function") showAppToast("学習タグは1つ以上選択してください");
+                return;
+              }
+              customPrefs.tags = customPrefs.tags.filter((x) => x !== k);
+            } else {
+              customPrefs.tags = [...customPrefs.tags, k];
+            }
+            saveCustomPrefs();
+            renderCustomStudyView();
+          });
+        });
+      }
+
+      const catsGrid = document.getElementById("customCatsGrid");
+      if (catsGrid) {
+        catsGrid.innerHTML = CATEGORIES.map((cat) => {
+          const on = customPrefs.categories.includes(cat);
+          return `<button type="button" data-custom-cat="${escapeHtml(cat)}" class="custom-cat-btn w-full min-w-0 rounded-xl px-2.5 py-2.5 border text-left transition ${
+            on ? "bg-[#1cc997]/18 border-[#1cc997]/65 text-[#5eead4]" : "bg-[#0f141c] border-slate-700/80 text-slate-400"
+          }">
+            <div class="text-[11px] sm:text-[12px] font-bold leading-snug tracking-[-0.02em] whitespace-nowrap">${escapeHtml(cat)}</div>
+          </button>`;
+        }).join("");
+        catsGrid.querySelectorAll(".custom-cat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = btn.dataset.customCat;
+            if (customPrefs.categories.includes(c)) {
+              if (customPrefs.categories.length <= 1) {
+                if (typeof showAppToast === "function") showAppToast("出題テーマは1つ以上選択してください");
+                return;
+              }
+              customPrefs.categories = customPrefs.categories.filter((x) => x !== c);
+            } else {
+              customPrefs.categories = [...customPrefs.categories, c];
+            }
+            saveCustomPrefs();
+            renderCustomStudyView();
+          });
+        });
+      }
+    }
+
+    function renderCustomCountChips() {
+      const box = document.getElementById("customCountChips");
+      if (!box) return;
+      box.innerHTML = CUSTOM_COUNT_OPTIONS.map((num) => {
+        const active = pendingCustomCount === num;
+        return `<button type="button" data-pick-count="${num}" class="py-3 rounded-xl text-[14px] font-extrabold border tabular-nums transition ${
+          active ? "bg-[#1cc997] text-[#052e23] border-[#1cc997]" : "bg-[#0f172a] text-slate-200 border-slate-700/80 hover:bg-slate-800"
+        }">${num}問</button>`;
+      }).join("");
+      box.querySelectorAll("[data-pick-count]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingCustomCount = Number(btn.dataset.pickCount);
+          renderCustomCountChips();
+        });
+      });
+    }
+
+    document.querySelectorAll(".custom-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        customPrefs.mode = btn.dataset.customMode;
+        saveCustomPrefs();
+        renderCustomStudyView();
+      });
+    });
+
+    const customCountSheet = document.getElementById("customCountSheet");
+    document.getElementById("customCountRowBtn")?.addEventListener("click", () => {
+      pendingCustomCount = getCustomQuestionCount();
+      renderCustomCountChips();
+      customCountSheet?.classList.remove("hidden");
+    });
+    document.getElementById("customCountCloseBtn")?.addEventListener("click", () => customCountSheet?.classList.add("hidden"));
+    customCountSheet?.addEventListener("click", (e) => {
+      if (e.target === customCountSheet) customCountSheet.classList.add("hidden");
+    });
+    document.getElementById("customCountApplyBtn")?.addEventListener("click", () => {
+      customPrefs.count = pendingCustomCount;
+      saveCustomPrefs();
+      renderCustomStudyView();
+      customCountSheet?.classList.add("hidden");
+    });
+
+    document.getElementById("customTagsRowBtn")?.addEventListener("click", () => {
+      document.getElementById("customTagsPanel")?.classList.toggle("hidden");
+    });
+    document.getElementById("customTagsCloseBtn")?.addEventListener("click", () => {
+      document.getElementById("customTagsPanel")?.classList.add("hidden");
+    });
+    document.getElementById("customCatsRowBtn")?.addEventListener("click", () => {
+      document.getElementById("customCatsPanel")?.classList.toggle("hidden");
+    });
+    document.getElementById("customCatsCloseBtn")?.addEventListener("click", () => {
+      document.getElementById("customCatsPanel")?.classList.add("hidden");
+    });
+
+    document.getElementById("customStartBtn")?.addEventListener("click", () => {
+      const catSet = new Set(customPrefs.categories);
+      const tagSet = new Set(customPrefs.tags);
+      const limit = getCustomQuestionCount();
+      let pool = QUESTIONS.filter((q) => catSet.has(q.category) && tagSet.has(getQuestionTagKey(q)));
+      if (customPrefs.mode === "bookmark") {
+        pool = pool.filter((q) => state.reviews && state.reviews[q.id]);
+        if (pool.length === 0) {
+          if (typeof showAppToast === "function") showAppToast("条件に一致するブックマーク問題がありません");
+          return;
+        }
+      } else if (pool.length === 0) {
+        if (typeof showAppToast === "function") showAppToast("条件に一致する問題がありません");
+        return;
+      }
+
+      let chosenIds = [];
+      let label = "カスタム出題";
+      if (customPrefs.mode === "random") {
+        label = "ランダム出題";
+        chosenIds = roundRobinCategoryShuffle(pool).slice(0, limit);
+      } else if (customPrefs.mode === "bookmark") {
+        label = "ブックマーク問題";
+        chosenIds = roundRobinCategoryShuffle(pool).slice(0, limit);
+      } else if (customPrefs.mode === "review") {
+        label = "復習優先出題";
+        const reviewQs = pool.filter((q) => {
+          const t = getQuestionTagKey(q);
+          return t === "review3" || t === "unsure2" || (typeof state.answers[q.id] === "number" && state.answers[q.id] !== q.answerIndex);
+        });
+        const rSet = new Set(reviewQs.map((q) => q.id));
+        const restQs = pool.filter((q) => !rSet.has(q.id));
+        chosenIds = [...roundRobinCategoryShuffle(reviewQs), ...roundRobinCategoryShuffle(restQs)].slice(0, limit);
+      } else {
+        label = "カスタム出題";
+        const tiers = [[], [], [], [], []];
+        pool.forEach((q) => {
+          const tKey = getQuestionTagKey(q);
+          const ti = tKey === "review3" ? 0 : tKey === "unsure2" ? 1 : tKey === "unlearned" ? 2 : tKey === "learned1" ? 3 : 4;
+          tiers[ti].push(q);
+        });
+        chosenIds = tiers.flatMap((tierQs) => roundRobinCategoryShuffle(tierQs)).slice(0, limit);
+      }
+
+      if (typeof beginStudySession === "function") beginStudySession(label);
+      state.mockActive = false;
+      state.activeBucketIds = chosenIds;
+      state.questionOrder = chosenIds;
+      state.freshSession = true;
+      state.sessionAnswers = {};
+      state.shuffleOrders = {};
+      state.search = "";
+      const _si = document.getElementById("searchInput"); if (_si) _si.value = "";
+      state.filter = "all";
+      state.category = "all";
+      state.mode = "focus";
+      state.focusIndex = 0;
+      const firstId = chosenIds[0];
       if (firstId != null) {
         delete state.optionMemos[firstId];
         delete state.shuffleOrders[firstId];
