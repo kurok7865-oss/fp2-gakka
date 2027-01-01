@@ -1,4 +1,4 @@
-const CACHE_NAME = "fp2-quiz-pwa-v133";
+const CACHE_NAME = "fp2-quiz-pwa-v134";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

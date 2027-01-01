@@ -481,12 +481,72 @@
       body .text-\[26px\] { font-size: 30px !important; }
       body .text-\[36px\] { font-size: 42px !important; }
     }
+
+    .format-toggle-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #131c2b;
+      border: 1px solid rgba(51, 65, 85, 0.85);
+    }
+    .format-toggle-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+      background: transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .format-toggle-btn.is-active {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.35);
+    }
+    html.light-theme .format-toggle-bar {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+    html.light-theme .format-toggle-btn {
+      color: #334155;
+    }
+    html.light-theme .format-toggle-btn.is-active {
+      background: #e11d48;
+      color: #ffffff;
+    }
+    #globalFormatHeader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      padding: calc(env(safe-area-inset-top, 0px) + 6px) 10px 6px;
+      background: rgba(11, 17, 32, 0.90);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.72);
+    }
+    #globalFormatHeader .global-format-inner {
+      max-width: 42rem;
+      margin: 0 auto;
+    }
+    html.light-theme #globalFormatHeader {
+      background: rgba(248, 250, 252, 0.92);
+      border-bottom-color: #cbd5e1;
+    }
+    body.has-fixed-format-bar {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 100px);
+    }
 </style>
 </head>
-<body class="min-h-screen pb-[88px]">
-  <div class="max-w-2xl mx-auto px-1 sm:px-4 py-2 sm:py-5">
-    <!-- Top App Header (秒トレ風ホーム) -->
-    <header id="homeHeader" class="mb-[16px] space-y-[12px]">
+<body class="min-h-screen pb-[88px] has-fixed-format-bar">
+  <!-- 固定ヘッダー: ブランド行 + 出題形式トグル (4肢択一 ⇔ 一問一答) -->
+  <div id="globalFormatHeader">
+    <div class="global-format-inner space-y-[8px]">
       <!-- Brand + Exam Date Pill -->
       <div class="flex items-center justify-between gap-[8px] px-[2px] pt-[2px]">
         <div class="flex items-center gap-[6px] min-w-0 select-none">
@@ -506,6 +566,17 @@
           <span id="examDateLabel">試験日</span>
         </button>
       </div>
+      <div class="format-toggle-bar" role="tablist" aria-label="出題形式">
+        <button type="button" data-qformat="4choice" class="format-toggle-btn is-active" role="tab" aria-selected="true">4肢択一</button>
+        <button type="button" data-qformat="ox" class="format-toggle-btn" role="tab" aria-selected="false">一問一答（○×）</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-2xl mx-auto px-1 sm:px-4 py-2 sm:py-5">
+    <!-- Top App Header (秒トレ風ホーム) -->
+    <header id="homeHeader" class="mb-[16px] space-y-[12px]">
+
 
       <!-- 今日の目標 Card -->
       <div class="bg-[#181f29] border border-slate-800/90 rounded-[16px] p-[16px] shadow-md">
@@ -581,7 +652,7 @@
           </div>
           <div class="min-w-0">
             <div class="text-[15px] font-extrabold text-white">ランダム</div>
-            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">学習状況にかかわらず、全600問からランダムに出題します。</div>
+            <div class="text-[12px] text-slate-400 leading-snug mt-[2px]">学習状況にかかわらず、<span id="randomTotalLabel">全600問</span>からランダムに出題します。</div>
           </div>
         </button>
 
@@ -1402,7 +1473,14 @@
   </div>
 
   <script>
-    const QUESTIONS = [
+    const FORMAT_KEY = "fp2_quiz_format_v1";
+    let currentQuizFormat = "4choice";
+    try {
+      const savedFmt = localStorage.getItem(FORMAT_KEY);
+      if (savedFmt === "4choice" || savedFmt === "ox") currentQuizFormat = savedFmt;
+    } catch (_) {}
+
+    const BASE_QUESTIONS = [
       {"id":1,"label":"問1","category":"ライフプランニング","topic":"6つの係数","prompt":"資金計画で用いる6つの係数に関する次の記述のうち、最も適切なものはどれか。","options":["10年後に300万円を準備するために現在いくら元本が必要かを、年利2%複利で試算する場合に300万円へ乗じる係数は、終価係数である。","毎年30万円ずつ15年間積み立て、年利3%複利で運用したときの15年後の元利合計額を試算する場合に30万円へ乗じる係数は、資本回収係数である。","5年後に500万円の住宅リフォーム資金を用意するため、年利1%複利で運用しながら毎年いくら積み立てるかを試算する場合に500万円へ乗じる係数は、減債基金係数である。","現在の元本1,000万円を年利2%複利で運用しながら10年間で均等に取り崩すときの毎年の受取額を試算する場合に1,000万円へ乗じる係数は、年金現価係数である。"],"answerIndex":2,"explanation":"将来の目標額を用意するために「毎年いくら積み立てるか」を求めるときは減債基金係数を使います。1は現価係数、2は年金終価係数、4は資本回収係数です。","optionNotes":["×：将来の目標額から「現在必要な元本」を逆算するときは、終価係数ではなく「現価係数」を使います。","×：毎年の積立額から「将来の元利合計額」を求めるときは、資本回収係数ではなく「年金終価係数」を使います。","○：将来の目標額を用意するために「毎年いくら積み立てるか」を求めるときに「減債基金係数」を使います。","×：現在の元本を取り崩して「毎年の受取額」を求めるときは、年金現価係数ではなく「資本回収係数」を使います。"]},
       {"id":2,"label":"問2","category":"ライフプランニング","topic":"協会けんぽ","prompt":"全国健康保険協会管掌健康保険（協会けんぽ）に関する次の記述のうち、最も適切なものはどれか。","options":["任意継続被保険者の保険料は、退職後も事業主と被保険者が折半して負担する。","任意継続被保険者となるには、資格喪失日の前日までに継続して1年以上の被保険者期間が必要である。","傷病手当金の支給期間は、支給開始日から通算して2年間が上限である。","出産育児一時金は、原則として子ども1人につき50万円（産科医療補償制度対象外は48.8万円）が支給される。"],"answerIndex":3,"explanation":"出産育児一時金は原則50万円です。任意継続の保険料は全額自己負担で、資格喪失日の前日までに継続2か月以上の被保険者期間が必要です。傷病手当金の支給上限は支給開始日から通算1年6か月です。","optionNotes":["×：任意継続被保険者の保険料は、事業主の折半ではなく全額自己負担です（上限あり）。","×：任意継続被保険者となるには、資格喪失日の前日までに継続して「2か月以上」の被保険者期間が必要です。","×：傷病手当金の支給期間は、支給開始日から通算して「1年6か月」が上限です。","○：出産育児一時金は、原則として子ども1人につき50万円（産科医療補償制度対象外は48.8万円）支給されます。"]},
       {"id":3,"label":"問3","category":"ライフプランニング","topic":"雇用保険","prompt":"雇用保険の基本手当に関する次の記述のうち、最も不適切なものはどれか。","options":["倒産や解雇などにより離職した特定受給資格者は、原則として離職の日以前1年間に被保険者期間が通算6か月以上あれば受給できる。","自己都合で離職した一般の受給資格者の所定給付日数は、算定基礎期間が10年以上20年未満である場合、120日である。","雇用保険の保険料のうち、雇用保険二事業にかかる保険料は、事業主が全額を負担する。","賃金日額の計算には、離職の日以前6か月間に支払われた賃金だけでなく、同期間に支給された賞与（年2回支給）も含める。"],"answerIndex":3,"explanation":"基本手当日額の基礎となる賃金日額の計算では、賞与（ボーナス）などの臨時に支払われる賃金は除きます。残りの3つはすべて適切です。","optionNotes":["○：倒産・解雇などの特定受給資格者は、原則として離職前1年間に6か月以上の被保険者期間があれば受給できるため適切です。","○：自己都合離職（一般受給資格者）の所定給付日数は、算定基礎期間10年未満で90日、10年以上20年未満で120日、20年以上で150日のため適切です。","○：雇用保険二事業（雇用安定事業・能力開発事業）の保険料は、事業主が全額を負担するため適切です。","×（正解＝不適切）：賃金日額の計算では、賞与（ボーナス）などの臨時に支払われる賃金は除いて計算します。"]},
@@ -2005,6 +2083,36 @@
       {"id": 600, "label": "問600", "category": "相続・事業承継", "topic": "相続・みなし贈与", "prompt": "著しく低い価額（時価の10分の1など）で親から子へ不動産を譲り渡した場合、時価と支払対価の差額に対する税務上の取扱いはどれか。", "options": ["非課税となる。", "固定資産税のみ増額される。", "譲り受けた子にのみ所得税が課される。", "みなし贈与として贈与税の課税対象となる。"], "answerIndex": 3, "explanation": "対価を払っていても、著しく低い価額で財産を譲り受けた場合、その差額（利益を受けた部分）は「みなし贈与」として贈与税の対象になります。", "optionNotes": ["×：非課税にはなりません。", "×：固定資産税のみの問題ではありません。", "×：子への贈与税（法人から個人なら所得税等）です。", "○：時価との差額がみなし贈与として贈与税の対象です。"]}
     ];
 
+    const OX_QUESTIONS = [];
+    (() => {
+      let oxId = 10001;
+      BASE_QUESTIONS.forEach((q) => {
+        (q.options || []).forEach((optText, i) => {
+          const rawNote = (q.optionNotes && q.optionNotes[i]) ? String(q.optionNotes[i]) : "";
+          const isTrue = rawNote.startsWith("○") ? true : rawNote.startsWith("×") ? false : (i === q.answerIndex);
+          const cleanNote = rawNote.replace(/^[○×][^：:]*[：:]\s*/, "");
+          OX_QUESTIONS.push({
+            id: oxId++,
+            label: `${q.label}-${i + 1}`,
+            category: q.category,
+            topic: q.topic,
+            prompt: `【正誤判定】\n${optText}`,
+            options: ["○", "×"],
+            answerIndex: isTrue ? 0 : 1,
+            explanation: cleanNote || q.explanation || "",
+            optionNotes: [
+              isTrue ? `○：正しい記述です。${cleanNote}` : `×：誤りです。${cleanNote}`,
+              !isTrue ? `○：正解（誤りの記述です）。${cleanNote}` : `×：誤りです。これは正しい記述です。`
+            ],
+            tags: q.tags || []
+          });
+        });
+      });
+    })();
+
+    let QUESTIONS = currentQuizFormat === "ox" ? OX_QUESTIONS : BASE_QUESTIONS;
+
+
     const CATEGORIES = [
       "ライフプランニング",
       "リスク管理",
@@ -2162,8 +2270,12 @@
     }
 
     function getOptionOrder(qid) {
-      if (!state.shuffleOrders[qid]) {
-        const arr = [0, 1, 2, 3];
+      if (Number(qid) >= 10001) return [0, 1];
+      const qObj = BASE_QUESTIONS.find((q) => q.id === Number(qid));
+      const optLen = (qObj && Array.isArray(qObj.options)) ? qObj.options.length : 4;
+      const saved = state.shuffleOrders[qid];
+      if (!Array.isArray(saved) || saved.length !== optLen) {
+        const arr = Array.from({ length: optLen }, (_, i) => i);
         for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           const tmp = arr[i];
@@ -2188,14 +2300,17 @@
           .filter(Boolean);
       }
       if (Array.isArray(state.activeBucketIds)) {
-        return state.activeBucketIds
+        const mapped = state.activeBucketIds
           .map((id) => QUESTIONS.find((q) => q.id === id))
           .filter(Boolean);
+        if (mapped.length > 0) return mapped;
+        state.activeBucketIds = null;
       }
       const qStr = state.search.trim().toLowerCase();
-      const orderedQuestions = Array.isArray(state.questionOrder)
+      const _ordMapped = Array.isArray(state.questionOrder)
         ? state.questionOrder.map((id) => QUESTIONS.find((q) => q.id === id)).filter(Boolean)
-        : QUESTIONS;
+        : [];
+      const orderedQuestions = _ordMapped.length > 0 ? _ordMapped : QUESTIONS;
       return orderedQuestions.filter((q) => {
         if (state.hidePerfect && state.confidence[q.id] === "perfect") return false;
         if (state.category !== "all" && q.category !== state.category) return false;
@@ -2553,7 +2668,7 @@
 
       if (state.mockActive) {
         const done = state.mockIds.filter((id) => typeof state.mockAnswers[id] === "number").length;
-        const ok = state.mockIds.filter((id) => state.mockAnswers[id] === QUESTIONS.find((q) => q.id === id).answerIndex).length;
+        const ok = state.mockIds.filter((id) => state.mockAnswers[id] === (QUESTIONS.find((q) => q.id === id) || {}).answerIndex).length;
         document.getElementById("mockProgressText").textContent =
           done === state.mockIds.length ? `完了！ 正解 ${ok} / ${state.mockIds.length}` : `${done} / ${state.mockIds.length}`;
       }
@@ -2586,8 +2701,25 @@
         return `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border ${style}">${escapeHtml(t)}</span>`;
       }).join("");
 
+      const isOxQ = (q.id >= 10001) || (Array.isArray(q.options) && q.options.length === 2 && q.options[0].includes("○"));
       const qMemos = state.optionMemos[q.id] || {};
-      const optionsHtml = order.map((origIdx, dispIdx) => {
+      const optionsHtml = isOxQ ? [0, 1].map((origIdx) => {
+        const isMaru = origIdx === 0;
+        const label = isMaru ? "○" : "×";
+        let cls = "w-full rounded-2xl border py-4 px-3 text-center text-[32px] sm:text-[34px] leading-none font-black transition flex items-center justify-center ";
+        if (!isAnswered) {
+          cls += isMaru
+            ? "bg-[#141d2b] border-slate-700/90 text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-400/70 active:scale-[0.98] cursor-pointer"
+            : "bg-[#141d2b] border-slate-700/90 text-rose-400 hover:bg-rose-500/10 hover:border-rose-400/70 active:scale-[0.98] cursor-pointer";
+        } else if (origIdx === q.answerIndex) {
+          cls += "bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-[0_0_0_1px_rgba(52,211,153,0.4)] cursor-default";
+        } else if (origIdx === selected && origIdx !== q.answerIndex) {
+          cls += "bg-rose-500/20 border-rose-400 text-rose-300 cursor-default";
+        } else {
+          cls += "bg-slate-900/50 border-slate-800 text-slate-500 cursor-default";
+        }
+        return `<button type="button" class="${cls}" ${!isAnswered ? "" : "disabled"} data-action="answer" data-qid="${q.id}" data-idx="${origIdx}">${label}</button>`;
+      }).join("") : order.map((origIdx, dispIdx) => {
         const opt = q.options[origIdx];
         const memoVal = qMemos[origIdx] || "";
         let rowCls = "w-full text-left rounded-xl border p-2.5 sm:p-3 text-xs sm:text-sm leading-relaxed transition flex items-start gap-2.5 ";
@@ -2621,7 +2753,7 @@
         `;
       }).join("");
 
-      const displayAnsNum = order.indexOf(q.answerIndex) + 1;
+      const displayAnsNum = isOxQ ? (q.answerIndex === 0 ? "○" : "×") : (order.indexOf(q.answerIndex) + 1);
 
       function formatChoiceNoteHtml(rawNote, isAnsOpt) {
         const txt = String(rawNote || "");
@@ -2644,7 +2776,14 @@
         return linkifyTerms(txt);
       }
 
-      const notesHtml = isAnswered && Array.isArray(q.optionNotes)
+      const notesHtml = isAnswered && isOxQ
+        ? `
+          <div class="mt-3 rounded-xl border border-slate-700/80 bg-[#141d2b] p-3.5 text-xs sm:text-sm leading-relaxed text-slate-200">
+            <div class="font-bold mb-1 ${q.answerIndex === 0 ? "text-emerald-400" : "text-rose-400"}">正解：${q.answerIndex === 0 ? "○" : "×"}</div>
+            <div>${linkifyTerms(q.explanation || "")}</div>
+          </div>
+        `
+        : isAnswered && Array.isArray(q.optionNotes)
         ? `
           <div class="mt-3">
             <div class="text-sm font-bold text-slate-100 pb-1.5 mb-1 border-b border-slate-700/80">解説</div>
@@ -2726,7 +2865,7 @@
       })();
 
       const oxLabels = ["(ア)", "(イ)", "(ウ)", "(エ)"];
-      const oxGridHtml = `
+      const oxGridHtml = isOxQ ? "" : `
         <div class="mt-2.5 pb-2.5 border-b border-slate-800/80">
           <div class="text-[11px] font-bold text-slate-300 mb-1.5">正解</div>
           <div class="grid grid-cols-4 gap-1.5 text-center">
@@ -2816,9 +2955,11 @@
       `;
       return `
         ${bodyTopRowHtml}
-        <p class="text-xs sm:text-sm font-medium text-slate-100 leading-[1.7] mb-3">${linkifyTerms(q.prompt)}</p>
+        ${isOxQ
+          ? `<div class="rounded-2xl border border-slate-700/80 bg-[#141d2b] p-4 sm:p-5 mb-3.5 text-sm sm:text-[15px] font-semibold text-slate-100 leading-[1.75] whitespace-pre-line">${linkifyTerms(q.prompt)}</div>`
+          : `<p class="text-xs sm:text-sm font-medium text-slate-100 leading-[1.7] mb-3">${linkifyTerms(q.prompt)}</p>`}
         ${q.image ? `<div class="relative mb-3.5 rounded-xl overflow-hidden border border-slate-700 bg-slate-950/60 cursor-zoom-in" data-action="zoom-img" data-qid="${q.id}"><span class="pointer-events-none absolute top-2 right-2 z-10 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-950/85 border border-[#1cc997]/40 text-[#5eead4]">🔍 タップで拡大</span><img src="${q.image}" alt="${escapeHtml(q.topic)}の資料画像" class="w-full h-auto block" loading="lazy" /></div>` : ""}
-        <div class="space-y-2">${optionsHtml}</div>
+        <div class="${isOxQ ? "grid grid-cols-2 gap-3" : "space-y-2"}">${optionsHtml}</div>
         ${explanationHtml}
         ${navHtml}
       `;
@@ -2864,7 +3005,7 @@
         const mockSummaryHtml = state.mockActive &&
           state.mockIds.every((id) => typeof state.mockAnswers[id] === "number")
           ? (() => {
-              const ok = state.mockIds.filter((id) => state.mockAnswers[id] === QUESTIONS.find((qq) => qq.id === id).answerIndex).length;
+              const ok = state.mockIds.filter((id) => state.mockAnswers[id] === (QUESTIONS.find((qq) => qq.id === id) || {}).answerIndex).length;
               const pass = ok >= 6;
               return `
                 <div class="feedback-pop mb-3.5 rounded-2xl p-4 border ${pass ? "bg-emerald-500/15 border-emerald-500/40" : "bg-rose-500/15 border-rose-500/40"}">
@@ -5818,9 +5959,94 @@
     });
 
     render();
+
+    function syncFormatToggleUI() {
+      document.querySelectorAll("[data-qformat]").forEach((btn) => {
+        const active = btn.dataset.qformat === currentQuizFormat;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      const _totTxt = `全${QUESTIONS.length}問`;
+      const _rLbl = document.getElementById("randomTotalLabel");
+      if (_rLbl) _rLbl.textContent = _totTxt;
+      const _sBadge = document.getElementById("selectStudyTotalBadge");
+      if (_sBadge) _sBadge.textContent = _totTxt;
+    }
+
+    function switchQuizFormat(fmt) {
+      if (fmt !== "4choice" && fmt !== "ox") return;
+      if (fmt === currentQuizFormat) return;
+      currentQuizFormat = fmt;
+      try { localStorage.setItem(FORMAT_KEY, fmt); } catch (_) {}
+      QUESTIONS = currentQuizFormat === "ox" ? OX_QUESTIONS : BASE_QUESTIONS;
+
+      try {
+        const oldList = currentQuizFormat === "ox" ? BASE_QUESTIONS : OX_QUESTIONS;
+        const remapIds = (oldIds, maxCount) => {
+          if (!Array.isArray(oldIds) || oldIds.length === 0) return [];
+          const picked = [];
+          const seen = new Set();
+          oldIds.forEach((oid) => {
+            const oldQ = oldList.find((x) => x.id === oid);
+            if (!oldQ) return;
+            const baseLbl = String(oldQ.label || "").split("-")[0];
+            if (currentQuizFormat === "ox") {
+              OX_QUESTIONS.forEach((ox) => {
+                if (!seen.has(ox.id) && String(ox.label || "").startsWith(baseLbl + "-")) {
+                  seen.add(ox.id);
+                  picked.push(ox.id);
+                }
+              });
+            } else {
+              const bq = BASE_QUESTIONS.find((b) => String(b.label || "") === baseLbl);
+              if (bq && !seen.has(bq.id)) {
+                seen.add(bq.id);
+                picked.push(bq.id);
+              }
+            }
+          });
+          if (picked.length === 0) {
+            return QUESTIONS.slice(0, maxCount || QUESTIONS.length).map((x) => x.id);
+          }
+          return maxCount ? picked.slice(0, maxCount) : picked;
+        };
+
+        state.questionOrder = null;
+        if (state.mockActive && Array.isArray(state.mockIds)) {
+          state.mockIds = remapIds(state.mockIds, Math.min(20, QUESTIONS.length));
+          state.mockAnswers = {};
+        }
+        if (Array.isArray(state.activeBucketIds)) {
+          const prevBucketLen = state.activeBucketIds.length;
+          state.activeBucketIds = remapIds(
+            state.activeBucketIds,
+            currentQuizFormat === "ox" ? Math.min(Math.max(prevBucketLen, 10), QUESTIONS.length) : prevBucketLen
+          );
+          if (state.freshSession) state.sessionAnswers = {};
+        }
+        state.focusIndex = 0;
+        if (state.openIds && typeof state.openIds === "object") state.openIds = {};
+        if (typeof saveState === "function") saveState();
+      } catch (_) {}
+
+      syncFormatToggleUI();
+      if (typeof renderHomeStats === "function") renderHomeStats();
+      if (typeof renderCustomStudyView === "function") renderCustomStudyView();
+      if (typeof renderSelectStudyView === "function") renderSelectStudyView();
+      if (typeof renderStatsView === "function") renderStatsView();
+      if (typeof render === "function") render();
+      if (typeof showAppToast === "function") {
+        showAppToast(fmt === "ox" ? `一問一答（○× ${OX_QUESTIONS.length}問）に切替えました` : `4肢択一（${BASE_QUESTIONS.length}問）に切替えました`);
+      }
+    }
+    document.querySelectorAll("[data-qformat]").forEach((btn) => {
+      btn.addEventListener("click", () => switchQuizFormat(btn.dataset.qformat));
+    });
+    syncFormatToggleUI();
+
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=133").then((reg) => {
+        navigator.serviceWorker.register("./sw.js?v=134").then((reg) => {
           reg.update().catch(() => {});
         }).catch(() => {});
       });
