@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "FP2級 学科演習アプリ",
   "short_name": "FP2学科",
-  "description": "FP2級 学科試験（全600問・資料画像12問・分析＆Googleドライブ自動保存対応）",
+  "description": "FP2級 学科試験（全636問・資料画像12問・分析＆Googleドライブ自動保存対応）",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
