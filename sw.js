@@ -1,10 +1,10 @@
-const CACHE_NAME = "fp2-quiz-pwa-v134";
+const CACHE_NAME = "fp2-quiz-pwa-v24";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./manifest.json?v=133",
-  "./icon-192.png?v=133",
-  "./icon-512.png?v=133"
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -27,20 +27,20 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
-    e.respondWith(
-      fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match(req).then((res) => res || caches.match("./index.html")))
-    );
-    return;
-  }
-  e.respondWith(
-    caches.match(req).then((res) => res || fetch(req))
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request)
+        .then((response) => {
+          if (response && (response.ok || response.type === "opaque")) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match("./index.html"));
+    })
   );
 });
