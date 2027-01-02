@@ -26,23 +26,43 @@
       border-radius: 18px;
     }
     .term-link {
-      color: #5eead4;
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      text-decoration-color: rgba(28, 201, 151, 0.75);
-      text-underline-offset: 3px;
-      font-weight: 500;
+      color: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1.5px dotted rgba(16, 185, 129, 0.85);
+      border-radius: 3px;
+      padding: 0 2px;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
     .term-link::after {
-      content: " 🔍";
-      font-size: 0.72em;
-      opacity: 0.75;
+      content: "";
+      display: inline-block;
+      width: 0.72em;
+      height: 0.72em;
+      margin-left: 2px;
+      vertical-align: -0.05em;
+      opacity: 0.82;
+      background-color: #10b981;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat center / contain;
     }
-    .term-link:hover {
-      color: #99f6e4;
-      background-color: rgba(28, 201, 151, 0.12);
-      border-radius: 3px;
+    .term-link:hover, .term-link:active {
+      background: rgba(16, 185, 129, 0.16);
+    }
+    .term-link.term-link-exp {
+      color: #5eead4;
+      border-bottom-color: rgba(28, 201, 151, 0.75);
+    }
+    .term-link.term-link-exp::after {
+      background-color: #5eead4;
+    }
+    html.light-theme .term-link.term-link-exp {
+      color: #0d9488;
+      border-bottom-color: rgba(13, 148, 136, 0.75);
+    }
+    html.light-theme .term-link.term-link-exp::after {
+      background-color: #0d9488;
     }
     .byotore-sheet {
       position: relative;
@@ -2634,7 +2654,7 @@
       "子ども・子育て支援納付金","少額短期保険","PL保険","所得補償保険","デュレーション","シャープ・レシオ","システマティックリスク","決済用預金","適合性の原則","消費者契約法","セルフメディケーション税制","雑損控除","配偶者居住権","特別寄与料","遺留分侵害額請求","家族信託","任意後見制度","生産緑地","J-REIT","自賠責保険","失火責任法","経営セーフティ共済","小規模企業共済","教育訓練給付金","付加年金","死亡一時金","振替加算","加給年金","中高齢寡婦加算","フラット35","TOPIX","NISA","iDeCo","REIT","PBR","PER","ROE","DCF"
     ];
 
-    function linkifyTerms(raw) {
+    function linkifyTerms(raw, isExp = false) {
       let text = String(raw || "");
       const placeholders = [];
       for (const term of FP_TERMS) {
@@ -2649,7 +2669,7 @@
       html = html.replace(/\uE000(\d+)\uE001/g, (_, idxStr) => {
         const term = placeholders[Number(idxStr)];
         const url = "https://www.google.com/search?q=" + encodeURIComponent("FP2級 " + term);
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="term-link" onclick="event.stopPropagation()">${escapeHtml(term)}</a>`;
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="term-link${isExp ? ' term-link-exp' : ''}" onclick="event.stopPropagation()">${escapeHtml(term)}</a>`;
       });
       return html;
     }
@@ -3156,16 +3176,16 @@
             headHtml = `<span class="font-bold text-rose-300">不適切${extra ? `（${escapeHtml(extra.replace(/^[（(]|[）)]$/g, ""))}）` : ""}。</span>`;
           }
           const finalBody = body && body.trim() ? body : (isAnsOpt && q.explanation ? q.explanation : "");
-          return headHtml + linkifyTerms(finalBody);
+          return headHtml + linkifyTerms(finalBody, true);
         }
-        return linkifyTerms(txt);
+        return linkifyTerms(txt, true);
       }
 
       const notesHtml = isAnswered && isOxQ
         ? `
           <div class="mt-3 rounded-xl border border-slate-700/80 bg-[#141d2b] p-3.5 text-xs sm:text-sm leading-relaxed text-slate-200">
             <div class="font-bold mb-1 ${q.answerIndex === 0 ? "text-emerald-400" : "text-rose-400"}">正解：${q.answerIndex === 0 ? "○" : "×"}</div>
-            <div>${linkifyTerms(q.explanation || "")}</div>
+            <div>${linkifyTerms(q.explanation || "", true)}</div>
           </div>
         `
         : isAnswered && Array.isArray(q.optionNotes)
@@ -3296,7 +3316,7 @@
             ${notesHtml}
             <div class="mt-2 pt-2.5 border-t border-slate-800">
               <div class="text-[11px] font-bold text-slate-300 mb-1">まとめ</div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-[1.7]">${linkifyTerms(q.explanation)}</p>
+              <p class="text-xs sm:text-sm text-slate-200 leading-[1.7]">${linkifyTerms(q.explanation, true)}</p>
               <p class="text-[10.5px] text-slate-400 mt-1.5">※ 点線の用語をタップすると Google 検索（FP2級）が開きます。</p>
             </div>
             <div class="mt-3 flex justify-end">
