@@ -2282,7 +2282,8 @@
         const examDt = new Date(state.examDate + "T00:00:00");
         const todayMidnight = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
         const diffDays = Math.ceil((examDt - todayMidnight) / 86400000);
-        const remaining = Math.max(0, totalQ - cPerfect - cGood);
+        const remaining = Math.max(0, totalQ - cPerfect - cLearned);
+        if (examDateLabel) examDateLabel.title = `目標の試験日: ${examDt.getFullYear()}年${examDt.getMonth() + 1}月${examDt.getDate()}日`;
         if (diffDays > 0) {
           if (examDateLabel) examDateLabel.textContent = `あと${diffDays}日`;
           targetCount = remaining > 0 ? Math.max(1, Math.ceil(remaining / diffDays)) : 10;
@@ -3075,7 +3076,7 @@
           advanceConfidenceOnAnswer(qid, picked === targetQ.answerIndex);
           const _cm = CONF_META[state.confidence[qid]];
           if (_cm && typeof showAppToast === "function") {
-            showAppToast(`自動振り分け：${_cm.label}（${_cm.sub}）`);
+            
           }
         }
         if (typeof autoScrollEnabled === "undefined" || autoScrollEnabled) {
@@ -5866,7 +5867,7 @@
       if (typeof renderStatsView === "function") renderStatsView();
       if (typeof render === "function") render();
       if (typeof showAppToast === "function") {
-        showAppToast(fmt === "ox" ? `一問一答（○× ${OX_QUESTIONS.length}問）に切替えました` : `4肢択一（${BASE_QUESTIONS.length}問）に切替えました`);
+        
       }
     }
     document.querySelectorAll("[data-qformat]").forEach((btn) => {
